@@ -16,7 +16,9 @@
 
 ## GRANT / RAY (один актёр)
 
-> **Голоса выбраны:** Grant — ElevenLabs «James Asher – Warm» (аудио от автора, `audio/ep01/02_grant.mp3`). Ray — Kokoro, смесь 70% `am_michael` + 30% `am_echo`, speed 0.85 (сгенерировано: `audio/ep01/NN_ray*.wav`).
+> **Голоса (ElevenLabs, аудио от автора, нарезано `engine/tools/cut_takes.py`):** Grant — «James Asher – Warm»; Ray — «Taylor – Clear, Soft»; Lily — «Cherry Twinkle – Bubbly and Sweet»; Mrs. Patterson — «Grandma Oxley»; Tasha — «Sarah – Approachable and Informative»; Vince — «Wyatt – Wise Rustic Cowboy». **Dana — временно Kokoro `af_heart`** (ждём запись). **Нет `04_grant`** (в таймлайне пустой слот 0.8 с).
+>
+> Таймлайн с паузами: `ep01-timeline.plan.json` → `python3 engine/tools/build_timeline.py series/01-broke-dad/ep01-timeline.plan.json` → `audio/ep01/timeline.json` + `_dialogue_preview.mp3`.
 
 Грант в прологе — звонкий, самоуверенный, громкий. Рэй — та же душа, но голос ниже, с хрипотцой (тело пьющего человека). Интонация Рэя: сухая ирония, растерянность, потом решимость.
 
