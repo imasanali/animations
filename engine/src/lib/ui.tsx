@@ -7,7 +7,8 @@ export const FONT = 'Rubik';
 if (typeof document !== 'undefined') {
   const h = delayRender('font');
   const ff = new FontFace(FONT, `url(${staticFile('fonts/Rubik-800.woff2')}) format('woff2')`, {weight: '800'});
-  ff.load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(() => continueRender(h));
+  const hand = new FontFace('PatrickHand', `url(${staticFile('fonts/PatrickHand.woff2')}) format('woff2')`);
+  Promise.all([ff.load(), hand.load()]).then((xs) => { xs.forEach((x) => document.fonts.add(x)); continueRender(h); }).catch(() => continueRender(h));
 }
 export const YELLOW = '#ffd23f';
 

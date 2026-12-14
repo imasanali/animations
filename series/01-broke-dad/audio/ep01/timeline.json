@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 165.266,
- "frames": 4958,
+ "duration": 166.466,
+ "frames": 4994,
  "shots": [
   {
    "shot": 2,
@@ -363,9 +363,9 @@
   {
    "shot": 54,
    "start": 163.466,
-   "end": 165.266,
+   "end": 166.466,
    "from": 4904,
-   "frames": 54
+   "frames": 90
   }
  ],
  "lines": [

@@ -1,0 +1,129 @@
+import React, {useMemo} from 'react';
+import {useCurrentFrame} from 'remotion';
+import {RIGS} from './rigs';
+import {autoBlink, EyeState} from '../lib/anim';
+
+export type Emotion = 'neutral' | 'sad' | 'angry' | 'raised' | 'worried';
+export type Face = 'rest' | 'smile' | 'frown' | 'shock' | 'closed' | 'grit';
+/** визем-трек: [секунда от начала реплики, форма Rhubarb] */
+export type Talk = {from: number; visemes: [number, string][]} | null;
+
+const OUT = '#262421';
+const DARK = '#5b2329';
+
+/** Формы рта под Rhubarb (A–H, X) и выражения. cx,cy — центр рта, w — ширина. */
+const mouthShape = (v: string, cx: number, cy: number, w: number, lip: string): string => {
+  const hw = w / 2;
+  const open = (ow: number, oh: number, teeth = true, tongue = false) => {
+    const l = cx - ow / 2, r = cx + ow / 2;
+    const d = `M${l} ${cy} Q${cx} ${cy - oh * 0.35} ${r} ${cy} Q${cx} ${cy + oh} ${l} ${cy} Z`;
+    return `<path d="${d}" fill="${DARK}" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>` +
+      (teeth ? `<path d="M${l + ow * 0.14} ${cy - oh * 0.05} Q${cx} ${cy - oh * 0.3} ${r - ow * 0.14} ${cy - oh * 0.05} L${r - ow * 0.18} ${cy + oh * 0.14} Q${cx} ${cy + oh * 0.05} ${l + ow * 0.18} ${cy + oh * 0.14} Z" fill="#fff"/>` : '') +
+      (tongue || oh > 9 ? `<ellipse cx="${cx}" cy="${cy + oh * 0.55}" rx="${ow * 0.24}" ry="${oh * 0.18}" fill="#d9707a"/>` : '');
+  };
+  switch (v) {
+    case 'A': return `<path d="M${cx - hw * 0.8} ${cy} Q${cx} ${cy + 1.5} ${cx + hw * 0.8} ${cy}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/><path d="M${cx - 4} ${cy + 4} Q${cx} ${cy + 5.5} ${cx + 4} ${cy + 4}" fill="none" stroke="${lip}" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`;
+    case 'B': return open(w * 0.85, 6);
+    case 'C': return open(w * 0.9, 10);
+    case 'D': return open(w * 1.05, 15, true, true);
+    case 'E': return open(w * 0.7, 11, false, true);
+    case 'F': return `<ellipse cx="${cx}" cy="${cy + 2}" rx="${w * 0.2}" ry="4.5" fill="${DARK}" stroke="${OUT}" stroke-width="2.2"/>`;
+    case 'G': return open(w * 0.8, 6) + `<path d="M${cx - w * 0.3} ${cy + 3} Q${cx} ${cy + 5} ${cx + w * 0.3} ${cy + 3}" fill="none" stroke="${lip}" stroke-width="2.4" stroke-linecap="round"/>`;
+    case 'H': return open(w * 0.85, 11, true, true);
+    case 'smile': return `<path d="M${cx - hw} ${cy - 2} Q${cx} ${cy + 9} ${cx + hw} ${cy - 2}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+    case 'frown': return `<path d="M${cx - hw * 0.8} ${cy + 3} Q${cx} ${cy - 4} ${cx + hw * 0.8} ${cy + 3}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+    case 'shock': return `<ellipse cx="${cx}" cy="${cy + 3}" rx="${w * 0.26}" ry="7.5" fill="${DARK}" stroke="${OUT}" stroke-width="2.2"/>`;
+    case 'grit': return `<rect x="${cx - hw * 0.8}" y="${cy - 3.5}" width="${w * 0.8}" height="7" rx="3" fill="#fff" stroke="${OUT}" stroke-width="2"/><path d="M${cx - hw * 0.8} ${cy} H${cx + hw * 0.8}" stroke="${OUT}" stroke-width="1"/>`;
+    default: return `<path d="M${cx - hw * 0.75} ${cy} Q${cx} ${cy + 2} ${cx + hw * 0.75} ${cy}" fill="none" stroke="${OUT}" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+};
+
+const lids = (state: EyeState, eyes: number[][], skin: string, sad: boolean): string => {
+  if (state === 'open' || state === 'wide') return '';
+  return eyes.map(([cx, cy, rx, ry]) => {
+    if (state === 'closed') {
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${rx + 1.6}" ry="${ry + 1.6}" fill="${skin}"/>` +
+        `<path d="M${cx - rx} ${cy} Q${cx} ${cy + ry * 0.55} ${cx + rx} ${cy}" fill="none" stroke="${OUT}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    const k = cy - ry * (sad ? 0.05 : 0.2);
+    return `<path d="M${cx - rx - 1.6} ${k} Q${cx} ${k + 3} ${cx + rx + 1.6} ${k} L${cx + rx + 1.6} ${cy - ry - 2.5} L${cx - rx - 1.6} ${cy - ry - 2.5} Z" fill="${skin}"/>` +
+      `<path d="M${cx - rx} ${k} Q${cx} ${k + 3} ${cx + rx} ${k}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+  }).join('');
+};
+
+const browTf = (e: Emotion, side: 'l' | 'r', ey: number): string => {
+  const cx = side === 'l' ? 162 : 198; const cy = ey - 15; const s = side === 'l' ? 1 : -1;
+  switch (e) {
+    case 'angry': return `translate(0,3) rotate(${14 * s} ${cx} ${cy})`;
+    case 'sad': return `translate(0,-1) rotate(${-13 * s} ${cx} ${cy})`;
+    case 'worried': return `translate(0,-4) rotate(${-9 * s} ${cx} ${cy})`;
+    case 'raised': return 'translate(0,-6)';
+    default: return 'translate(0,0)';
+  }
+};
+
+export type RigProps = {
+  name: string;
+  /** позиция ступней в кадре (px) и высота персонажа (px, на весь viewBox 520) */
+  x: number; y: number; h: number;
+  flip?: boolean;
+  talk?: Talk;
+  face?: Face;
+  emotion?: Emotion;
+  eyes?: EyeState;
+  tilt?: number;
+  seed?: number;
+  tears?: boolean;
+  /** 0..1 — лёгкое покачивание/дыхание */
+  idle?: number;
+  style?: React.CSSProperties;
+};
+
+let uid = 0;
+export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style}) => {
+  const f = useCurrentFrame();
+  const r = RIGS[name];
+  const pre = useMemo(() => `${name}${++uid}`, [name]);
+  const base = useMemo(() => r.svg
+    .replace(/id="([^"]+)"/g, `id="${pre}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`)
+    .replace(/href="#([^"]+)"/g, `href="#${pre}-$1"`), [r, pre]);
+
+  // рот
+  let mouth = '';
+  const t = talk ? (f - talk.from) / 30 : -1;
+  let v: string | null = null;
+  if (talk && t >= 0 && talk.visemes.length) {
+    for (const [s, m] of talk.visemes) if (s <= t) v = m;
+    if (v === 'X' && t > talk.visemes[talk.visemes.length - 1][0]) v = null;
+  }
+  const [mx, my, mw] = r.mouth;
+  if (v) mouth = mouthShape(v === 'X' ? 'A' : v, mx, my, mw, r.lip);
+  else if (face === 'rest') mouth = r.rest.replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`);
+  else mouth = mouthShape(face === 'closed' ? 'X' : face, mx, my, mw, r.lip);
+
+  const eyeState = eyes === 'closed' ? 'closed' : autoBlink(f, seed, eyes);
+  const skin = `url(#${pre}-${r.skin})`;
+  const ey = r.eyes[0][1];
+  const breathe = idle ? Math.sin((f + seed * 17) / 22) * 0.006 * idle : 0;
+  const sway = idle ? Math.sin((f + seed * 31) / 41) * 1.2 * idle : 0;
+  let svg = base
+    .replace('__MOUTH__', mouth)
+    .replace('__LIDS__', lids(eyeState, r.eyes, skin, emotion === 'sad') + (tears ? tearDrops(r.eyes, f) : ''))
+    .replace('__BL__', browTf(emotion, 'l', ey))
+    .replace('__BR__', browTf(emotion, 'r', ey))
+    .replace('__HEAD__', `rotate(${tilt + sway} 180 160)`);
+  svg = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const w = (h * 360) / 520;
+  return (
+    <svg viewBox="0 0 360 520" width={w} height={h}
+      style={{position: 'absolute', left: x - w / 2, top: y - (h * 490) / 520, overflow: 'visible',
+        transform: `${flip ? 'scaleX(-1) ' : ''}scaleY(${1 + breathe})`, transformOrigin: '50% 94%', ...style}}
+      dangerouslySetInnerHTML={{__html: svg}} />
+  );
+};
+
+const tearDrops = (eyes: number[][], f: number) => eyes.map(([cx, cy, , ry], i) => {
+  const p = ((f + i * 23) % 46) / 46;
+  return `<path d="M${cx + 7} ${cy + ry + p * 18} q-3 5 0 7 q3 -2 0 -7z" fill="#8fd3ff" stroke="#3b7fb0" stroke-width="1" opacity="${1 - p * 0.6}"/>`;
+}).join('');
