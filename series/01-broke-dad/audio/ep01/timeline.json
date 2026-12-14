@@ -1,371 +1,371 @@
 {
  "fps": 30,
- "duration": 177.292,
- "frames": 5319,
+ "duration": 178.006,
+ "frames": 5340,
  "shots": [
   {
    "shot": 2,
    "start": 0.0,
-   "end": 6.086,
+   "end": 5.986,
    "from": 0,
-   "frames": 183
+   "frames": 180
   },
   {
    "shot": 3,
-   "start": 6.086,
-   "end": 7.886,
-   "from": 183,
+   "start": 5.986,
+   "end": 7.786,
+   "from": 180,
    "frames": 54
   },
   {
    "shot": 4,
-   "start": 7.886,
-   "end": 9.286,
-   "from": 237,
+   "start": 7.786,
+   "end": 9.186,
+   "from": 234,
    "frames": 42
   },
   {
    "shot": 5,
-   "start": 9.286,
-   "end": 10.686,
-   "from": 279,
+   "start": 9.186,
+   "end": 10.586,
+   "from": 276,
    "frames": 42
   },
   {
    "shot": 6,
-   "start": 10.686,
-   "end": 12.486,
-   "from": 321,
-   "frames": 54
+   "start": 10.586,
+   "end": 12.086,
+   "from": 318,
+   "frames": 45
   },
   {
    "shot": 7,
-   "start": 12.486,
-   "end": 14.686,
-   "from": 375,
+   "start": 12.086,
+   "end": 14.286,
+   "from": 363,
    "frames": 66
   },
   {
    "shot": 8,
-   "start": 14.686,
-   "end": 20.016,
-   "from": 441,
-   "frames": 159
+   "start": 14.286,
+   "end": 19.516,
+   "from": 429,
+   "frames": 156
   },
   {
    "shot": 9,
-   "start": 20.016,
-   "end": 22.216,
-   "from": 600,
+   "start": 19.516,
+   "end": 21.716,
+   "from": 585,
    "frames": 66
   },
   {
    "shot": 10,
-   "start": 22.216,
-   "end": 23.816,
-   "from": 666,
+   "start": 21.716,
+   "end": 23.316,
+   "from": 651,
    "frames": 48
   },
   {
    "shot": 11,
-   "start": 23.816,
-   "end": 26.196,
-   "from": 714,
-   "frames": 72
+   "start": 23.316,
+   "end": 25.596,
+   "from": 699,
+   "frames": 69
   },
   {
    "shot": 12,
-   "start": 26.196,
-   "end": 29.296,
-   "from": 786,
-   "frames": 93
+   "start": 25.596,
+   "end": 28.596,
+   "from": 768,
+   "frames": 90
   },
   {
    "shot": 13,
-   "start": 29.296,
-   "end": 32.848,
-   "from": 879,
-   "frames": 106
+   "start": 28.596,
+   "end": 33.206,
+   "from": 858,
+   "frames": 138
   },
   {
    "shot": 14,
-   "start": 32.848,
-   "end": 37.004,
-   "from": 985,
-   "frames": 125
+   "start": 33.206,
+   "end": 37.496,
+   "from": 996,
+   "frames": 129
   },
   {
    "shot": 15,
-   "start": 37.004,
-   "end": 39.494,
-   "from": 1110,
-   "frames": 75
+   "start": 37.496,
+   "end": 39.886,
+   "from": 1125,
+   "frames": 72
   },
   {
    "shot": 16,
-   "start": 39.494,
-   "end": 41.294,
-   "from": 1185,
+   "start": 39.886,
+   "end": 41.686,
+   "from": 1197,
    "frames": 54
   },
   {
    "shot": 17,
-   "start": 41.294,
-   "end": 43.094,
-   "from": 1239,
+   "start": 41.686,
+   "end": 43.486,
+   "from": 1251,
    "frames": 54
   },
   {
    "shot": 18,
-   "start": 43.094,
-   "end": 48.544,
-   "from": 1293,
+   "start": 43.486,
+   "end": 48.936,
+   "from": 1305,
    "frames": 163
   },
   {
    "shot": 20,
-   "start": 48.544,
-   "end": 53.194,
-   "from": 1456,
-   "frames": 140
+   "start": 48.936,
+   "end": 53.486,
+   "from": 1468,
+   "frames": 137
   },
   {
    "shot": 21,
-   "start": 53.194,
-   "end": 60.454,
-   "from": 1596,
-   "frames": 218
+   "start": 53.486,
+   "end": 60.646,
+   "from": 1605,
+   "frames": 214
   },
   {
    "shot": 22,
-   "start": 60.454,
-   "end": 63.494,
-   "from": 1814,
-   "frames": 91
+   "start": 60.646,
+   "end": 63.586,
+   "from": 1819,
+   "frames": 89
   },
   {
    "shot": 23,
-   "start": 63.494,
-   "end": 69.814,
-   "from": 1905,
-   "frames": 189
+   "start": 63.586,
+   "end": 69.806,
+   "from": 1908,
+   "frames": 186
   },
   {
    "shot": 24,
-   "start": 69.814,
-   "end": 72.944,
+   "start": 69.806,
+   "end": 72.836,
    "from": 2094,
-   "frames": 94
+   "frames": 91
   },
   {
    "shot": 25,
-   "start": 72.944,
-   "end": 75.514,
-   "from": 2188,
+   "start": 72.836,
+   "end": 75.406,
+   "from": 2185,
    "frames": 77
   },
   {
    "shot": 26,
-   "start": 75.514,
-   "end": 80.744,
-   "from": 2265,
-   "frames": 157
+   "start": 75.406,
+   "end": 80.536,
+   "from": 2262,
+   "frames": 154
   },
   {
    "shot": 27,
-   "start": 80.744,
-   "end": 84.574,
-   "from": 2422,
-   "frames": 115
+   "start": 80.536,
+   "end": 85.196,
+   "from": 2416,
+   "frames": 140
   },
   {
    "shot": 28,
-   "start": 84.574,
-   "end": 86.904,
-   "from": 2537,
-   "frames": 70
+   "start": 85.196,
+   "end": 87.426,
+   "from": 2556,
+   "frames": 67
   },
   {
    "shot": 29,
-   "start": 86.904,
-   "end": 90.21,
-   "from": 2607,
-   "frames": 99
+   "start": 87.426,
+   "end": 91.136,
+   "from": 2623,
+   "frames": 111
   },
   {
    "shot": 30,
-   "start": 90.21,
-   "end": 92.21,
-   "from": 2706,
+   "start": 91.136,
+   "end": 93.136,
+   "from": 2734,
    "frames": 60
   },
   {
    "shot": 31,
-   "start": 92.21,
-   "end": 95.498,
-   "from": 2766,
-   "frames": 99
+   "start": 93.136,
+   "end": 97.756,
+   "from": 2794,
+   "frames": 139
   },
   {
    "shot": 32,
-   "start": 95.498,
-   "end": 98.398,
-   "from": 2865,
-   "frames": 87
+   "start": 97.756,
+   "end": 100.356,
+   "from": 2933,
+   "frames": 78
   },
   {
    "shot": 33,
-   "start": 98.398,
-   "end": 104.568,
-   "from": 2952,
-   "frames": 185
+   "start": 100.356,
+   "end": 106.426,
+   "from": 3011,
+   "frames": 182
   },
   {
    "shot": 34,
-   "start": 104.568,
-   "end": 108.148,
-   "from": 3137,
-   "frames": 107
+   "start": 106.426,
+   "end": 109.906,
+   "from": 3193,
+   "frames": 104
   },
   {
    "shot": 35,
-   "start": 108.148,
-   "end": 112.118,
-   "from": 3244,
-   "frames": 120
+   "start": 109.906,
+   "end": 113.776,
+   "from": 3297,
+   "frames": 116
   },
   {
    "shot": 36,
-   "start": 112.118,
-   "end": 116.342,
-   "from": 3364,
-   "frames": 126
+   "start": 113.776,
+   "end": 118.046,
+   "from": 3413,
+   "frames": 128
   },
   {
    "shot": 37,
-   "start": 116.342,
-   "end": 121.612,
-   "from": 3490,
-   "frames": 158
+   "start": 118.046,
+   "end": 123.216,
+   "from": 3541,
+   "frames": 155
   },
   {
    "shot": 38,
-   "start": 121.612,
-   "end": 123.812,
-   "from": 3648,
-   "frames": 66
+   "start": 123.216,
+   "end": 125.116,
+   "from": 3696,
+   "frames": 57
   },
   {
    "shot": 39,
-   "start": 123.812,
-   "end": 125.612,
-   "from": 3714,
+   "start": 125.116,
+   "end": 126.916,
+   "from": 3753,
    "frames": 54
   },
   {
    "shot": 40,
-   "start": 125.612,
-   "end": 129.481,
-   "from": 3768,
-   "frames": 116
+   "start": 126.916,
+   "end": 131.976,
+   "from": 3807,
+   "frames": 152
   },
   {
    "shot": 41,
-   "start": 129.481,
-   "end": 133.251,
-   "from": 3884,
-   "frames": 114
+   "start": 131.976,
+   "end": 135.646,
+   "from": 3959,
+   "frames": 110
   },
   {
    "shot": 42,
-   "start": 133.251,
-   "end": 136.632,
-   "from": 3998,
-   "frames": 101
+   "start": 135.646,
+   "end": 139.246,
+   "from": 4069,
+   "frames": 108
   },
   {
    "shot": 43,
-   "start": 136.632,
-   "end": 142.212,
-   "from": 4099,
-   "frames": 167
+   "start": 139.246,
+   "end": 144.726,
+   "from": 4177,
+   "frames": 165
   },
   {
    "shot": 44,
-   "start": 142.212,
-   "end": 144.412,
-   "from": 4266,
-   "frames": 66
+   "start": 144.726,
+   "end": 146.626,
+   "from": 4342,
+   "frames": 57
   },
   {
    "shot": 45,
-   "start": 144.412,
-   "end": 147.952,
-   "from": 4332,
-   "frames": 107
+   "start": 146.626,
+   "end": 150.066,
+   "from": 4399,
+   "frames": 103
   },
   {
    "shot": 46,
-   "start": 147.952,
-   "end": 152.032,
-   "from": 4439,
-   "frames": 122
+   "start": 150.066,
+   "end": 154.046,
+   "from": 4502,
+   "frames": 119
   },
   {
    "shot": 47,
-   "start": 152.032,
-   "end": 154.032,
-   "from": 4561,
+   "start": 154.046,
+   "end": 156.046,
+   "from": 4621,
    "frames": 60
   },
   {
    "shot": 48,
-   "start": 154.032,
-   "end": 156.232,
-   "from": 4621,
-   "frames": 66
+   "start": 156.046,
+   "end": 157.946,
+   "from": 4681,
+   "frames": 57
   },
   {
    "shot": 49,
-   "start": 156.232,
-   "end": 159.442,
-   "from": 4687,
-   "frames": 96
+   "start": 157.946,
+   "end": 161.056,
+   "from": 4738,
+   "frames": 94
   },
   {
    "shot": 50,
-   "start": 159.442,
-   "end": 161.642,
-   "from": 4783,
-   "frames": 66
+   "start": 161.056,
+   "end": 162.956,
+   "from": 4832,
+   "frames": 57
   },
   {
    "shot": 51,
-   "start": 161.642,
-   "end": 165.702,
-   "from": 4849,
-   "frames": 122
+   "start": 162.956,
+   "end": 166.916,
+   "from": 4889,
+   "frames": 118
   },
   {
    "shot": 52,
-   "start": 165.702,
-   "end": 169.682,
-   "from": 4971,
-   "frames": 119
+   "start": 166.916,
+   "end": 170.796,
+   "from": 5007,
+   "frames": 117
   },
   {
    "shot": 53,
-   "start": 169.682,
-   "end": 175.092,
-   "from": 5090,
-   "frames": 163
+   "start": 170.796,
+   "end": 176.106,
+   "from": 5124,
+   "frames": 159
   },
   {
    "shot": 54,
-   "start": 175.092,
-   "end": 177.292,
-   "from": 5253,
-   "frames": 66
+   "start": 176.106,
+   "end": 178.006,
+   "from": 5283,
+   "frames": 57
   }
  ],
  "lines": [
@@ -379,274 +379,274 @@
   {
    "line": "04_grant",
    "shot": 4,
-   "start": 8.286,
-   "end": 9.086,
+   "start": 8.186,
+   "end": 8.986,
    "missing": true
   },
   {
    "line": "08a_ray_thought",
    "shot": 8,
-   "start": 15.086,
-   "end": 17.506,
+   "start": 14.686,
+   "end": 17.106,
    "missing": false
   },
   {
    "line": "08b_ray",
    "shot": 8,
-   "start": 18.106,
-   "end": 19.616,
+   "start": 17.706,
+   "end": 19.216,
    "missing": false
   },
   {
    "line": "09_ray",
    "shot": 9,
-   "start": 20.716,
-   "end": 21.876,
+   "start": 20.216,
+   "end": 21.376,
    "missing": false
   },
   {
    "line": "11_ray",
    "shot": 11,
-   "start": 24.016,
-   "end": 25.796,
+   "start": 23.516,
+   "end": 25.296,
    "missing": false
   },
   {
    "line": "12_lily",
    "shot": 12,
-   "start": 26.496,
-   "end": 28.996,
+   "start": 25.896,
+   "end": 28.396,
    "missing": false
   },
   {
    "line": "13_dana",
    "shot": 13,
-   "start": 29.796,
-   "end": 32.548,
+   "start": 29.096,
+   "end": 33.006,
    "missing": false
   },
   {
    "line": "14_dana",
    "shot": 14,
-   "start": 33.148,
-   "end": 36.604,
+   "start": 33.506,
+   "end": 37.196,
    "missing": false
   },
   {
    "line": "15_ray_thought",
    "shot": 15,
-   "start": 37.504,
-   "end": 38.994,
+   "start": 37.996,
+   "end": 39.486,
    "missing": false
   },
   {
    "line": "18_ray",
    "shot": 18,
-   "start": 43.794,
-   "end": 47.244,
+   "start": 44.186,
+   "end": 47.636,
    "missing": false
   },
   {
    "line": "20_ray_thought",
    "shot": 20,
-   "start": 49.044,
-   "end": 52.794,
+   "start": 49.436,
+   "end": 53.186,
    "missing": false
   },
   {
    "line": "21a_ray",
    "shot": 21,
-   "start": 53.794,
-   "end": 55.984,
+   "start": 54.086,
+   "end": 56.276,
    "missing": false
   },
   {
    "line": "21b_ray_thought",
    "shot": 21,
-   "start": 56.684,
-   "end": 59.954,
+   "start": 56.976,
+   "end": 60.246,
    "missing": false
   },
   {
    "line": "22_ray_thought",
    "shot": 22,
-   "start": 61.154,
-   "end": 63.094,
+   "start": 61.346,
+   "end": 63.286,
    "missing": false
   },
   {
    "line": "23a_ray_thought",
    "shot": 23,
-   "start": 63.994,
-   "end": 67.254,
+   "start": 64.086,
+   "end": 67.346,
    "missing": false
   },
   {
    "line": "23b_ray",
    "shot": 23,
-   "start": 67.754,
-   "end": 69.514,
+   "start": 67.846,
+   "end": 69.606,
    "missing": false
   },
   {
    "line": "24_ray_thought",
    "shot": 24,
-   "start": 70.814,
-   "end": 72.644,
+   "start": 70.806,
+   "end": 72.636,
    "missing": false
   },
   {
    "line": "25_ray",
    "shot": 25,
-   "start": 73.244,
-   "end": 74.814,
+   "start": 73.136,
+   "end": 74.706,
    "missing": false
   },
   {
    "line": "26_lily",
    "shot": 26,
-   "start": 76.214,
-   "end": 80.444,
+   "start": 76.106,
+   "end": 80.336,
    "missing": false
   },
   {
    "line": "27_dana",
    "shot": 27,
-   "start": 81.444,
-   "end": 84.174,
+   "start": 81.236,
+   "end": 84.896,
    "missing": false
   },
   {
    "line": "28_lily",
    "shot": 28,
-   "start": 84.974,
-   "end": 86.504,
+   "start": 85.596,
+   "end": 87.126,
    "missing": false
   },
   {
    "line": "29_dana",
    "shot": 29,
-   "start": 87.404,
-   "end": 89.41,
+   "start": 87.926,
+   "end": 90.336,
    "missing": false
   },
   {
    "line": "31_dana",
    "shot": 31,
-   "start": 92.51,
-   "end": 95.198,
+   "start": 93.436,
+   "end": 97.556,
    "missing": false
   },
   {
    "line": "33_ray_thought",
    "shot": 33,
-   "start": 99.098,
-   "end": 104.168,
+   "start": 101.056,
+   "end": 106.126,
    "missing": false
   },
   {
    "line": "34_ray_thought",
    "shot": 34,
-   "start": 105.568,
-   "end": 107.448,
+   "start": 107.426,
+   "end": 109.306,
    "missing": false
   },
   {
    "line": "35_ray_thought",
    "shot": 35,
-   "start": 108.648,
-   "end": 111.818,
+   "start": 110.406,
+   "end": 113.576,
    "missing": false
   },
   {
    "line": "36_dana_thought",
    "shot": 36,
-   "start": 112.518,
-   "end": 116.042,
+   "start": 114.176,
+   "end": 117.846,
    "missing": false
   },
   {
    "line": "37_ray_thought",
    "shot": 37,
-   "start": 116.742,
-   "end": 121.312,
+   "start": 118.446,
+   "end": 123.016,
    "missing": false
   },
   {
    "line": "40_dana_thought",
    "shot": 40,
-   "start": 125.912,
-   "end": 129.181,
+   "start": 127.216,
+   "end": 131.776,
    "missing": false
   },
   {
    "line": "41_ray_thought",
    "shot": 41,
-   "start": 129.981,
-   "end": 132.951,
+   "start": 132.476,
+   "end": 135.446,
    "missing": false
   },
   {
    "line": "42_dana",
    "shot": 42,
-   "start": 133.551,
-   "end": 136.132,
+   "start": 135.946,
+   "end": 138.846,
    "missing": false
   },
   {
    "line": "43_patterson",
    "shot": 43,
-   "start": 137.332,
-   "end": 141.912,
+   "start": 139.946,
+   "end": 144.526,
    "missing": false
   },
   {
    "line": "45_ray_thought",
    "shot": 45,
-   "start": 144.812,
-   "end": 147.652,
+   "start": 147.026,
+   "end": 149.866,
    "missing": false
   },
   {
    "line": "46_tasha",
    "shot": 46,
-   "start": 148.652,
-   "end": 151.732,
+   "start": 150.766,
+   "end": 153.846,
    "missing": false
   },
   {
    "line": "47_ray",
    "shot": 47,
-   "start": 152.432,
-   "end": 153.432,
+   "start": 154.446,
+   "end": 155.446,
    "missing": false
   },
   {
    "line": "49_ray_thought",
    "shot": 49,
-   "start": 156.932,
-   "end": 158.942,
+   "start": 158.646,
+   "end": 160.656,
    "missing": false
   },
   {
    "line": "51_ray_thought",
    "shot": 51,
-   "start": 162.142,
-   "end": 165.302,
+   "start": 163.456,
+   "end": 166.616,
    "missing": false
   },
   {
    "line": "52_lily",
    "shot": 52,
-   "start": 166.502,
-   "end": 169.282,
+   "start": 167.716,
+   "end": 170.496,
    "missing": false
   },
   {
    "line": "53_vince",
    "shot": 53,
-   "start": 170.382,
-   "end": 174.792,
+   "start": 171.496,
+   "end": 175.906,
    "missing": false
   }
  ],

@@ -16,7 +16,7 @@
 
 ## GRANT / RAY (один актёр)
 
-> **Голоса (ElevenLabs, аудио от автора, нарезано `engine/tools/cut_takes.py`):** Grant — «James Asher – Warm»; Ray — «Taylor – Clear, Soft»; Lily — «Cherry Twinkle – Bubbly and Sweet»; Mrs. Patterson — «Grandma Oxley»; Tasha — «Sarah – Approachable and Informative»; Vince — «Wyatt – Wise Rustic Cowboy». **Dana — временно Kokoro `af_heart`** (ждём запись). **Нет `04_grant`** (в таймлайне пустой слот 0.8 с).
+> **Голоса (ElevenLabs, аудио от автора, нарезано `engine/tools/cut_takes.py`):** Grant — «James Asher – Warm»; Ray — «Taylor – Clear, Soft»; Lily — «Cherry Twinkle – Bubbly and Sweet»; Mrs. Patterson — «Grandma Oxley»; Tasha — «Sarah – Approachable and Informative»; Vince — «Wyatt – Wise Rustic Cowboy». Dana — «Ivanna – Seductive, Intimate». **Нет `04_grant`** (в таймлайне пустой слот 0.8 с).
 >
 > Таймлайн с паузами: `ep01-timeline.plan.json` → `python3 engine/tools/build_timeline.py series/01-broke-dad/ep01-timeline.plan.json` → `audio/ep01/timeline.json` + `_dialogue_preview.mp3`.
 
