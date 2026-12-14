@@ -5,7 +5,7 @@ import {Rig, Talk, RigProps} from '../characters/Rig';
 import {Camera, HookTitle, Eyelids, Grade, YELLOW} from '../lib/ui';
 import {tween, rand} from '../lib/anim';
 import {BG, MalibuRoad, Bedroom, BedFront, Bathroom, Sink, MirrorFrame, LivingRoom, Kitchen, Street, Snow, Store, CanMachine, WeddingPhoto, KidDrawing, CanSvg} from './sets';
-import {Convertible, TruckFront, Ceiling, BigHand, InsertBG, Certificate, DustOutline, PawnTicket, NoodleCup, FridgeInside, CanInsert, TankLid, MoneyPalm, Receipt, Groceries, PlatesNote, NoteInsert, PhoneScreen, CanBag, Cushions} from './props';
+import {RoadFront, ConvertibleFront, TruckFront, Ceiling, BigHand, InsertBG, Certificate, DustOutline, PawnTicket, NoodleCup, FridgeInside, CanInsert, TankLid, MoneyPalm, Receipt, Groceries, PlatesNote, NoteInsert, PhoneScreen, CanBag, Cushions} from './props';
 import {Thought, Subs, SfxWord, BigText, Flash, Fade, Shards, Sparkles, TitleCard, EndCard} from './overlays';
 
 type Line = {line: string; shot: number; start: number; end: number; missing: boolean; text: string; visemes: [number, string][]; words: number[]};
@@ -67,43 +67,47 @@ type SP = {d: number};
 const SHOT: Record<number, React.FC<SP>> = {
   2: ({d}) => {
     const f = useCurrentFrame(); const [g] = shotLines(2);
+    const k = tween(f, 0, d, 1.06, 1.16); const bob = Math.sin(f / 3) * 3;
     return (<>
-      <Camera dur={d} zoom={[1.0, 1.08]}>
-        <BG><MalibuRoad scroll={f * 14} /></BG>
-        <R name="grant" x={430} y={1640 + Math.sin(f / 3) * 2} h={1350} talk={talk(g)} emotion="raised" seed={2} tilt={-4} />
-        <S><Convertible x={520} y={1600} s={1.25} /></S>
+      <Camera dur={d} zoom={[1.0, 1.04]}>
+        <BG><RoadFront t={f} /></BG>
+        <AbsoluteFill style={{transform: `scale(${k}) translateY(${bob}px)`, transformOrigin: '50% 92%'}}>
+          <R name="grant" {...at('grant', 400, 1090, 1640)} talk={talk(g)} emotion="raised" seed={2} tilt={-3} />
+          <ConvertibleFront cx={540} y={1770} />
+        </AbsoluteFill>
       </Camera>
       <HookTitle lines={['A BILLIONAIRE', 'WOKE UP AS', 'A BROKE DAD']} at={2} />
-      <Words ls={[g]} subsY={1180} />
+      <Words ls={[g]} subsY={1430} />
     </>);
   },
   3: ({d}) => {
     const f = useCurrentFrame(); const k = tween(f, 0, d, 0, 1);
     return (<>
-      <Camera dur={d} zoom={[1, 1]} shake={6 + k * 18}>
-        <BG blur={3}><MalibuRoad scroll={f * 14} /></BG>
-        <AbsoluteFill style={{transform: `scale(${0.45 + k * 0.9})`, transformOrigin: '50% 62%'}}><TruckFront glare={k} /></AbsoluteFill>
+      <Camera dur={d} zoom={[1, 1.04]} shake={6 + k * 16}>
+        <BG><RoadFront t={f + 60} /></BG>
+        <AbsoluteFill style={{transform: `scale(${0.22 + k * 0.95})`, transformOrigin: '50% 55%'}}><TruckFront glare={k} /></AbsoluteFill>
+        <ConvertibleFront cx={540} y={2150} s={1.15} />
       </Camera>
       <SfxWord text="HONK!" at={3} x={540} y={420} size={150} />
     </>);
   },
   4: ({d}) => {
     const f = useCurrentFrame(); const k = tween(f, 0, d, 0, 1);
-    const p = at('grant', 540, 860, 3300);
     return (<>
-      <Camera dur={d} zoom={[1.05, 1.2]} shake={4 + k * 10}>
-        <BG blur={10}><MalibuRoad scroll={0} /></BG>
-        <R name="grant" {...p} face="shock" emotion="raised" eyes="wide" idle={0} seed={4} />
+      <Camera dur={d} zoom={[1.0, 1.12]} shake={4 + k * 10}>
+        <BG blur={10}><RoadFront t={f + 90} /></BG>
+        <R name="grant" {...at('grant', 540, 820, 3300)} face="shock" emotion="raised" eyes="wide" idle={0} seed={4} />
+        <ConvertibleFront cx={420} y={2900} s={2.2} />
       </Camera>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 100% 40%, rgba(255,250,210,${k}) 0%, transparent ${30 + k * 60}%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 30%, rgba(255,250,210,${k * 0.9}) 0%, transparent ${25 + k * 60}%)`}} />
     </>);
   },
   5: ({d}) => {
     const f = useCurrentFrame();
     return (<>
-      <Camera dur={d} zoom={[1.1, 1.25]} shake={40}>
-        <BG><MalibuRoad scroll={500} /></BG>
-        <S><g transform={`rotate(${f * 4} 540 1500)`}><Convertible x={540} y={1550} s={1.2} /></g></S>
+      <Camera dur={d} zoom={[1.2, 1.4]} shake={50}>
+        <BG><RoadFront t={120} /></BG>
+        <AbsoluteFill style={{transform: 'scale(1.35)', transformOrigin: '50% 55%'}}><TruckFront glare={1} /></AbsoluteFill>
       </Camera>
       <Shards at={1} /><Flash at={0} len={8} /><SfxWord text="CRASH!" at={1} x={540} y={600} size={170} color="#ff5a3c" />
     </>);
@@ -217,15 +221,15 @@ const SHOT: Record<number, React.FC<SP>> = {
         <MirrorFrame><BG blur={8}><Bathroom /></BG><R name="ray" {...p} talk={talk(l)} emotion={angry ? 'angry' : 'raised'} seed={19} /></MirrorFrame>
       </Camera>
       <Words ls={[l]} subsY={1440} />
-      <TitleCard from={l ? l.to + 4 : d - 30} to={d} />
     </>);
   },
+  19: ({d}) => <TitleCard d={d} />,
   20: ({d}) => {
     const f = useCurrentFrame(); const ls = shotLines(20);
     return (<>
-      <Camera dur={d} zoom={[1, 1.08]}>
+      <Camera dur={d} zoom={[1.16, 1.1]} pan={[[60, 0], [-40, 0]]}>
         <BG blur={2}><LivingRoom /></BG>
-        <R name="ray" x={tween(f, 0, d, 260, 760)} y={1900 + Math.abs(Math.sin(f / 5)) * -14} h={1650} emotion="raised" seed={20} />
+        <R name="ray" x={600} y={1900} h={1650} emotion="raised" seed={20} tilt={Math.sin(f / 14) * 7} />
         <S>{[[200, 1880, 30], [520, 1910, -60], [900, 1890, 80]].map(([x, y, r], i) => <g key={i} transform={`translate(${x},${y}) rotate(${r}) scale(1.4)`}><CanSvg c={i % 3} /></g>)}</S>
       </Camera>
       <Words ls={ls} bubble={{y: 240}} />
@@ -252,7 +256,7 @@ const SHOT: Record<number, React.FC<SP>> = {
   23: ({d}) => {
     const f = useCurrentFrame(); const ls = shotLines(23); const cut = ls[1] ? ls[1].from - 4 : d;
     return (<>
-      {f < cut ? <Camera dur={cut} zoom={[1, 1.12]}><DustOutline /><AbsoluteFill style={{background: 'linear-gradient(#c8b98f 0 46%, transparent 47%)'}} /></Camera>
+      {f < cut ? <Camera dur={cut} zoom={[1, 1.12]}><DustOutline /><AbsoluteFill style={{height: '47%', background: 'repeating-conic-gradient(#e3dcc6 0 25%, #d7cfb6 0 50%) 0 0/220px 140px', borderBottom: '14px solid #b9a27d'}} /></Camera>
         : <Camera dur={d - cut} zoom={[1, 1.05]}><BG blur={10}><Kitchen /></BG><R name="ray" {...at('ray', 540, 920, 3300)} talk={talk(ls[1])} emotion="angry" eyes="half" seed={23} /></Camera>}
       <Words ls={ls} bubble={{y: 260}} />
     </>);
@@ -313,7 +317,7 @@ const SHOT: Record<number, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={4}><Kitchen table={false} /></BG>
       <R name="lily" x={720} y={1900} h={1500} emotion="sad" seed={32} />
-      <S><g transform="translate(640,1260) rotate(10)"><KidDrawing kind="new" w={150} /></g></S>
+      <S><g transform="translate(650,1480) rotate(10)"><KidDrawing kind="new" w={150} /></g></S>
       <R name="dana" {...at('dana', 330, 760, 2200)} talk={talk(l)} emotion="worried" tilt={6} seed={33} />
     </Camera><Words ls={[l]} /></>);
   },
@@ -368,7 +372,7 @@ const SHOT: Record<number, React.FC<SP>> = {
   38: ({d}) => {
     const f = useCurrentFrame(); const k = Math.min(2, Math.floor(f / (d / 3)));
     const what = (['couch', 'mattress', 'coffee'] as const)[k]; const st = Math.round(k * d / 3);
-    return (<><Camera dur={d} zoom={[1.1, 1]} shake={4}><Cushions what={what} /></Camera><SfxWord key={k} text="EMPTY" at={st + 3} x={540} y={520} size={150} color="#ff5a3c" /></>);
+    return (<><Camera dur={d} zoom={[1.1, 1]} shake={4}><Cushions what={what} /><S><BigHand x={what === 'coffee' ? 820 : 760} y={what === 'couch' ? 1000 : 1350} s={1.1} rot={what === 'coffee' ? -30 : -20} /></S></Camera><SfxWord key={k} text="EMPTY" at={st + 3} x={540} y={520} size={150} color="#ff5a3c" /></>);
   },
   39: ({d}) => {
     const f = useCurrentFrame(); const o = tween(f, 0, d * 0.4, 0, 1);
@@ -381,8 +385,8 @@ const SHOT: Record<number, React.FC<SP>> = {
   42: ({d}) => {
     const [l] = shotLines(42);
     return (<><Camera dur={d} zoom={[1, 1.06]}><BG blur={10}><Kitchen /></BG>
-      <R name="dana" {...at('dana', 430, 800, 3000)} talk={talk(l)} emotion="sad" tilt={10} seed={42} />
-      <R name="lily" {...at('lily', 640, 1120, 2900)} emotion="sad" eyes="half" tilt={-5} seed={43} />
+      <R name="dana" {...at('dana', 360, 760, 2700)} talk={talk(l)} emotion="sad" tilt={8} seed={42} />
+      <R name="lily" {...at('lily', 760, 1240, 2300)} emotion="sad" eyes="half" tilt={-5} seed={43} />
     </Camera><Words ls={[l]} /></>);
   },
   43: ({d}) => {
@@ -391,8 +395,8 @@ const SHOT: Record<number, React.FC<SP>> = {
       {f < cut ? (
         <Camera dur={cut} zoom={[1, 1.04]}>
           <BG><Street side="ours" /></BG>
-          <R name="ray" x={tween(f, 0, cut, 300, 520)} y={1780} h={1350} emotion="neutral" seed={44} tilt={-6} />
-          <S><CanBag x={tween(f, 0, cut, 520, 740)} y={1800} s={1.2} /></S>
+          <R name="ray" x={430} y={1780} h={1350} emotion="neutral" seed={44} tilt={-4} />
+          <S><CanBag x={650} y={1800} s={1.2} /></S>
           <Snow />
         </Camera>
       ) : (
@@ -443,9 +447,8 @@ const SHOT: Record<number, React.FC<SP>> = {
     <S><rect x="-40" y="1500" width="900" height="60" fill="#a7825a" stroke={O} strokeWidth="8" /><rect x="40" y="1560" width="40" height="360" fill="#8a6b4c" stroke={O} strokeWidth="6" /><PlatesNote /></S>
   </Camera></>),
   51: ({d}) => (<><Camera dur={d} zoom={[1, 1.08]}>
-    <BG blur={2}><Street side="ours" /></BG>
-    <R name="ray" {...at('ray', 540, 820, 1900)} emotion="sad" eyes="half" seed={51} />
-    <S><rect x="200" y="1300" width="680" height="80" fill="#6b5a4a" stroke={O} strokeWidth="8" /><rect x="160" y="1380" width="760" height="540" fill="#5b4a3a" /><path d="M200 1302 q340 -25 680 0" stroke="#f3f6f9" strokeWidth="16" fill="none" /></S>
+    <BG blur={7}><Street side="ours" /></BG>
+    <R name="ray" {...at('ray', 540, 900, 3000)} emotion="sad" eyes="half" tilt={-4} seed={51} />
     <Snow />
   </Camera><Words ls={shotLines(51)} bubble={{y: 240}} /></>),
   52: ({d}) => {
@@ -484,8 +487,8 @@ const SHOT: Record<number, React.FC<SP>> = {
           <Win><R name="lily" {...at('lily', 470, 820, 2000)} emotion="worried" seed={55} /></Win><Snow /></Camera>
       ) : (
         <Camera dur={d - cut} zoom={[1.0, 1.1]}><BG><Street side="ours" /></BG>
-          <Win><R name="lily" {...at('lily', 470, 820, 2000)} emotion="worried" seed={55} /></Win>
-          <R name="ray" {...at('ray', 760, 1150, 2400)} emotion="sad" seed={56} flip /><Snow /></Camera>
+          <Win><R name="lily" {...at('lily', 620, 820, 2000)} emotion="worried" seed={55} /></Win>
+          <R name="ray" {...at('ray', 230, 1400, 2500)} emotion="sad" seed={56} flip tilt={-6} /><Snow /></Camera>
       )}
       <EndCard from={Math.round(d * 0.4)} />
     </>);
@@ -497,7 +500,7 @@ type Cue = [number, string, number?, number?]; // [кадр от начала ш
 const SFX: Record<number, Cue[]> = {
   3: [[0, 'horn', 0.9], [0, 'roar', 0.6]], 5: [[0, 'crash', 1], [0, 'glass', 0.7]], 6: [[0, 'ring', 0.4]],
   7: [[0, 'tick', 0.5], [15, 'tick', 0.5], [30, 'tick', 0.5]], 8: [[0, 'wind', 0.25]], 16: [[-10, 'click', 0.9]],
-  17: [[0, 'water', 0.8]], 18: [[-30, 'whoosh', 0.6]], 24: [[0, 'pop', 0.7], [0, 'paper', 0.5]], 25: [[-8, 'jackpot', 0.25]],
+  17: [[0, 'water', 0.8]], 19: [[0, 'whoosh', 0.6], [10, 'pop', 0.6]], 24: [[0, 'pop', 0.7], [0, 'paper', 0.5]], 25: [[-8, 'jackpot', 0.25]],
   27: [[0, 'water', 0.3]], 29: [[-20, 'whoosh', 0.2]], 32: [[0, 'paper', 0.8]], 33: [[0, 'fridge', 0.6]],
   35: [[0, 'clink', 0.5], [8, 'clink', 0.5], [16, 'clink', 0.4]], 38: [[0, 'whoosh', 0.7], [20, 'whoosh', 0.7], [40, 'whoosh', 0.7]],
   39: [[12, 'jackpot', 0.8]], 41: [[0, 'pop', 0.6]], 43: [[0, 'wind', 0.4]], 44: [[12, 'clink', 0.7], [20, 'clink', 0.7], [28, 'clink', 0.7], [36, 'clink', 0.7], [-30, 'beep', 0.4]],

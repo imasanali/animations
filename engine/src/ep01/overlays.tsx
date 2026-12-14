@@ -120,19 +120,21 @@ export const Sparkles: React.FC<{x: number; y: number; r?: number; n?: number}> 
   );
 };
 
-/** Плашка серии: «BROKE DAD, BILLIONAIRE BRAIN · Episode 1» */
-export const TitleCard: React.FC<{from: number; to: number}> = ({from, to}) => {
+/** Титр сериала отдельным кадром: ночное небо со звёздами, «OTHER LIFE / EPISODE 1» */
+export const TitleCard: React.FC<{d: number}> = ({d}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  if (f < from || f > to) return null;
-  const s = spring({frame: f - from, fps, config: {damping: 12, stiffness: 160}});
-  const o = interpolate(f, [to - 6, to], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const s1 = spring({frame: f - 2, fps, config: {damping: 11, stiffness: 170}});
+  const s2 = spring({frame: f - 12, fps, config: {damping: 10, stiffness: 200}});
+  const o = interpolate(f, [d - 6, d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: o, background: `rgba(10,10,20,${0.55 * s})`}}>
-      <div style={{transform: `scale(${s})`, textAlign: 'center', fontFamily: FONT, fontWeight: 800}}>
-        <div style={{fontSize: 120, lineHeight: 1, color: YELLOW, WebkitTextStroke: '18px #000', paintOrder: 'stroke fill'}}>BROKE DAD,</div>
-        <div style={{fontSize: 92, lineHeight: 1.05, color: '#fff', WebkitTextStroke: '16px #000', paintOrder: 'stroke fill'}}>BILLIONAIRE BRAIN</div>
-        <div style={{marginTop: 26, display: 'inline-block', background: YELLOW, color: '#111', fontSize: 54, padding: '8px 30px', borderRadius: 14, border: '6px solid #000'}}>EPISODE 1</div>
-      </div>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2b2160 0%, #0b0a1e 75%)'}}>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute'}}>
+        {Array.from({length: 90}).map((_, i) => <circle key={i} cx={rand(i) * 1080} cy={rand(i + 77) * 1920} r={1.5 + rand(i + 5) * 3.5} fill="#fff" opacity={0.3 + 0.7 * Math.abs(Math.sin(f / 7 + i))} />)}
+      </svg>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: o, fontFamily: FONT, fontWeight: 800, textAlign: 'center'}}>
+        <div style={{transform: `scale(${s1})`, fontSize: 190, lineHeight: 0.95, color: YELLOW, WebkitTextStroke: '22px #000', paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,.45)'}}>OTHER<br />LIFE</div>
+        <div style={{transform: `scale(${s2})`, marginTop: 40, background: '#fff', color: '#111', fontSize: 64, padding: '10px 36px', borderRadius: 16, border: '6px solid #000'}}>EPISODE 1</div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

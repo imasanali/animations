@@ -173,6 +173,10 @@ export const CanInsert: React.FC = () => (
 export const TankLid: React.FC<{open: number}> = ({open}) => (
   <S>
     <rect x="160" y="900" width="760" height="760" rx="30" fill="#f1f1ee" stroke={O} strokeWidth="10" />
+    <rect x="200" y="930" width="680" height={open > 0.05 ? 140 : 0} rx="16" fill="#7fa6b8" stroke={O} strokeWidth="6" />
+    {open > 0.05 ? <><path d="M560 1000 v-60 M520 940 h80" stroke="#8a8f93" strokeWidth="14" strokeLinecap="round" /><circle cx="380" cy="990" r="34" fill="#c9c9cf" stroke={O} strokeWidth="6" /></> : null}
+    <rect x="230" y="1150" width="90" height="34" rx="10" fill="#c4c9cc" stroke={O} strokeWidth="6" />
+    <path d="M200 1660 h680 l-60 260 h-560z" fill="#ececea" stroke={O} strokeWidth="10" />
     <g transform={`translate(540,${880 - open * 420}) rotate(${-open * 8})`}>
       <rect x="-420" y="-80" width="840" height="150" rx="30" fill="#e6e6e1" stroke={O} strokeWidth="10" />
       {open > 0.5 ? (<g transform="translate(-20,140)">
@@ -281,5 +285,71 @@ export const Cushions: React.FC<{what: 'couch' | 'mattress' | 'coffee'}> = ({wha
         <rect x="-200" y="-220" width="400" height="170" fill="#e8d6b0" /><text x="0" y="-115" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="70" fill="#5d3a26">COFFEE</text>
         <ellipse cx="0" cy="-360" rx="200" ry="40" fill="#3a2418" stroke={O} strokeWidth="8" /></g>
     </>)}
+  </S>
+);
+
+/** Дорога в перспективе (машина едет на камеру): океан слева, горы справа, закат */
+export const RoadFront: React.FC<{t: number}> = ({t}) => (
+  <S>
+    <defs>
+      <linearGradient id="rfsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b2a6b" /><stop offset=".45" stopColor="#c0457a" /><stop offset=".8" stopColor="#ff8a4c" /><stop offset="1" stopColor="#ffd17a" /></linearGradient>
+      <linearGradient id="rfsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff9f6a" /><stop offset=".25" stopColor="#7a4f8f" /><stop offset="1" stopColor="#2a2f63" /></linearGradient>
+    </defs>
+    <rect width="1080" height="1000" fill="url(#rfsky)" />
+    <circle cx="300" cy="900" r="150" fill="#ffe7a1" /><circle cx="300" cy="900" r="240" fill="#ffd27a" opacity=".25" />
+    <path d="M520 1000 L700 700 L820 820 L940 640 L1080 760 L1080 1000Z" fill="#5a3a6e" />
+    <path d="M560 1000 L760 830 L900 900 L1080 820 L1080 1000Z" fill="#7b4a78" />
+    <rect y="980" width="1080" height="940" fill="url(#rfsea)" />
+    {Array.from({length: 16}).map((_, i) => <rect key={i} x={40 + ((i * 97 + t * 0.5) % 420)} y={1000 + (i % 8) * 50} width={50 + (i % 3) * 25} height="5" rx="2" fill="#ffd9a0" opacity=".45" />)}
+    {/* склон и дорога */}
+    <path d="M540 990 L1080 1150 L1080 1920 L-200 1920 Z" fill="#7b5a4a" />
+    <path d="M520 990 L560 990 L1080 1650 L1080 1920 L-120 1920 Z" fill="#3b3540" stroke={O} strokeWidth="6" />
+    {Array.from({length: 7}).map((_, i) => {
+      const k = ((i / 7 + t / 60) % 1); const y = 995 + Math.pow(k, 2.2) * 1000; const w = 4 + k * 40; const h = 8 + k * 120;
+      const x = 540 + (y - 990) * 0.06;
+      return <path key={i} d={`M${x - w / 2} ${y} h${w} l${w * 0.3} ${h} h${-w * 1.6}z`} fill="#f1d36b" />;
+    })}
+    {/* отбойник слева */}
+    <path d="M520 990 L-120 1560" stroke="#c9c4c9" strokeWidth="18" />
+    <path d="M520 990 L-120 1560" stroke={O} strokeWidth="4" />
+    {Array.from({length: 8}).map((_, i) => {
+      const k = ((i / 8 + t / 60) % 1); const y = 995 + Math.pow(k, 2.2) * 560; const x = 520 - (y - 990) * 1.12;
+      return <rect key={i} x={x - 2 - k * 6} y={y} width={4 + k * 12} height={14 + k * 80} fill="#a8a3a8" stroke={O} strokeWidth="2" />;
+    })}
+  </S>
+);
+
+/** Кабриолет спереди. cx — центр, y — низ бампера, s — масштаб. Рисуется ПОВЕРХ водителя (стекло полупрозрачное). */
+export const ConvertibleFront: React.FC<{cx: number; y: number; s?: number; glass?: boolean}> = ({cx, y, s = 1, glass = true}) => (
+  <S>
+    <g transform={`translate(${cx},${y}) scale(${s})`}>
+      {glass ? (<>
+        <path d="M-330 -560 L330 -560 L380 -400 L-380 -400 Z" fill="#cfeaf7" opacity=".28" stroke="#d9d9de" strokeWidth="16" strokeLinejoin="round" />
+        <path d="M-330 -560 L330 -560 L380 -400 L-380 -400 Z" fill="none" stroke={O} strokeWidth="6" strokeLinejoin="round" />
+        <path d="M-280 -545 L-160 -545 L-250 -415 L-340 -415Z" fill="#fff" opacity=".25" />
+      </>) : null}
+      {/* руль */}
+      <ellipse cx="-150" cy="-410" rx="120" ry="34" fill="none" stroke="#2b2b2b" strokeWidth="22" />
+      <ellipse cx="-150" cy="-410" rx="120" ry="34" fill="none" stroke={O} strokeWidth="4" />
+      {/* капот и корпус */}
+      <path d="M-420 -400 Q-460 -300 -470 -180 L-470 -40 Q-470 0 -430 0 L430 0 Q470 0 470 -40 L470 -180 Q460 -300 420 -400 Z" fill="#f4f4f6" stroke={O} strokeWidth="9" strokeLinejoin="round" />
+      <path d="M-380 -395 Q0 -360 380 -395 L420 -240 Q0 -200 -420 -240Z" fill="#e6e6ec" />
+      <path d="M0 -390 L0 -230" stroke="#d1d1d8" strokeWidth="6" />
+      {/* фары */}
+      {[-1, 1].map((k) => (
+        <g key={k}>
+          <path d={`M${k * 300} -200 q${k * 110} -10 ${k * 140} 40 q${-k * 40} 50 ${-k * 140} 40 z`} fill="#fff6c8" stroke={O} strokeWidth="7" />
+          <circle cx={k * 365} cy="-172" r="18" fill="#fff" />
+        </g>
+      ))}
+      {/* решётка */}
+      <rect x="-210" y="-190" width="420" height="110" rx="40" fill="#2f2f36" stroke={O} strokeWidth="8" />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-170 + i * 57} y1="-175" x2={-170 + i * 57} y2="-95" stroke="#8a8a92" strokeWidth="6" />)}
+      <rect x="-90" y="-60" width="180" height="44" rx="6" fill="#f2e6a8" stroke={O} strokeWidth="5" />
+      <text x="0" y="-28" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="28" fill="#333">BOSS 1</text>
+      {/* колёса снизу */}
+      {[-1, 1].map((k) => <rect key={k} x={k * 360 - 60} y="-10" width="120" height="70" rx="20" fill="#1c1c1f" stroke={O} strokeWidth="7" />)}
+      <ellipse cx="0" cy="70" rx="520" ry="30" fill="#000" opacity=".25" />
+    </g>
   </S>
 );

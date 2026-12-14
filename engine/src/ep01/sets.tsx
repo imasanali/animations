@@ -250,9 +250,11 @@ export const KidDrawing: React.FC<{kind: 'family' | 'before' | 'new'; w: number;
       <path d="M20 60 q40 -30 80 0" stroke="#f2b134" strokeWidth="6" fill="none" /><circle cx="260" cy="55" r="26" fill="#ffd23f" />
       {kind === 'family' ? (<>
         <text x="150" y="380" textAnchor="middle" fontFamily="PatrickHand" fontSize="40" fill="#e0457b">MY FAMILY</text>
+        <g transform="translate(0,-45)">
         {fig(70, '#e0457b', 30)}{fig(150, '#3f9e5b', 0)}{fig(230, '#2f5fa8', 40)}
         <path d="M195 170 L265 330 M265 170 L195 330" stroke="#111" strokeWidth="12" strokeLinecap="round" />
         <path d="M190 200 q40 -30 80 20 q-40 40 -80 70 q50 -10 80 30" stroke="#111" strokeWidth="7" fill="none" />
+        </g>
       </>) : (<>
         <text x="150" y="120" textAnchor="middle" fontFamily="PatrickHand" fontSize="42" fill="#2f5fa8">DADDY BEFORE</text>
         {fig(70, '#e0457b', 30)}{fig(150, '#3f9e5b', 0)}{fig(230, '#2f5fa8', 50)}

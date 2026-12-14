@@ -79,6 +79,9 @@ export type RigProps = {
   style?: React.CSSProperties;
 };
 
+/** точка поворота головы = основание шеи (у Лили голова уменьшена и опущена) */
+const PIVOT: Record<string, [number, number]> = {lily: [180, 337]};
+
 let uid = 0;
 export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style}) => {
   const f = useCurrentFrame();
@@ -99,6 +102,7 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
   }
   const [mx, my, mw] = r.mouth;
   if (v) mouth = mouthShape(v === 'X' ? 'A' : v, mx, my, mw, r.lip);
+  else if (face === 'rest' && name === 'lily' && emotion !== 'neutral' && emotion !== 'raised') mouth = mouthShape('frown', mx, my, mw, r.lip);
   else if (face === 'rest') mouth = r.rest.replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`);
   else mouth = mouthShape(face === 'closed' ? 'X' : face, mx, my, mw, r.lip);
 
@@ -112,7 +116,7 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
     .replace('__LIDS__', lids(eyeState, r.eyes, skin, emotion === 'sad') + (tears ? tearDrops(r.eyes, f) : ''))
     .replace('__BL__', browTf(emotion, 'l', ey))
     .replace('__BR__', browTf(emotion, 'r', ey))
-    .replace('__HEAD__', `rotate(${tilt + sway} 180 160)`);
+    .replace('__HEAD__', `rotate(${tilt + sway} ${PIVOT[name]?.[0] ?? 180} ${PIVOT[name]?.[1] ?? 172})`);
   svg = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const w = (h * 360) / 520;
   return (
