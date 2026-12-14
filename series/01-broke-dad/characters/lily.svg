@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <!-- Lily, 7 — дочь Рэя и Даны. Тот же масштаб, что у ray.svg и dana.svg: ноги на одной линии, рост ~60% взрослого -->
+  <defs>
+    <linearGradient id="lilySkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9dcc6" />
+      <stop offset="100%" stop-color="#ebbd9f" />
+    </linearGradient>
+    <linearGradient id="lilyHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ec7d3a" />
+      <stop offset="50%" stop-color="#c9521d" />
+      <stop offset="100%" stop-color="#93350f" />
+    </linearGradient>
+    <linearGradient id="lilyBeanie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd95e" />
+      <stop offset="100%" stop-color="#e4a92b" />
+    </linearGradient>
+    <linearGradient id="lilyBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eab53a" />
+      <stop offset="100%" stop-color="#c98f1c" />
+    </linearGradient>
+    <linearGradient id="lilySweater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#63aca6" />
+      <stop offset="65%" stop-color="#4a918b" />
+      <stop offset="100%" stop-color="#3a7a75" />
+    </linearGradient>
+    <linearGradient id="lilyDenim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6283b3" />
+      <stop offset="100%" stop-color="#465f8a" />
+    </linearGradient>
+    <linearGradient id="lilyShoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f294a8" />
+      <stop offset="100%" stop-color="#cc6a80" />
+    </linearGradient>
+    <ellipse id="lilyShadow" cx="180" cy="492" rx="48" ry="8" fill="#2c2924" opacity="0.16" />
+  </defs>
+
+  <rect width="360" height="520" fill="#ffffff" />
+  <use href="#lilyShadow" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M159 420 L158 478 L177 478 L179 420 Z" fill="url(#lilyDenim)" />
+    <path d="M181 420 L183 478 L202 478 L201 420 Z" fill="url(#lilyDenim)" />
+    <!-- заплатка на колене -->
+    <rect x="161" y="446" width="13" height="11" rx="2" fill="#8aa6cf" stroke-width="1.6" />
+    <path d="M163 448 L172 448 M163 455 L172 455" stroke="#3d5478" stroke-width="1" stroke-dasharray="2 2" />
+    <g fill="none" stroke="#3b5076" stroke-width="1.3" opacity="0.7">
+      <path d="M161 470 Q168 473 176 470" />
+      <path d="M184 470 Q192 473 200 470" />
+      <path d="M186 436 Q192 440 198 436" />
+    </g>
+
+    <g id="shoes">
+      <path d="M151 476 Q164 472 178 476 Q181 482 180 487 Q179 490 174 490 L150 490 Q145 490 145 486 Q146 479 151 476 Z" fill="url(#lilyShoe)" />
+      <path d="M146 484 Q162 485 179 484" fill="none" stroke="#fbeef1" stroke-width="3" />
+      <path d="M146 484 Q162 485 179 484" fill="none" stroke="#262421" stroke-width="1.3" />
+      <path d="M156 477 Q164 480 172 477" fill="none" stroke="#fbeef1" stroke-width="2.4" />
+
+      <path d="M182 476 Q196 472 209 476 Q215 479 215 486 Q215 490 210 490 L186 490 Q181 490 180 487 Q179 482 182 476 Z" fill="url(#lilyShoe)" />
+      <path d="M181 484 Q198 485 214 484" fill="none" stroke="#fbeef1" stroke-width="3" />
+      <path d="M181 484 Q198 485 214 484" fill="none" stroke="#262421" stroke-width="1.3" />
+      <path d="M188 477 Q196 480 204 477" fill="none" stroke="#fbeef1" stroke-width="2.4" />
+    </g>
+  </g>
+
+  <g id="torso-and-arms" stroke="#262421" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- левая рука (рукав) -->
+    <path d="M151 340 C143 342, 140 350, 138 360 L133 392 Q132 400 134 408 L136 415 L147 414 L146 402 Q145 396 147 390 L154 358 Z" fill="url(#lilySweater)" />
+    <ellipse cx="139" cy="384" rx="5" ry="8" fill="#356d69" stroke-width="1.5" />
+    <path d="M135 378 L143 390" stroke="#a9d5d0" stroke-width="1" stroke-dasharray="2 2" />
+    <path d="M134 407 Q140 409 146 407" fill="none" stroke-width="1.5" />
+
+    <g id="left-hand" transform="translate(55.3,210) scale(0.7)">
+      <path d="M114 291 Q109 298 109 306 L109 317 Q109 321 112 321 Q114 321 114 317 L114 321 Q114 325 117 325 Q119 325 119 320 L119 322 Q119 325 122 325 Q124 325 124 319 L124 317 Q124 320 127 320 Q129 319 129 314 L128 291 Z" fill="url(#lilySkin)" stroke-width="2.8" />
+      <path d="M126 296 Q132 301 131 309 Q130 312 127 310 Q125 307 125 303" fill="url(#lilySkin)" stroke-width="2.6" />
+      <line x1="114" y1="308" x2="114" y2="318" stroke-width="2" />
+      <line x1="119" y1="308" x2="119" y2="321" stroke-width="2" />
+      <line x1="124" y1="309" x2="124" y2="319" stroke-width="2" />
+    </g>
+
+    <!-- правая рука (рукав) -->
+    <path d="M209 340 C217 342, 220 350, 222 360 L227 392 Q228 400 226 408 L224 415 L213 414 L214 402 Q215 396 213 390 L206 358 Z" fill="url(#lilySweater)" />
+    <path d="M226 407 Q220 409 214 407" fill="none" stroke-width="1.5" />
+
+    <g id="right-hand" transform="translate(52.7,210) scale(0.7)">
+      <path d="M246 291 Q251 298 251 306 L251 317 Q251 321 248 321 Q246 321 246 317 L246 321 Q246 325 243 325 Q241 325 241 320 L241 322 Q241 325 238 325 Q236 325 236 319 L236 317 Q236 320 233 320 Q231 319 231 314 L232 291 Z" fill="url(#lilySkin)" stroke-width="2.8" />
+      <path d="M234 296 Q228 301 229 309 Q230 312 233 310 Q235 307 235 303" fill="url(#lilySkin)" stroke-width="2.6" />
+      <line x1="246" y1="308" x2="246" y2="318" stroke-width="2" />
+      <line x1="241" y1="308" x2="241" y2="321" stroke-width="2" />
+      <line x1="236" y1="309" x2="236" y2="319" stroke-width="2" />
+    </g>
+
+    <!-- свитер -->
+    <path d="M161 336 Q180 344 199 336 C209 338, 215 343, 216 350 C215 362, 213 376, 212 390 C211 402, 211 412, 212 420 Q212 426 204 427 Q180 431 156 427 Q148 426 148 420 C149 412, 149 402, 148 390 C147 376, 145 362, 144 350 C145 343, 151 338, 161 336 Z" fill="url(#lilySweater)" />
+    <path d="M146 368 Q180 374 214 368 L213.5 377 Q180 383 146.5 377 Z" fill="#efe6d2" stroke-width="1.6" />
+    <path d="M147 383 Q180 389 213 383 L213 388 Q180 394 147 388 Z" fill="#efe6d2" stroke-width="1.4" />
+    <path d="M148 417 Q180 422 212 417" fill="none" stroke-width="1.6" />
+    <g stroke="#2f6662" stroke-width="1.1" opacity="0.7">
+      <line x1="156" y1="419" x2="156" y2="426" /><line x1="166" y1="420" x2="166" y2="428" />
+      <line x1="176" y1="421" x2="176" y2="429" /><line x1="186" y1="421" x2="186" y2="429" />
+      <line x1="196" y1="420" x2="196" y2="428" /><line x1="205" y1="419" x2="205" y2="426" />
+    </g>
+    <!-- горловина -->
+    <path d="M165 338 Q180 349 195 338" fill="#e6b597" stroke="none" />
+    <path d="M161 337 Q180 352 199 337" fill="none" stroke-width="2.4" />
+    <path d="M163 340 Q180 355 197 340" fill="none" stroke="#2f6662" stroke-width="1.2" />
+    <!-- пятнышко какао -->
+    <ellipse cx="192" cy="401" rx="5" ry="3.5" fill="#7a5a44" stroke="none" opacity="0.45" />
+  </g>
+
+  <g id="head" transform="translate(9,183) scale(0.95)">
+    <path d="M168 144 L168 162 Q180 168 192 162 L192 144 Z" fill="url(#lilySkin)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+
+    <!-- хвостики (за головой) -->
+    <g id="pigtails" stroke="#262421" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M141 102 C124 102, 113 117, 115 134 C117 147, 128 152, 133 141 C126 132, 130 120, 142 115 Z" fill="url(#lilyHair)" />
+      <path d="M219 102 C236 102, 247 117, 245 134 C243 147, 232 152, 227 141 C234 132, 230 120, 218 115 Z" fill="url(#lilyHair)" />
+      <path d="M124 120 Q120 130 124 140" fill="none" stroke="#f59d62" stroke-width="1.4" opacity="0.6" />
+      <path d="M236 120 Q240 130 236 140" fill="none" stroke="#f59d62" stroke-width="1.4" opacity="0.6" />
+      <circle cx="140" cy="109" r="4.5" fill="#f28aa2" stroke-width="1.8" />
+      <circle cx="220" cy="109" r="4.5" fill="#f28aa2" stroke-width="1.8" />
+    </g>
+
+    <g id="left-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 103 C133 99, 128 105, 129 113 C129 119, 132 123, 134 127 C136 131, 141 130, 142 124" fill="url(#lilySkin)" stroke-width="2.3" />
+      <path d="M139 106 C133 104, 132 110, 133 116" fill="none" stroke="#a8735a" stroke-width="1.5" />
+    </g>
+    <g id="right-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M219 103 C227 99, 232 105, 231 113 C231 119, 228 123, 226 127 C224 131, 219 130, 218 124" fill="url(#lilySkin)" stroke-width="2.3" />
+      <path d="M221 106 C227 104, 228 110, 227 116" fill="none" stroke="#a8735a" stroke-width="1.5" />
+    </g>
+
+    <!-- лицо: круглее, чем у взрослых -->
+    <path d="M140 94 Q140 56 180 56 Q220 56 220 94 Q222 127 204 144 Q180 159 156 144 Q138 127 140 94 Z" fill="url(#lilySkin)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+
+    <g stroke="none">
+      <ellipse cx="156" cy="126" rx="10.5" ry="6" fill="#f08a8a" opacity="0.38" />
+      <ellipse cx="204" cy="126" rx="10.5" ry="6" fill="#f08a8a" opacity="0.38" />
+    </g>
+    <g fill="#b8653a" stroke="none" opacity="0.6">
+      <circle cx="153" cy="121" r="1" /><circle cx="158" cy="123" r="1" /><circle cx="155" cy="126" r="0.9" /><circle cx="161" cy="120" r="0.8" />
+      <circle cx="207" cy="121" r="1" /><circle cx="202" cy="123" r="1" /><circle cx="205" cy="126" r="0.9" /><circle cx="199" cy="120" r="0.8" />
+      <circle cx="176" cy="118" r="0.8" /><circle cx="184" cy="118" r="0.8" />
+    </g>
+
+    <!-- глаза: крупнее, как у ребёнка; зелёные, как у мамы -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="110" rx="12.5" ry="11" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <ellipse cx="198" cy="110" rx="12.5" ry="11" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle cx="162.5" cy="111" r="6.6" fill="#4f6e52" stroke="none" />
+      <circle cx="198.5" cy="111" r="6.6" fill="#4f6e52" stroke="none" />
+      <circle cx="162.5" cy="111" r="3.4" fill="#1e1815" stroke="none" />
+      <circle cx="198.5" cy="111" r="3.4" fill="#1e1815" stroke="none" />
+      <circle cx="160.3" cy="108.4" r="2" fill="#ffffff" stroke="none" />
+      <circle cx="196.3" cy="108.4" r="2" fill="#ffffff" stroke="none" />
+      <circle cx="164.6" cy="113.4" r="1" fill="#ffffff" stroke="none" opacity="0.85" />
+      <circle cx="200.6" cy="113.4" r="1" fill="#ffffff" stroke="none" opacity="0.85" />
+
+      <path d="M149.5 108 Q162 97.5 174.5 108" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M185.5 108 Q198 97.5 210.5 108" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M150 106 Q147 103 145.5 102" stroke="#262421" stroke-width="1.7" />
+      <path d="M153 103 Q151 100 150 98.5" stroke="#262421" stroke-width="1.6" />
+      <path d="M210 106 Q213 103 214.5 102" stroke="#262421" stroke-width="1.7" />
+      <path d="M207 103 Q209 100 210 98.5" stroke="#262421" stroke-width="1.6" />
+    </g>
+
+    <path d="M152 99 Q162 95 171 98" fill="none" stroke="#a8461a" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M189 98 Q198 95 208 99" fill="none" stroke="#a8461a" stroke-width="2.4" stroke-linecap="round" />
+
+    <path d="M180 114 Q178.5 119 178.5 122 Q181 125 184 123" fill="none" stroke="#262421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- улыбка без переднего зуба -->
+    <path d="M170 132 Q180 143 190 132 Z" fill="#7a2e2e" stroke="#262421" stroke-width="2" stroke-linejoin="round" />
+    <rect x="172.5" y="132.6" width="15" height="3.4" rx="0.8" fill="#ffffff" stroke="none" />
+    <rect x="178.6" y="132.4" width="2.8" height="4" fill="#7a2e2e" stroke="none" />
+    <path d="M175 138.5 Q180 140.5 185 138.5" fill="none" stroke="#e7707e" stroke-width="2" stroke-linecap="round" />
+
+    <!-- чёлка -->
+    <path transform="translate(0,-6)" d="M145 91 Q151 101 159 94 Q166 102 173 95 Q180 102 187 95 Q194 102 201 94 Q209 101 215 91 Z" fill="url(#lilyHair)" stroke="#262421" stroke-width="2.2" stroke-linejoin="round" />
+
+    <!-- шапка с помпоном -->
+    <g id="beanie" transform="translate(0,-9)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M138 82 C136 54, 154 36, 180 36 C206 36, 224 54, 222 82 Z" fill="url(#lilyBeanie)" />
+      <g fill="none" stroke="#d39a22" stroke-width="1.4" opacity="0.75">
+        <path d="M158 44 Q154 60 155 78" /><path d="M180 38 L180 78" /><path d="M202 44 Q206 60 205 78" />
+      </g>
+      <path d="M134 78 Q180 70 226 78 L227 93 Q180 85 133 93 Z" fill="url(#lilyBand)" />
+      <g stroke="#a9760f" stroke-width="1.2" opacity="0.7">
+        <line x1="142" y1="78" x2="142" y2="91" /><line x1="152" y1="76" x2="152" y2="89" /><line x1="162" y1="75" x2="162" y2="88" />
+        <line x1="172" y1="74" x2="172" y2="87" /><line x1="182" y1="74" x2="182" y2="87" /><line x1="192" y1="74" x2="192" y2="87" />
+        <line x1="202" y1="75" x2="202" y2="88" /><line x1="212" y1="76" x2="212" y2="89" /><line x1="220" y1="77" x2="220" y2="90" />
+      </g>
+      <path d="M180 18 Q186 17 189 21 Q195 22 194 28 Q198 33 193 37 Q192 43 186 42 Q181 46 176 42 Q170 43 168 37 Q163 33 167 28 Q166 22 172 21 Q175 17 180 18 Z" fill="url(#lilyBeanie)" />
+      <g fill="none" stroke="#d39a22" stroke-width="1.2" opacity="0.8">
+        <path d="M174 26 Q177 30 175 34" /><path d="M184 25 Q182 30 185 35" /><path d="M179 36 Q181 39 179 41" />
+      </g>
+    </g>
+  </g>
+</svg>

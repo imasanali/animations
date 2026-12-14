@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9be9b" />
+      <stop offset="100%" stop-color="#d49e78" />
+    </linearGradient>
+
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f4f0" />
+      <stop offset="65%" stop-color="#e6e2d8" />
+      <stop offset="100%" stop-color="#d3cdc0" />
+    </linearGradient>
+
+    <linearGradient id="pantsGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c828a" />
+      <stop offset="100%" stop-color="#5a6068" />
+    </linearGradient>
+
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e3d2c" />
+      <stop offset="50%" stop-color="#35281c" />
+      <stop offset="100%" stop-color="#221911" />
+    </linearGradient>
+
+    <ellipse id="groundShadow" cx="180" cy="492" rx="74" ry="11" fill="#2c2924" opacity="0.16" />
+  </defs>
+
+  <rect width="360" height="520" fill="#ffffff" />
+  <use href="#groundShadow" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M144 304
+             Q180 310 216 304
+             C221 356, 224 416, 226 468
+             Q226 475 218 475
+             L197 475
+             Q190 475 190 468
+             C188 424, 185 378, 180 344
+             C175 378, 172 424, 170 468
+             Q170 475 163 475
+             L142 475
+             Q134 475 134 468
+             C136 416, 139 356, 144 304 Z" fill="url(#pantsGrad)" />
+
+    <g fill="none" stroke="#3f444b" stroke-width="1.6" opacity="0.7">
+      <path d="M143 324 Q149 336 147 352" />
+      <path d="M217 324 Q211 336 213 352" />
+      <path d="M180 312 L180 342" />
+      <path d="M174 342 Q180 346 186 342" />
+      <path d="M150 355 Q160 362 168 354" />
+      <path d="M146 392 Q156 397 166 393" />
+      <path d="M144 405 Q155 412 166 404" />
+      <path d="M141 456 Q154 461 168 457" />
+      <path d="M192 360 Q204 366 214 358" />
+      <path d="M194 396 Q205 401 216 395" />
+      <path d="M196 415 Q208 420 218 412" />
+      <path d="M192 457 Q206 461 219 456" />
+    </g>
+
+    <ellipse cx="148" cy="432" rx="8" ry="4" fill="#6b6257" stroke="none" opacity="0.45" />
+    <ellipse cx="211" cy="388" rx="6" ry="3.5" fill="#6b6257" stroke="none" opacity="0.4" />
+    <circle cx="155" cy="442" r="2.2" fill="#5e554a" stroke="none" opacity="0.4" />
+
+    <g>
+      <path d="M135 473
+               Q152 471 169 473
+               Q174 479 173 486
+               Q173 490 167 490
+               L133 490
+               Q127 490 127 485
+               Q127 477 135 473 Z" fill="#46494e" />
+      <path d="M128 483 Q150 484 172 483 L172 488 Q150 490 128 488 Z" fill="#dcd8cf" stroke="none" />
+      <path d="M128 484 Q150 485 172 484" fill="none" stroke="#262421" stroke-width="1.5" />
+      <path d="M145 474 Q151 476 157 474" fill="none" stroke="#d9d5cc" stroke-width="1.8" />
+      <path d="M144 478 Q151 480 158 478" fill="none" stroke="#d9d5cc" stroke-width="1.8" />
+
+      <path d="M191 473
+               Q208 471 225 473
+               Q233 477 233 485
+               Q233 490 227 490
+               L193 490
+               Q187 490 187 486
+               Q186 479 191 473 Z" fill="#46494e" />
+      <path d="M188 483 Q210 484 232 483 L232 488 Q210 490 188 488 Z" fill="#dcd8cf" stroke="none" />
+      <path d="M188 484 Q210 485 232 484" fill="none" stroke="#262421" stroke-width="1.5" />
+      <path d="M203 474 Q209 476 215 474" fill="none" stroke="#d9d5cc" stroke-width="1.8" />
+      <path d="M202 478 Q209 480 216 478" fill="none" stroke="#d9d5cc" stroke-width="1.8" />
+    </g>
+  </g>
+
+  <g id="torso-and-arms" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M134 176
+             C122 178, 118 188, 114 202
+             L105 244
+             Q103 254 106 264
+             L114 293
+             L128 291
+             L124 256
+             Q123 250 125 244
+             L142 194 Z" fill="url(#skinGrad)" />
+    <path d="M114 246 Q119 249 123 246" fill="none" stroke="#a67250" stroke-width="1.6" />
+    <path d="M111 262 Q115 274 117 284" fill="none" stroke="#a67250" stroke-width="1.3" opacity="0.6" />
+
+    <g id="left-hand">
+      <path d="M114 291
+               Q109 298 109 306
+               L109 317
+               Q109 321 112 321
+               Q114 321 114 317
+               L114 321
+               Q114 325 117 325
+               Q119 325 119 320
+               L119 322
+               Q119 325 122 325
+               Q124 325 124 319
+               L124 317
+               Q124 320 127 320
+               Q129 319 129 314
+               L128 291 Z" fill="url(#skinGrad)" stroke-width="2.2" />
+      <path d="M126 296 Q132 301 131 309 Q130 312 127 310 Q125 307 125 303" fill="url(#skinGrad)" stroke-width="2.1" />
+      <line x1="114" y1="308" x2="114" y2="318" stroke-width="1.7" />
+      <line x1="119" y1="308" x2="119" y2="321" stroke-width="1.7" />
+      <line x1="124" y1="309" x2="124" y2="319" stroke-width="1.7" />
+      <path d="M112 303 Q118 304 123 303" fill="none" stroke="#a67250" stroke-width="1.3" />
+    </g>
+
+    <path d="M226 176
+             C238 178, 242 188, 246 202
+             L255 244
+             Q257 254 254 264
+             L246 293
+             L232 291
+             L236 256
+             Q237 250 235 244
+             L218 194 Z" fill="url(#skinGrad)" />
+    <path d="M246 246 Q241 249 237 246" fill="none" stroke="#a67250" stroke-width="1.6" />
+    <path d="M249 262 Q245 274 243 284" fill="none" stroke="#a67250" stroke-width="1.3" opacity="0.6" />
+
+    <g id="right-hand">
+      <path d="M246 291
+               Q251 298 251 306
+               L251 317
+               Q251 321 248 321
+               Q246 321 246 317
+               L246 321
+               Q246 325 243 325
+               Q241 325 241 320
+               L241 322
+               Q241 325 238 325
+               Q236 325 236 319
+               L236 317
+               Q236 320 233 320
+               Q231 319 231 314
+               L232 291 Z" fill="url(#skinGrad)" stroke-width="2.2" />
+      <path d="M234 296 Q228 301 229 309 Q230 312 233 310 Q235 307 235 303" fill="url(#skinGrad)" stroke-width="2.1" />
+      <line x1="246" y1="308" x2="246" y2="318" stroke-width="1.7" />
+      <line x1="241" y1="308" x2="241" y2="321" stroke-width="1.7" />
+      <line x1="236" y1="309" x2="236" y2="319" stroke-width="1.7" />
+      <path d="M248 303 Q242 304 237 303" fill="none" stroke="#a67250" stroke-width="1.3" />
+    </g>
+
+    <path d="M148 165
+             Q180 185 212 165
+             C224 167, 232 173, 234 183
+             C232 198, 229 212, 227 226
+             C224 254, 222 284, 219 312
+             Q218 318 210 319
+             Q180 325 150 319
+             Q142 318 141 312
+             C138 284, 136 254, 133 226
+             C131 212, 128 198, 126 183
+             C128 173, 136 167, 148 165 Z" fill="url(#shirtGrad)" />
+
+    <path d="M148 165 Q180 196 212 165" fill="none" stroke="#262421" stroke-width="2.6" />
+    <path d="M152 168 Q180 194 208 168" fill="#c9a07e" stroke="none" />
+    <path d="M154 170 Q180 199 206 170" fill="none" stroke="#a69f91" stroke-width="1.3" />
+    <path d="M162 174 Q173 179 178 177" fill="none" stroke="#9e6d4d" stroke-width="1.4" opacity="0.65" />
+    <path d="M198 174 Q187 179 182 177" fill="none" stroke="#9e6d4d" stroke-width="1.4" opacity="0.65" />
+
+    <g fill="none" stroke="#9e988c" stroke-width="1.6" opacity="0.75">
+      <path d="M152 215 Q166 224 178 216" />
+      <path d="M188 228 Q202 234 214 225" />
+      <path d="M158 275 Q180 284 204 274" />
+      <path d="M144 312 Q180 318 216 312" stroke-width="1.3" />
+    </g>
+
+    <g stroke="none">
+      <path d="M161 218
+               Q168 210 177 215
+               Q184 221 178 229
+               Q174 235 175 245
+               Q173 249 170 244
+               Q170 233 163 230
+               Q157 225 161 218 Z" fill="#6d4734" opacity="0.72" />
+      <ellipse cx="170" cy="224" rx="14" ry="9" fill="#9c7b5c" opacity="0.28" />
+
+      <path d="M147 254
+               Q154 249 160 255
+               Q163 262 155 266
+               Q148 267 146 260 Z" fill="#9e8747" opacity="0.62" />
+
+      <path d="M196 242
+               Q204 238 211 244
+               Q213 251 205 253
+               Q198 253 196 247 Z" fill="#78756e" opacity="0.52" />
+
+      <circle cx="185" cy="212" r="2.2" fill="#6d4734" opacity="0.65" />
+      <circle cx="155" cy="242" r="1.8" fill="#6d4734" opacity="0.55" />
+      <circle cx="201" cy="262" r="2.3" fill="#8a6c4b" opacity="0.5" />
+    </g>
+  </g>
+
+  <g id="head">
+    <path d="M166 144 L166 172 Q180 180 194 172 L194 144 Z" fill="url(#skinGrad)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M167 154 Q180 163 193 154" fill="none" stroke="#9e6d4d" stroke-width="2" opacity="0.55" stroke-linecap="round" />
+    <path d="M176 164 Q180 167 184 164" fill="none" stroke="#9e6d4d" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+
+    <g id="left-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 101
+               C133 97, 128 103, 129 111
+               C129 117, 132 121, 134 125
+               C136 129, 141 128, 142 122" fill="url(#skinGrad)" stroke-width="2.3" />
+      <path d="M139 104 C133 102, 132 108, 133 114" fill="none" stroke="#6e4830" stroke-width="1.6" />
+      <path d="M138 108 C135 110, 135 116, 138 118" fill="none" stroke="#6e4830" stroke-width="1.5" />
+      <path d="M141 112 Q138 114 141 117" fill="none" stroke="#6e4830" stroke-width="1.5" />
+    </g>
+
+    <g id="right-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M219 101
+               C227 97, 232 103, 231 111
+               C231 117, 228 121, 226 125
+               C224 129, 219 128, 218 122" fill="url(#skinGrad)" stroke-width="2.3" />
+      <path d="M221 104 C227 102, 228 108, 227 114" fill="none" stroke="#6e4830" stroke-width="1.6" />
+      <path d="M222 108 C225 110, 225 116, 222 118" fill="none" stroke="#6e4830" stroke-width="1.5" />
+      <path d="M219 112 Q222 114 219 117" fill="none" stroke="#6e4830" stroke-width="1.5" />
+    </g>
+
+    <path d="M140 94
+             Q140 56 180 56
+             Q220 56 220 94
+             Q221 128 202 146
+             Q180 158 158 146
+             Q139 128 140 94 Z" fill="url(#skinGrad)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+
+    <g fill="none" stroke="#9e6d4d" stroke-linecap="round" opacity="0.6">
+      <path d="M164 78 Q180 75 196 78" stroke-width="1.3" />
+      <path d="M168 82 Q180 80 192 82" stroke-width="1.2" />
+      <line x1="177" y1="88" x2="177" y2="93" stroke-width="1.3" />
+      <line x1="183" y1="88" x2="183" y2="93" stroke-width="1.3" />
+    </g>
+
+    <g stroke="none">
+      <ellipse cx="162" cy="115" rx="12.5" ry="6.5" fill="#6e5678" opacity="0.45" />
+      <ellipse cx="198" cy="115" rx="12.5" ry="6.5" fill="#6e5678" opacity="0.45" />
+      <ellipse cx="162" cy="117" rx="9.5" ry="3.5" fill="#8b4a5e" opacity="0.28" />
+      <ellipse cx="198" cy="117" rx="9.5" ry="3.5" fill="#8b4a5e" opacity="0.28" />
+    </g>
+    <path d="M151 116 Q162 121 173 116" fill="none" stroke="#6e4b66" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+    <path d="M187 116 Q198 121 209 116" fill="none" stroke="#6e4b66" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+
+    <g fill="#2f2722" opacity="0.34">
+      <path d="M143 116
+               Q145 138 160 147
+               Q180 158 200 147
+               Q215 138 217 116
+               Q210 125 202 127
+               Q193 126 180 128
+               Q167 126 158 127
+               Q150 125 143 116 Z" />
+    </g>
+    <g fill="#241e1a" opacity="0.48">
+      <circle cx="152" cy="127" r="1.1" /><circle cx="158" cy="132" r="1.1" /><circle cx="164" cy="137" r="1.1" />
+      <circle cx="170" cy="142" r="1.1" /><circle cx="176" cy="145" r="1.1" /><circle cx="182" cy="146" r="1.1" />
+      <circle cx="188" cy="145" r="1.1" /><circle cx="194" cy="142" r="1.1" /><circle cx="200" cy="137" r="1.1" />
+      <circle cx="206" cy="132" r="1.1" /><circle cx="211" cy="126" r="1.1" /><circle cx="156" cy="139" r="1.1" />
+      <circle cx="166" cy="145" r="1.1" /><circle cx="194" cy="145" r="1.1" /><circle cx="204" cy="139" r="1.1" />
+      <circle cx="179" cy="149" r="1.1" /><circle cx="185" cy="149" r="1.1" /><circle cx="173" cy="148" r="1.1" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="104" rx="11.5" ry="8.5" fill="#f5ece9" stroke="#262421" stroke-width="2.1" />
+      <ellipse cx="198" cy="104" rx="11.5" ry="8.5" fill="#f5ece9" stroke="#262421" stroke-width="2.1" />
+
+      <circle cx="162" cy="104.5" r="5.3" fill="#59473d" stroke="none" />
+      <circle cx="198" cy="104.5" r="5.3" fill="#59473d" stroke="none" />
+      <circle cx="162" cy="104.5" r="2.7" fill="#1e1815" stroke="none" />
+      <circle cx="198" cy="104.5" r="2.7" fill="#1e1815" stroke="none" />
+      <circle cx="160.3" cy="102.6" r="1.5" fill="#ffffff" stroke="none" />
+      <circle cx="196.3" cy="102.6" r="1.5" fill="#ffffff" stroke="none" />
+      <circle cx="163.8" cy="106.2" r="0.8" fill="#ffffff" stroke="none" opacity="0.8" />
+      <circle cx="199.8" cy="106.2" r="0.8" fill="#ffffff" stroke="none" opacity="0.8" />
+
+      <path d="M150.5 103 Q162 94.5 173.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M186.5 103 Q198 94.5 209.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M153 96 Q162 91 171 96" fill="none" stroke="#8c5e42" stroke-width="1.2" opacity="0.7" />
+      <path d="M189 96 Q198 91 207 96" fill="none" stroke="#8c5e42" stroke-width="1.2" opacity="0.7" />
+
+      <line x1="153" y1="105" x2="157" y2="105" stroke="#c95b5b" stroke-width="1.1" opacity="0.7" />
+      <line x1="203" y1="105" x2="207" y2="105" stroke="#c95b5b" stroke-width="1.1" opacity="0.7" />
+    </g>
+
+    <path d="M150 91 Q162 86 173 91" fill="none" stroke="#36281c" stroke-width="3" stroke-linecap="round" />
+    <path d="M187 91 Q198 86 210 91" fill="none" stroke="#36281c" stroke-width="3" stroke-linecap="round" />
+
+    <path d="M180 103 Q178 112 177 119 Q181 123 186 120" fill="none" stroke="#262421" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M174 117 Q172 119 175 121" fill="none" stroke="#6e4830" stroke-width="1.4" stroke-linecap="round" />
+    <ellipse cx="181" cy="119" rx="4.5" ry="3" fill="#d97b6c" opacity="0.25" />
+    <path d="M167 123 Q163 129 164 135" fill="none" stroke="#9e6d4d" stroke-width="1.3" opacity="0.6" stroke-linecap="round" />
+    <path d="M193 123 Q197 129 196 135" fill="none" stroke="#9e6d4d" stroke-width="1.3" opacity="0.6" stroke-linecap="round" />
+
+    <path d="M169 134 Q177 131 183 133 Q188 135 193 132" fill="none" stroke="#262421" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M176 138 Q181 140 186 138" fill="none" stroke="#8c5e42" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+
+    <g id="messy-hair" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M137 104
+               Q131 82 142 62
+               Q154 42 182 42
+               Q210 42 220 63
+               Q229 82 223 105
+               Q218 86 211 76
+               Q204 67 195 75
+               Q188 64 178 73
+               Q168 62 158 76
+               Q148 68 143 85
+               Q140 94 137 104 Z" fill="url(#hairGrad)" stroke="#262421" stroke-width="2.5" />
+
+      <path d="M148 52 Q137 44 135 54" fill="none" stroke="#2c2016" stroke-width="3" />
+      <path d="M206 49 Q221 43 222 55" fill="none" stroke="#2c2016" stroke-width="3" />
+      <path d="M174 43 Q176 33 183 41" fill="none" stroke="#2c2016" stroke-width="2.8" />
+
+      <g fill="none" stroke="#8a745c" stroke-width="1.6" opacity="0.55">
+        <path d="M154 58 Q163 50 172 56" />
+        <path d="M184 54 Q195 48 205 57" />
+        <path d="M145 75 Q150 65 157 70" />
+      </g>
+    </g>
+  </g>
+</svg>

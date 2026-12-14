@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d3ba" />
+      <stop offset="100%" stop-color="#e3b192" />
+    </linearGradient>
+
+    <linearGradient id="robeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a58bb5" />
+      <stop offset="60%" stop-color="#8b709c" />
+      <stop offset="100%" stop-color="#725882" />
+    </linearGradient>
+
+    <linearGradient id="trimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6eef7" />
+      <stop offset="100%" stop-color="#dfd1e3" />
+    </linearGradient>
+
+    <linearGradient id="gingerHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e67332" />
+      <stop offset="50%" stop-color="#c44d1b" />
+      <stop offset="100%" stop-color="#8f320e" />
+    </linearGradient>
+
+    <linearGradient id="slipperGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e89bb0" />
+      <stop offset="100%" stop-color="#c7778d" />
+    </linearGradient>
+
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="55%" stop-color="#e6be4c" />
+      <stop offset="100%" stop-color="#b5891d" />
+    </linearGradient>
+
+    <ellipse id="groundShadow" cx="180" cy="496" rx="74" ry="10" fill="#2c2924" opacity="0.16" />
+  </defs>
+
+  <rect width="360" height="520" fill="#ffffff" />
+  <use href="#groundShadow" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M152 426 L150 472 L168 472 L168 426 Z" fill="url(#skinGrad)" />
+    <path d="M192 426 L192 472 L210 472 L208 426 Z" fill="url(#skinGrad)" />
+
+    <path d="M152 445 Q159 448 166 445" fill="none" stroke="#b58365" stroke-width="1.3" opacity="0.5" />
+    <path d="M194 445 Q201 448 208 445" fill="none" stroke="#b58365" stroke-width="1.3" opacity="0.5" />
+
+    <g>
+      <path d="M138 471
+               Q154 467 170 471
+               Q174 478 173 485
+               Q172 489 166 489
+               L135 489
+               Q129 489 129 483
+               Q130 475 138 471 Z" fill="url(#slipperGrad)" />
+      <path d="M143 471 Q156 475 168 471" fill="none" stroke="#f7dce3" stroke-width="3.6" />
+      <path d="M143 471 Q156 475 168 471" fill="none" stroke="#262421" stroke-width="1.4" />
+      <path d="M131 485 Q151 486 171 485" fill="none" stroke="#5e434b" stroke-width="1.8" />
+
+      <path d="M190 471
+               Q206 467 222 471
+               Q229 475 230 483
+               Q230 489 224 489
+               L193 489
+               Q187 489 186 485
+               Q184 478 190 471 Z" fill="url(#slipperGrad)" />
+      <path d="M192 471 Q204 475 217 471" fill="none" stroke="#f7dce3" stroke-width="3.6" />
+      <path d="M192 471 Q204 475 217 471" fill="none" stroke="#262421" stroke-width="1.4" />
+      <path d="M188 485 Q208 487 228 485" fill="none" stroke="#5e434b" stroke-width="1.8" />
+    </g>
+  </g>
+
+  <g id="robe-and-arms" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136 176
+             C124 178, 120 188, 116 202
+             L107 244
+             Q105 254 108 264
+             L115 292
+             L128 290
+             L124 256
+             Q123 250 125 244
+             L142 194 Z" fill="url(#skinGrad)" />
+    <path d="M115 246 Q120 249 124 246" fill="none" stroke="#b58365" stroke-width="1.5" />
+
+    <g id="left-hand">
+      <path d="M115 290
+               Q110 297 110 305
+               L110 315
+               Q110 319 113 319
+               Q115 319 115 315
+               L115 319
+               Q115 323 118 323
+               Q120 323 120 318
+               L120 320
+               Q120 323 123 323
+               Q125 323 125 317
+               L125 315
+               Q125 318 128 318
+               Q130 317 129 312
+               L128 290 Z" fill="url(#skinGrad)" stroke-width="2.2" />
+      <path d="M126 295 Q132 300 131 307 Q130 310 127 308 Q125 305 125 301" fill="url(#skinGrad)" stroke-width="2.1" />
+      <line x1="115" y1="306" x2="115" y2="316" stroke-width="1.6" />
+      <line x1="120" y1="306" x2="120" y2="319" stroke-width="1.6" />
+      <line x1="125" y1="307" x2="125" y2="317" stroke-width="1.6" />
+      <path d="M113 302 Q119 303 124 302" fill="none" stroke="#b58365" stroke-width="1.3" />
+    </g>
+
+    <path d="M224 176
+             C236 178, 240 188, 244 202
+             L253 244
+             Q255 254 252 264
+             L245 292
+             L232 290
+             L236 256
+             Q237 250 235 244
+             L218 194 Z" fill="url(#skinGrad)" />
+    <path d="M245 246 Q240 249 236 246" fill="none" stroke="#b58365" stroke-width="1.5" />
+
+    <g id="right-hand">
+      <path d="M245 290
+               Q250 297 250 305
+               L250 315
+               Q250 319 247 319
+               Q245 319 245 315
+               L245 319
+               Q245 323 242 323
+               Q240 323 240 318
+               L240 320
+               Q240 323 237 323
+               Q235 323 235 317
+               L235 315
+               Q235 318 232 318
+               Q230 317 231 312
+               L232 290 Z" fill="url(#skinGrad)" stroke-width="2.2" />
+      <path d="M234 295 Q228 300 229 307 Q230 310 233 308 Q235 305 235 301" fill="url(#skinGrad)" stroke-width="2.1" />
+      <line x1="245" y1="306" x2="245" y2="316" stroke-width="1.6" />
+      <line x1="240" y1="306" x2="240" y2="319" stroke-width="1.6" />
+      <line x1="235" y1="307" x2="235" y2="317" stroke-width="1.6" />
+      <path d="M247 302 Q241 303 236 302" fill="none" stroke="#b58365" stroke-width="1.3" />
+    </g>
+
+    <path d="M148 165
+             Q180 175 212 165
+             C224 167, 232 173, 234 183
+             C232 198, 229 212, 227 226
+             C224 254, 222 284, 219 312
+             C221 346, 224 382, 226 418
+             Q226 427 214 428
+             Q180 434 146 428
+             Q134 427 134 418
+             C136 382, 139 346, 141 312
+             C138 284, 136 254, 133 226
+             C131 212, 128 198, 126 183
+             C128 173, 136 167, 148 165 Z" fill="url(#robeGrad)" />
+
+    <path d="M152 166 Q180 198 208 166" fill="none" stroke="#262421" stroke-width="2.5" />
+    <path d="M155 168 Q180 195 205 168" fill="#e8bba0" stroke="none" />
+    <path d="M162 174 Q173 179 178 177" fill="none" stroke="#b58365" stroke-width="1.4" opacity="0.65" />
+    <path d="M198 174 Q187 179 182 177" fill="none" stroke="#b58365" stroke-width="1.4" opacity="0.65" />
+
+    <path d="M151 167 Q166 196 180 212 L180 428" fill="none" stroke="url(#trimGrad)" stroke-width="4.5" />
+    <path d="M151 167 Q166 196 180 212 L180 428" fill="none" stroke="#262421" stroke-width="1.6" />
+    <path d="M209 167 Q194 196 180 212" fill="none" stroke="url(#trimGrad)" stroke-width="4.5" />
+    <path d="M209 167 Q194 196 180 212" fill="none" stroke="#262421" stroke-width="1.6" />
+
+    <path d="M137 248 Q180 255 223 248 L224 257 Q180 264 136 257 Z" fill="url(#trimGrad)" />
+    <path d="M172 257 Q166 282 162 306 Q167 308 171 306 Q175 282 177 258 Z" fill="url(#trimGrad)" />
+    <path d="M183 258 Q188 284 192 308 Q197 307 199 304 Q194 280 188 257 Z" fill="url(#trimGrad)" />
+    <path d="M174 252 C164 246, 160 256, 173 255 Z" fill="url(#trimGrad)" />
+    <path d="M186 252 C196 246, 200 256, 187 255 Z" fill="url(#trimGrad)" />
+    <rect x="173" y="249" width="14" height="11" rx="4" fill="url(#trimGrad)" />
+
+    <path d="M142 284
+             Q153 282 164 284
+             L163 312
+             Q163 318 157 318
+             L148 318
+             Q142 318 142 312 Z" fill="#826794" />
+    <path d="M142 284 Q153 282 164 284 L164 290 Q153 288 142 290 Z" fill="url(#trimGrad)" />
+
+    <path d="M196 284
+             Q207 282 218 284
+             L218 312
+             Q218 318 212 318
+             L203 318
+             Q196 318 196 312 Z" fill="#826794" />
+    <path d="M196 284 Q207 282 218 284 L218 290 Q207 288 196 290 Z" fill="url(#trimGrad)" />
+
+    <g fill="none" stroke="#5d466b" stroke-width="1.6" opacity="0.7">
+      <path d="M152 215 Q166 224 178 216" />
+      <path d="M188 228 Q202 234 214 225" />
+      <path d="M156 275 Q180 284 204 274" />
+      <path d="M144 322 Q147 372 142 422" />
+      <path d="M162 334 Q164 380 162 424" />
+      <path d="M198 334 Q196 380 198 424" />
+      <path d="M216 322 Q213 372 218 422" />
+    </g>
+  </g>
+
+  <g id="head">
+    <path d="M166 144 L166 172 Q180 180 194 172 L194 144 Z" fill="url(#skinGrad)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M167 154 Q180 163 193 154" fill="none" stroke="#b58365" stroke-width="1.8" opacity="0.55" stroke-linecap="round" />
+
+    
+    <g id="left-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 101
+               C133 97, 128 103, 129 111
+               C129 117, 132 121, 134 125
+               C136 129, 141 128, 142 122" fill="url(#skinGrad)" stroke-width="2.3" />
+      <path d="M139 104 C133 102, 132 108, 133 114" fill="none" stroke="#8c5e42" stroke-width="1.6" />
+      <path d="M138 108 C135 110, 135 116, 138 118" fill="none" stroke="#8c5e42" stroke-width="1.5" />
+      <path d="M141 112 Q138 114 141 117" fill="none" stroke="#8c5e42" stroke-width="1.5" />
+      
+      <circle cx="137" cy="126" r="2.2" fill="url(#goldGrad)" stroke-width="1.4" />
+      <path d="M137 128 C133 132, 133 138, 137 139 C141 138, 141 132, 137 128 Z" fill="url(#goldGrad)" stroke-width="1.5" />
+      <circle cx="136.2" cy="134" r="0.8" fill="#ffffff" stroke="none" opacity="0.85" />
+    </g>
+
+    <g id="right-ear" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M219 101
+               C227 97, 232 103, 231 111
+               C231 117, 228 121, 226 125
+               C224 129, 219 128, 218 122" fill="url(#skinGrad)" stroke-width="2.3" />
+      <path d="M221 104 C227 102, 228 108, 227 114" fill="none" stroke="#8c5e42" stroke-width="1.6" />
+      <path d="M222 108 C225 110, 225 116, 222 118" fill="none" stroke="#8c5e42" stroke-width="1.5" />
+      <path d="M219 112 Q222 114 219 117" fill="none" stroke="#8c5e42" stroke-width="1.5" />
+      
+      <circle cx="223" cy="126" r="2.2" fill="url(#goldGrad)" stroke-width="1.4" />
+      <path d="M223 128 C219 132, 219 138, 223 139 C227 138, 227 132, 223 128 Z" fill="url(#goldGrad)" stroke-width="1.5" />
+      <circle cx="222.2" cy="134" r="0.8" fill="#ffffff" stroke="none" opacity="0.85" />
+    </g>
+
+    <path d="M140 94
+             Q140 56 180 56
+             Q220 56 220 94
+             Q221 128 202 146
+             Q180 158 158 146
+             Q139 128 140 94 Z" fill="url(#skinGrad)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+
+    <g stroke="none">
+      <ellipse cx="158" cy="119" rx="10" ry="5.5" fill="#e68a7a" opacity="0.35" />
+      <ellipse cx="202" cy="119" rx="10" ry="5.5" fill="#e68a7a" opacity="0.35" />
+    </g>
+    <g fill="#a85b34" stroke="none" opacity="0.55">
+      <circle cx="157" cy="116" r="1" /><circle cx="162" cy="118" r="1" /><circle cx="159" cy="121" r="0.9" />
+      <circle cx="203" cy="116" r="1" /><circle cx="198" cy="118" r="1" /><circle cx="201" cy="121" r="0.9" />
+    </g>
+
+    <path d="M152 114 Q162 117 172 114" fill="none" stroke="#b58365" stroke-width="1.1" opacity="0.5" stroke-linecap="round" />
+    <path d="M188 114 Q198 117 208 114" fill="none" stroke="#b58365" stroke-width="1.1" opacity="0.5" stroke-linecap="round" />
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <ellipse cx="198" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+
+      <circle cx="162" cy="104.5" r="5.4" fill="#4f6e52" stroke="none" />
+      <circle cx="198" cy="104.5" r="5.4" fill="#4f6e52" stroke="none" />
+      <circle cx="162" cy="104.5" r="2.8" fill="#1e1815" stroke="none" />
+      <circle cx="198" cy="104.5" r="2.8" fill="#1e1815" stroke="none" />
+      <circle cx="160.2" cy="102.5" r="1.6" fill="#ffffff" stroke="none" />
+      <circle cx="196.2" cy="102.5" r="1.6" fill="#ffffff" stroke="none" />
+      <circle cx="163.9" cy="106.3" r="0.9" fill="#ffffff" stroke="none" opacity="0.85" />
+      <circle cx="199.9" cy="106.3" r="0.9" fill="#ffffff" stroke="none" opacity="0.85" />
+
+      
+      <path d="M150.5 103 Q162 94.5 173.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M186.5 103 Q198 94.5 209.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M153 96 Q162 91 171 96" fill="none" stroke="#8c5e42" stroke-width="1.2" opacity="0.7" />
+      <path d="M189 96 Q198 91 207 96" fill="none" stroke="#8c5e42" stroke-width="1.2" opacity="0.7" />
+
+      
+      <path d="M151 101 Q148 97 146 96" stroke="#262421" stroke-width="1.8" />
+      <path d="M154 98 Q152 94 150 92" stroke="#262421" stroke-width="1.7" />
+      <path d="M158 96.5 Q157 92.5 156 91" stroke="#262421" stroke-width="1.6" />
+      <path d="M163 96.5 Q163.5 92.5 164 91" stroke="#262421" stroke-width="1.6" />
+      <path d="M168 98 Q169.5 94.5 171 93" stroke="#262421" stroke-width="1.6" />
+      <path d="M172 101 Q174 98 175.5 97" stroke="#262421" stroke-width="1.5" />
+
+      <path d="M209 101 Q212 97 214 96" stroke="#262421" stroke-width="1.8" />
+      <path d="M206 98 Q208 94 210 92" stroke="#262421" stroke-width="1.7" />
+      <path d="M202 96.5 Q203 92.5 204 91" stroke="#262421" stroke-width="1.6" />
+      <path d="M197 96.5 Q196.5 92.5 196 91" stroke="#262421" stroke-width="1.6" />
+      <path d="M192 98 Q190.5 94.5 189 93" stroke="#262421" stroke-width="1.6" />
+      <path d="M188 101 Q186 98 184.5 97" stroke="#262421" stroke-width="1.5" />
+    </g>
+
+    <path d="M150 91 Q162 86 173 91" fill="none" stroke="#993b14" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M187 91 Q198 86 210 91" fill="none" stroke="#993b14" stroke-width="2.8" stroke-linecap="round" />
+
+    <path d="M180 103 Q178 112 177 119 Q181 123 186 120" fill="none" stroke="#262421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M174 117 Q172 119 175 121" fill="none" stroke="#8c5e42" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M167 123 Q164 129 165 135" fill="none" stroke="#b58365" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+    <path d="M193 123 Q196 129 195 135" fill="none" stroke="#b58365" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+
+    <path d="M170 134 Q176 131 180 133 Q184 131 190 134 Q180 140 170 134 Z" fill="#df867d" stroke="#262421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 134 Q180 135 188 134" fill="none" stroke="#262421" stroke-width="1.4" stroke-linecap="round" />
+
+    <g id="gathered-ginger-hair" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M160 56
+               C156 38, 168 30, 180 32
+               C192 30, 204 38, 200 56 Z" fill="url(#gingerHair)" />
+      <path d="M163 54 Q180 58 197 54" fill="none" stroke="#a58bb5" stroke-width="4" />
+      <path d="M163 54 Q180 58 197 54" fill="none" stroke="#262421" stroke-width="1.6" />
+
+      <path d="M138 104
+               C133 82, 142 54, 180 54
+               C218 54, 227 82, 222 104
+               C219 86, 212 75, 203 70
+               C194 77, 186 78, 179 73
+               C171 78, 162 77, 155 71
+               C146 77, 141 88, 138 104 Z" fill="url(#gingerHair)" />
+
+      <path d="M141 96 C137 82, 142 68, 152 60" fill="none" stroke="#7d2909" stroke-width="1.7" />
+      <path d="M219 96 C223 82, 218 68, 208 60" fill="none" stroke="#7d2909" stroke-width="1.7" />
+
+      <g fill="none" stroke="#f59d62" stroke-width="1.6" opacity="0.6">
+        <path d="M154 64 Q167 57 178 62" />
+        <path d="M184 61 Q196 57 206 64" />
+        <path d="M171 42 Q180 37 189 42" />
+      </g>
+    </g>
+  </g>
+</svg>
