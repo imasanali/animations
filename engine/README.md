@@ -12,7 +12,7 @@ npx remotion render src/index.ts ep01-proto out/ep01-proto.mp4 --browser-executa
 
 ## Структура
 
-- `src/characters/Puppet.tsx` — универсальная «кукла»: глаза, брови, формы рта, руки, слёзы, дыхание.
+- `src/characters/Puppet.tsx` — **временная** упрощённая «кукла» прототипа; заменяется персонажами в стиле `channel/character-style.md`. Сейчас:: глаза, брови, формы рта, руки, слёзы, дыхание.
 - `src/characters/cast.tsx` — внешность персонажей сериала 01.
 - `src/scenes/sets.tsx` — фоны и предметы.
 - `src/scenes/Ep01Proto.tsx` — планы серии 1 (прототип, первые 17 с).
