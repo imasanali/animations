@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <!-- Grant Whitaker, 41 — миллиардер, основатель техкомпании. Душа, которая очнётся в теле Рэя.
+       Детали характера: дорогие часы, белый беспроводной наушник, седина на висках, загар Малибу,
+       идеальная укладка и белая улыбка. Кольца нет: семьи никогда не было. -->
+  <defs>
+    <linearGradient id="grantSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efc4a0" />
+      <stop offset="100%" stop-color="#d9a67f" />
+    </linearGradient>
+    <linearGradient id="grantKnit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3a42" />
+      <stop offset="60%" stop-color="#25252b" />
+      <stop offset="100%" stop-color="#18181d" />
+    </linearGradient>
+    <linearGradient id="grantPants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c5f66" />
+      <stop offset="100%" stop-color="#43464d" />
+    </linearGradient>
+    <linearGradient id="grantHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a4433" />
+      <stop offset="50%" stop-color="#3b2c20" />
+      <stop offset="100%" stop-color="#251b13" />
+    </linearGradient>
+    <linearGradient id="grantSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6f8" />
+      <stop offset="50%" stop-color="#b9c0c8" />
+      <stop offset="100%" stop-color="#7d8690" />
+    </linearGradient>
+    <linearGradient id="grantSneaker" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e4e4e2" />
+    </linearGradient>
+  </defs>
+
+  <rect id="bg" width="360" height="520" fill="#ffffff" />
+  <ellipse id="shadow" cx="180" cy="492" rx="74" ry="11" fill="#2c2924" opacity="0.16" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M144 304 Q180 310 216 304 C220 356, 222 416, 223 468 Q223 475 215 475 L197 475 Q190 475 190 468 C188 424, 185 378, 180 344 C175 378, 172 424, 170 468 Q170 475 163 475 L145 475 Q137 475 137 468 C138 416, 140 356, 144 304 Z" fill="url(#grantPants)" />
+    <!-- стрелки на брюках — всё отглажено -->
+    <g fill="none" stroke="#33363c" stroke-width="1.3" opacity="0.75">
+      <path d="M156 350 L154 468" />
+      <path d="M205 350 L207 468" />
+      <path d="M180 312 L180 342" />
+      <path d="M174 342 Q180 346 186 342" />
+    </g>
+    <!-- ремень -->
+    <path d="M144 304 Q180 310 216 304 L216 312 Q180 318 144 312 Z" fill="#2a1f19" stroke-width="2" />
+    <rect x="174" y="306" width="12" height="9" rx="1.5" fill="url(#grantSteel)" stroke-width="1.5" />
+
+    <g id="shoes">
+      <path d="M137 473 Q153 470 170 473 Q175 479 174 486 Q174 490 168 490 L135 490 Q129 490 129 485 Q129 477 137 473 Z" fill="url(#grantSneaker)" />
+      <path d="M130 483 Q151 484 173 483 L173 488 Q151 490 130 488 Z" fill="#cfcfcb" stroke="none" />
+      <path d="M130 484 Q151 485 173 484" fill="none" stroke-width="1.4" />
+      <path d="M147 475 Q153 477 159 475" fill="none" stroke="#b9b9b4" stroke-width="1.5" />
+      <path d="M190 473 Q207 470 223 473 Q231 477 231 485 Q231 490 225 490 L192 490 Q186 490 186 486 Q185 479 190 473 Z" fill="url(#grantSneaker)" />
+      <path d="M187 483 Q209 484 230 483 L230 488 Q209 490 187 488 Z" fill="#cfcfcb" stroke="none" />
+      <path d="M187 484 Q209 485 230 484" fill="none" stroke-width="1.4" />
+      <path d="M201 475 Q207 477 213 475" fill="none" stroke="#b9b9b4" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <g id="body" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="left-arm">
+      <!-- предплечье (рукава закатаны) -->
+      <path d="M134 176 C122 178, 118 188, 114 202 L105 244 Q103 254 106 264 L114 293 L128 291 L124 256 Q123 250 125 244 L142 194 Z" fill="url(#grantSkin)" />
+      <path d="M111 262 Q115 274 117 284" fill="none" stroke="#a8714c" stroke-width="1.3" opacity="0.6" />
+      <!-- рукав водолазки -->
+      <path d="M134 176 C122 178, 118 188, 114 202 L106 240 Q105 246 107 250 L127 253 Q129 247 128 242 L142 194 Z" fill="url(#grantKnit)" />
+      <path d="M105 243 Q107 236 113 240 Q118 236 122 241 Q126 238 129 244 Q130 252 126 256 Q116 258 106 254 Q102 249 105 243 Z" fill="#2c2c33" stroke-width="2.2" />
+      <path d="M109 246 Q116 249 125 247" fill="none" stroke="#4a4a54" stroke-width="1.2" />
+    </g>
+    <g id="left-hand">
+      <path d="M114 291 Q109 298 109 306 L109 317 Q109 321 112 321 Q114 321 114 317 L114 321 Q114 325 117 325 Q119 325 119 320 L119 322 Q119 325 122 325 Q124 325 124 319 L124 317 Q124 320 127 320 Q129 319 129 314 L128 291 Z" fill="url(#grantSkin)" stroke-width="2.2" />
+      <path d="M126 296 Q132 301 131 309 Q130 312 127 310 Q125 307 125 303" fill="url(#grantSkin)" stroke-width="2.1" />
+      <line x1="114" y1="308" x2="114" y2="318" stroke-width="1.7" />
+      <line x1="119" y1="308" x2="119" y2="321" stroke-width="1.7" />
+      <line x1="124" y1="309" x2="124" y2="319" stroke-width="1.7" />
+      <path d="M112 303 Q118 304 123 303" fill="none" stroke="#a8714c" stroke-width="1.3" />
+    </g>
+    <g id="acc-watch">
+      <!-- стальные часы-хронограф на левом запястье -->
+      <path d="M109 280 Q119 277 129 280 L129 289 Q119 292 109 289 Z" fill="url(#grantSteel)" stroke-width="1.8" />
+      <g stroke="#7d8690" stroke-width="0.9"><line x1="113" y1="280" x2="113" y2="289" /><line x1="125" y1="280" x2="125" y2="289" /></g>
+      <circle cx="119" cy="284.5" r="6.5" fill="url(#grantSteel)" stroke-width="1.8" />
+      <circle cx="119" cy="284.5" r="4.6" fill="#1d2a3a" stroke="none" />
+      <path d="M119 284.5 L119 281.4 M119 284.5 L121.3 285.4" stroke="#e9edf2" stroke-width="0.9" />
+      <circle cx="117.4" cy="282.6" r="1" fill="#ffffff" stroke="none" opacity="0.8" />
+      <rect x="125" y="283" width="2.5" height="3" rx="0.6" fill="url(#grantSteel)" stroke-width="1" />
+    </g>
+
+    <g id="right-arm">
+      <path d="M226 176 C238 178, 242 188, 246 202 L255 244 Q257 254 254 264 L246 293 L232 291 L236 256 Q237 250 235 244 L218 194 Z" fill="url(#grantSkin)" />
+      <path d="M249 262 Q245 274 243 284" fill="none" stroke="#a8714c" stroke-width="1.3" opacity="0.6" />
+      <path d="M226 176 C238 178, 242 188, 246 202 L254 240 Q255 246 253 250 L233 253 Q231 247 232 242 L218 194 Z" fill="url(#grantKnit)" />
+      <path d="M255 243 Q253 236 247 240 Q242 236 238 241 Q234 238 231 244 Q230 252 234 256 Q244 258 254 254 Q258 249 255 243 Z" fill="#2c2c33" stroke-width="2.2" />
+      <path d="M251 246 Q244 249 235 247" fill="none" stroke="#4a4a54" stroke-width="1.2" />
+    </g>
+    <g id="right-hand">
+      <path d="M246 291 Q251 298 251 306 L251 317 Q251 321 248 321 Q246 321 246 317 L246 321 Q246 325 243 325 Q241 325 241 320 L241 322 Q241 325 238 325 Q236 325 236 319 L236 317 Q236 320 233 320 Q231 319 231 314 L232 291 Z" fill="url(#grantSkin)" stroke-width="2.2" />
+      <path d="M234 296 Q228 301 229 309 Q230 312 233 310 Q235 307 235 303" fill="url(#grantSkin)" stroke-width="2.1" />
+      <line x1="246" y1="308" x2="246" y2="318" stroke-width="1.7" />
+      <line x1="241" y1="308" x2="241" y2="321" stroke-width="1.7" />
+      <line x1="236" y1="309" x2="236" y2="319" stroke-width="1.7" />
+      <path d="M248 303 Q242 304 237 303" fill="none" stroke="#a8714c" stroke-width="1.3" />
+    </g>
+
+    <g id="torso">
+      <!-- приталенная водолазка -->
+      <path d="M148 165 Q180 172 212 165 C224 167, 232 173, 234 183 C232 198, 229 212, 227 226 C224 254, 222 280, 218 306 Q216 312 208 313 Q180 317 152 313 Q144 312 142 306 C138 280, 136 254, 133 226 C131 212, 128 198, 126 183 C128 173, 136 167, 148 165 Z" fill="url(#grantKnit)" />
+      <g fill="none" stroke="#4a4a54" stroke-width="1.4" opacity="0.8">
+        <path d="M152 214 Q166 222 178 216" />
+        <path d="M190 226 Q204 231 214 223" />
+        <path d="M160 272 Q180 279 202 271" />
+        <path d="M145 300 Q180 306 215 300" />
+      </g>
+      <!-- высокий ворот -->
+      <path d="M161 150 Q180 156 199 150 L201 170 Q180 179 159 170 Z" fill="url(#grantKnit)" />
+      <g stroke="#4a4a54" stroke-width="1.1" opacity="0.8">
+        <line x1="166" y1="155" x2="165" y2="171" /><line x1="173" y1="156" x2="172" y2="174" /><line x1="180" y1="157" x2="180" y2="175" />
+        <line x1="187" y1="156" x2="188" y2="174" /><line x1="194" y1="155" x2="195" y2="171" />
+      </g>
+    </g>
+  </g>
+
+  <g id="head">
+    <g id="neck">
+      <path d="M166 140 L166 152 Q180 158 194 152 L194 140 Z" fill="url(#grantSkin)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    <g id="ear-l" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 99 C133 95, 128 101, 129 109 C129 115, 132 119, 134 123 C136 127, 141 126, 142 120" fill="url(#grantSkin)" stroke-width="2.3" />
+      <path d="M139 102 C133 100, 132 106, 133 112" fill="none" stroke="#8f5a38" stroke-width="1.6" />
+      <path d="M138 106 C135 108, 135 114, 138 116" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+      <path d="M141 110 Q138 112 141 115" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+    </g>
+    <g id="ear-r" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M219 99 C227 95, 232 101, 231 109 C231 115, 228 119, 226 123 C224 127, 219 126, 218 120" fill="url(#grantSkin)" stroke-width="2.3" />
+      <path d="M221 102 C227 100, 228 106, 227 112" fill="none" stroke="#8f5a38" stroke-width="1.6" />
+      <path d="M222 106 C225 108, 225 114, 222 116" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+      <path d="M219 110 Q222 112 219 115" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+    </g>
+
+    <g id="face">
+      <!-- квадратнее подбородок, чем у Рэя -->
+      <path d="M140 92 Q140 54 180 54 Q220 54 220 92 Q222 124 207 141 Q194 153 180 154 Q166 153 153 141 Q138 124 140 92 Z" fill="url(#grantSkin)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+      <!-- скулы, ямка на подбородке, лёгкие «гусиные лапки» -->
+      <g fill="none" stroke="#a8714c" stroke-linecap="round" opacity="0.55">
+        <path d="M150 122 Q156 130 162 132" stroke-width="1.2" />
+        <path d="M210 122 Q204 130 198 132" stroke-width="1.2" />
+        <path d="M178 147 Q180 150 182 147" stroke-width="1.3" />
+        <path d="M147 103 L143 101 M147 107 L143 107" stroke-width="1" />
+        <path d="M213 103 L217 101 M213 107 L217 107" stroke-width="1" />
+      </g>
+      <g stroke="none">
+        <ellipse cx="158" cy="120" rx="9" ry="4.5" fill="#e08a6e" opacity="0.22" />
+        <ellipse cx="202" cy="120" rx="9" ry="4.5" fill="#e08a6e" opacity="0.22" />
+      </g>
+    </g>
+
+    <g id="eye-l" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-l" cx="162" cy="104.5" r="5.4" fill="#4a6b8a" />
+      <circle cx="162" cy="104.5" r="2.8" fill="#1e1815" />
+      <circle cx="160.2" cy="102.5" r="1.6" fill="#ffffff" />
+      <circle cx="163.9" cy="106.3" r="0.9" fill="#ffffff" opacity="0.85" />
+      <!-- чуть прикрытое веко: самоуверенный взгляд -->
+      <path d="M150.5 101.5 Q162 95 173.5 101.5" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M152 97 Q162 92 172 97" fill="none" stroke="#a8714c" stroke-width="1.2" opacity="0.7" />
+    </g>
+    <g id="eye-r" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="198" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-r" cx="198" cy="104.5" r="5.4" fill="#4a6b8a" />
+      <circle cx="198" cy="104.5" r="2.8" fill="#1e1815" />
+      <circle cx="196.2" cy="102.5" r="1.6" fill="#ffffff" />
+      <circle cx="199.9" cy="106.3" r="0.9" fill="#ffffff" opacity="0.85" />
+      <path d="M186.5 101.5 Q198 95 209.5 101.5" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M188 97 Q198 92 208 97" fill="none" stroke="#a8714c" stroke-width="1.2" opacity="0.7" />
+    </g>
+
+    <path id="brow-l" d="M149 90 Q161 83 174 88" fill="none" stroke="#2e231a" stroke-width="3.2" stroke-linecap="round" />
+    <path id="brow-r" d="M186 88 Q199 83 211 90" fill="none" stroke="#2e231a" stroke-width="3.2" stroke-linecap="round" />
+
+    <g id="nose" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M180 102 Q178 111 177 118 Q181 122 186 119" stroke="#262421" stroke-width="2.2" />
+      <path d="M174 116 Q172 118 175 120" stroke="#8f5a38" stroke-width="1.3" />
+    </g>
+
+    <g id="mouth">
+      <!-- уверенная полуулыбка, идеальные белые зубы -->
+      <path d="M167 131 Q180 141 193 129 Q181 134 167 131 Z" fill="#ffffff" stroke="#262421" stroke-width="2" stroke-linejoin="round" />
+      <path d="M169 132 Q181 137 191 131" fill="none" stroke="#d8d8d8" stroke-width="0.9" />
+      <path d="M192 127 Q195 129 194 132" fill="none" stroke="#a8714c" stroke-width="1.3" stroke-linecap="round" />
+    </g>
+
+    <g id="hair" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- аккуратная укладка с пробором и коком -->
+      <path d="M137 100 Q131 76 143 60 Q158 40 186 39 Q214 39 223 60 Q229 78 223 100 Q220 84 214 75 Q200 66 180 65 Q161 67 150 75 Q142 84 137 100 Z" fill="url(#grantHair)" />
+      <path d="M148 64 Q166 30 202 34 Q219 39 223 58 Q207 47 188 49 Q166 50 148 64 Z" fill="url(#grantHair)" />
+      <g fill="none" stroke="#7a6350" stroke-width="1.5" opacity="0.7">
+        <path d="M160 56 Q174 42 196 40" />
+        <path d="M170 60 Q186 48 206 48" />
+        <path d="M156 68 Q170 60 186 59" />
+      </g>
+      <path d="M161 63 Q171 50 191 43" fill="none" stroke="#1a130d" stroke-width="1.6" />
+      <!-- седина на висках -->
+      <path d="M138 96 Q137 84 142 76 L146 80 Q141 88 141 97 Z" fill="#a9a29a" stroke="none" opacity="0.85" />
+      <path d="M222 96 Q223 84 218 76 L214 80 Q219 88 219 97 Z" fill="#a9a29a" stroke="none" opacity="0.85" />
+    </g>
+
+    <g id="acc-earbud">
+      <!-- белый беспроводной наушник в правом ухе — всегда на связи -->
+      <path d="M222 108 Q227 105 229 110 Q229 114 225 115 L225 124 Q225 127 222.5 127 Q220 127 220 124 L220 113 Q219 109 222 108 Z" fill="#fbfbfb" stroke="#262421" stroke-width="1.6" stroke-linejoin="round" />
+      <circle cx="224" cy="110.5" r="1.2" fill="#9aa0a6" />
+    </g>
+  </g>
+</svg>

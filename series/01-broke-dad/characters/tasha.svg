@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <!-- Tasha, 23 — кассир супермаркета «FreshWay» (вымышленная сеть). Знает Рэя как постоянного покупателя пива.
+       Детали: золотые кольца-серьги, гвоздик в носу, длинные розовые ногти, бейдж с именем,
+       косички, собранные в высокий пучок, скучающий полуприкрытый взгляд. -->
+  <defs>
+    <linearGradient id="tasSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a6646" />
+      <stop offset="100%" stop-color="#7a4b31" />
+    </linearGradient>
+    <linearGradient id="tasPolo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4fae68" />
+      <stop offset="65%" stop-color="#3b9254" />
+      <stop offset="100%" stop-color="#2f7a45" />
+    </linearGradient>
+    <linearGradient id="tasPants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdb98f" />
+      <stop offset="100%" stop-color="#ad9970" />
+    </linearGradient>
+    <linearGradient id="tasHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2a22" />
+      <stop offset="50%" stop-color="#231812" />
+      <stop offset="100%" stop-color="#120c09" />
+    </linearGradient>
+    <linearGradient id="tasGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="55%" stop-color="#e6be4c" />
+      <stop offset="100%" stop-color="#b5891d" />
+    </linearGradient>
+    <linearGradient id="tasShoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3c42" />
+      <stop offset="100%" stop-color="#1f2024" />
+    </linearGradient>
+  </defs>
+
+  <rect id="bg" width="360" height="520" fill="#ffffff" />
+  <ellipse id="shadow" cx="180" cy="492" rx="72" ry="10" fill="#2c2924" opacity="0.16" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M146 306 Q180 312 214 306 C218 356, 220 416, 221 468 Q221 475 213 475 L196 475 Q189 475 189 468 C187 424, 184 378, 180 346 C176 378, 173 424, 171 468 Q171 475 164 475 L147 475 Q139 475 139 468 C140 416, 142 356, 146 306 Z" fill="url(#tasPants)" />
+    <g fill="none" stroke="#8f7c56" stroke-width="1.4" opacity="0.75">
+      <path d="M180 314 L180 344" /><path d="M174 344 Q180 348 186 344" />
+      <path d="M150 360 Q158 366 168 360" /><path d="M193 396 Q203 401 214 395" /><path d="M146 456 Q156 460 168 457" />
+    </g>
+    <g id="shoes">
+      <path d="M138 473 Q154 470 171 473 Q176 479 175 486 Q175 490 169 490 L136 490 Q130 490 130 485 Q130 477 138 473 Z" fill="url(#tasShoe)" />
+      <path d="M131 484 Q152 485 174 484 L174 488 Q152 490 131 488 Z" fill="#f2f2ee" stroke="none" />
+      <path d="M131 484 Q152 485 174 484" fill="none" stroke-width="1.4" />
+      <path d="M189 473 Q206 470 222 473 Q230 477 230 485 Q230 490 224 490 L191 490 Q185 490 185 486 Q184 479 189 473 Z" fill="url(#tasShoe)" />
+      <path d="M186 484 Q208 485 229 484 L229 488 Q208 490 186 488 Z" fill="#f2f2ee" stroke="none" />
+      <path d="M186 484 Q208 485 229 484" fill="none" stroke-width="1.4" />
+    </g>
+  </g>
+
+  <g id="body" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="left-arm">
+      <path d="M136 176 C124 178, 120 188, 116 202 L107 244 Q105 254 108 264 L115 292 L129 290 L125 256 Q124 250 126 244 L143 194 Z" fill="url(#tasSkin)" />
+      <path d="M136 176 C124 178, 120 188, 116 202 L111 226 L133 230 L143 194 Z" fill="url(#tasPolo)" />
+      <path d="M111 224 Q122 230 133 228 L132 234 Q121 236 110 230 Z" fill="#2f7a45" stroke-width="2" />
+      <path d="M113 262 Q116 270 116 280" fill="none" stroke="#5a3520" stroke-width="1.2" opacity="0.7" />
+    </g>
+    <g id="left-hand">
+      <path d="M115 290 Q110 297 110 305 L110 315 Q110 319 113 319 Q115 319 115 315 L115 319 Q115 323 118 323 Q120 323 120 318 L120 320 Q120 323 123 323 Q125 323 125 317 L125 315 Q125 318 128 318 Q130 317 129 312 L129 290 Z" fill="url(#tasSkin)" stroke-width="2.2" />
+      <path d="M127 295 Q133 300 132 307 Q131 310 128 308 Q126 305 126 301" fill="url(#tasSkin)" stroke-width="2.1" />
+      <line x1="115" y1="306" x2="115" y2="316" stroke-width="1.6" />
+      <line x1="120" y1="306" x2="120" y2="319" stroke-width="1.6" />
+      <line x1="125" y1="307" x2="125" y2="317" stroke-width="1.6" />
+    </g>
+    <g id="acc-nails-l" stroke="#262421" stroke-width="1">
+      <!-- длинные розовые ногти -->
+      <path d="M110.5 317 L111 325 Q112.5 327 114 325 L114.5 317 Z" fill="#ff7eb0" />
+      <path d="M115.5 320 L116 328 Q117.5 330 119 328 L119.5 320 Z" fill="#ff7eb0" />
+      <path d="M120.5 320 L121 328 Q122.5 330 124 328 L124.5 320 Z" fill="#ff7eb0" />
+      <path d="M125.5 316 L126 323 Q127.5 325 129 323 L129 316 Z" fill="#ff7eb0" />
+    </g>
+
+    <g id="right-arm">
+      <path d="M224 176 C236 178, 240 188, 244 202 L253 244 Q255 254 252 264 L245 292 L231 290 L235 256 Q236 250 234 244 L217 194 Z" fill="url(#tasSkin)" />
+      <path d="M224 176 C236 178, 240 188, 244 202 L249 226 L227 230 L217 194 Z" fill="url(#tasPolo)" />
+      <path d="M249 224 Q238 230 227 228 L228 234 Q239 236 250 230 Z" fill="#2f7a45" stroke-width="2" />
+    </g>
+    <g id="right-hand">
+      <path d="M245 290 Q250 297 250 305 L250 315 Q250 319 247 319 Q245 319 245 315 L245 319 Q245 323 242 323 Q240 323 240 318 L240 320 Q240 323 237 323 Q235 323 235 317 L235 315 Q235 318 232 318 Q230 317 231 312 L231 290 Z" fill="url(#tasSkin)" stroke-width="2.2" />
+      <path d="M233 295 Q227 300 228 307 Q229 310 232 308 Q234 305 234 301" fill="url(#tasSkin)" stroke-width="2.1" />
+      <line x1="245" y1="306" x2="245" y2="316" stroke-width="1.6" />
+      <line x1="240" y1="306" x2="240" y2="319" stroke-width="1.6" />
+      <line x1="235" y1="307" x2="235" y2="317" stroke-width="1.6" />
+    </g>
+    <g id="acc-nails-r" stroke="#262421" stroke-width="1">
+      <path d="M249.5 317 L249 325 Q247.5 327 246 325 L245.5 317 Z" fill="#ff7eb0" />
+      <path d="M244.5 320 L244 328 Q242.5 330 241 328 L240.5 320 Z" fill="#ff7eb0" />
+      <path d="M239.5 320 L239 328 Q237.5 330 236 328 L235.5 320 Z" fill="#ff7eb0" />
+      <path d="M234.5 316 L234 323 Q232.5 325 231 323 L231 316 Z" fill="#ff7eb0" />
+    </g>
+
+    <g id="torso">
+      <!-- поло супермаркета -->
+      <path d="M150 166 Q180 174 210 166 C222 168, 230 174, 232 184 C230 198, 227 212, 225 226 C222 254, 220 282, 216 310 Q214 316 206 317 Q180 321 154 317 Q146 316 144 310 C140 282, 138 254, 135 226 C133 212, 130 198, 128 184 C130 174, 138 168, 150 166 Z" fill="url(#tasPolo)" />
+      <!-- воротник поло и планка с пуговицами -->
+      <path d="M152 166 L170 184 L180 172 L190 184 L208 166 Q194 172 180 172 Q166 172 152 166 Z" fill="#46a361" stroke-width="2.2" />
+      <path d="M180 172 L180 206" fill="none" stroke-width="1.8" />
+      <circle cx="180" cy="186" r="2" fill="#f2f2ee" stroke-width="1.2" />
+      <circle cx="180" cy="199" r="2" fill="#f2f2ee" stroke-width="1.2" />
+      <!-- логотип FreshWay -->
+      <g stroke="none">
+        <circle cx="203" cy="202" r="8" fill="#f6d34a" />
+        <path d="M199 202 Q203 194 207 202 Q203 206 199 202 Z" fill="#2f7a45" />
+      </g>
+      <g fill="none" stroke="#2a6b3c" stroke-width="1.4" opacity="0.75">
+        <path d="M154 230 Q168 238 180 232" /><path d="M188 250 Q202 256 214 247" /><path d="M158 290 Q180 297 204 289" />
+      </g>
+    </g>
+    <g id="acc-badge">
+      <rect x="146" y="196" width="28" height="15" rx="2.5" fill="#ffffff" stroke-width="1.8" />
+      <rect x="146" y="196" width="28" height="4.5" rx="2" fill="#f6d34a" stroke="none" />
+      <text x="160" y="208.5" font-family="Arial, sans-serif" font-size="6.5" font-weight="700" text-anchor="middle" fill="#262421" stroke="none">TASHA</text>
+    </g>
+  </g>
+
+  <g id="head">
+    <g id="neck">
+      <path d="M167 144 L167 170 Q180 176 193 170 L193 144 Z" fill="url(#tasSkin)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M168 154 Q180 162 192 154" fill="none" stroke="#5a3520" stroke-width="1.8" opacity="0.55" stroke-linecap="round" />
+    </g>
+
+    <g id="ear-l" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 101 C133 97, 128 103, 129 111 C129 117, 132 121, 134 125 C136 129, 141 128, 142 122" fill="url(#tasSkin)" stroke-width="2.3" />
+      <path d="M139 104 C133 102, 132 108, 133 114" fill="none" stroke="#4a2a18" stroke-width="1.6" />
+      <path d="M138 108 C135 110, 135 116, 138 118" fill="none" stroke="#4a2a18" stroke-width="1.5" />
+      <path d="M141 112 Q138 114 141 117" fill="none" stroke="#4a2a18" stroke-width="1.5" />
+    </g>
+    <g id="ear-r" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M219 101 C227 97, 232 103, 231 111 C231 117, 228 121, 226 125 C224 129, 219 128, 218 122" fill="url(#tasSkin)" stroke-width="2.3" />
+      <path d="M221 104 C227 102, 228 108, 227 114" fill="none" stroke="#4a2a18" stroke-width="1.6" />
+      <path d="M222 108 C225 110, 225 116, 222 118" fill="none" stroke="#4a2a18" stroke-width="1.5" />
+      <path d="M219 112 Q222 114 219 117" fill="none" stroke="#4a2a18" stroke-width="1.5" />
+    </g>
+    <g id="acc-hoops" fill="none" stroke-linecap="round">
+      <!-- большие золотые серьги-кольца -->
+      <circle cx="134" cy="138" r="11" stroke="#262421" stroke-width="3.6" />
+      <circle cx="134" cy="138" r="11" stroke="url(#tasGold)" stroke-width="2" />
+      <circle cx="226" cy="138" r="11" stroke="#262421" stroke-width="3.6" />
+      <circle cx="226" cy="138" r="11" stroke="url(#tasGold)" stroke-width="2" />
+    </g>
+
+    <g id="face">
+      <path d="M140 94 Q140 56 180 56 Q220 56 220 94 Q221 128 202 146 Q180 158 158 146 Q139 128 140 94 Z" fill="url(#tasSkin)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+      <g stroke="none">
+        <ellipse cx="157" cy="121" rx="9" ry="4.5" fill="#c46a5a" opacity="0.3" />
+        <ellipse cx="203" cy="121" rx="9" ry="4.5" fill="#c46a5a" opacity="0.3" />
+      </g>
+      <!-- блик на скулах -->
+      <path d="M151 112 Q156 110 160 113" fill="none" stroke="#c48a66" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+      <path d="M209 112 Q204 110 200 113" fill="none" stroke="#c48a66" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+    </g>
+
+    <g id="eye-l" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-l" cx="162" cy="105" r="5.4" fill="#4a2e1c" />
+      <circle cx="162" cy="105" r="2.8" fill="#120c09" />
+      <circle cx="160.2" cy="103.4" r="1.6" fill="#ffffff" />
+      <circle cx="163.9" cy="106.6" r="0.9" fill="#ffffff" opacity="0.85" />
+      <!-- скучающее полуприкрытое веко -->
+      <path d="M150.5 103 Q162 95.5 173.5 103 L173.5 100 Q162 92 150.5 100 Z" fill="url(#tasSkin)" stroke="none" />
+      <path d="M150.5 103 Q162 97 173.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M150 102 Q147 99 145 98 M153 100 Q151 96 150 94 M157 99 Q156 95 156 93" stroke="#262421" stroke-width="1.6" />
+      <path d="M152 97 Q162 92 172 97" fill="none" stroke="#c9a14a" stroke-width="1.6" opacity="0.8" />
+    </g>
+    <g id="eye-r" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="198" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-r" cx="198" cy="105" r="5.4" fill="#4a2e1c" />
+      <circle cx="198" cy="105" r="2.8" fill="#120c09" />
+      <circle cx="196.2" cy="103.4" r="1.6" fill="#ffffff" />
+      <circle cx="199.9" cy="106.6" r="0.9" fill="#ffffff" opacity="0.85" />
+      <path d="M186.5 103 Q198 95.5 209.5 103 L209.5 100 Q198 92 186.5 100 Z" fill="url(#tasSkin)" stroke="none" />
+      <path d="M186.5 103 Q198 97 209.5 103" fill="none" stroke="#262421" stroke-width="2.8" />
+      <path d="M210 102 Q213 99 215 98 M207 100 Q209 96 210 94 M203 99 Q204 95 204 93" stroke="#262421" stroke-width="1.6" />
+      <path d="M188 97 Q198 92 208 97" fill="none" stroke="#c9a14a" stroke-width="1.6" opacity="0.8" />
+    </g>
+
+    <path id="brow-l" d="M150 89 Q161 83 173 88" fill="none" stroke="#1a110c" stroke-width="3.2" stroke-linecap="round" />
+    <path id="brow-r" d="M187 88 Q199 83 210 89" fill="none" stroke="#1a110c" stroke-width="3.2" stroke-linecap="round" />
+
+    <g id="nose" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M180 103 Q178 112 176 118 Q181 123 187 119" stroke="#262421" stroke-width="2.2" />
+      <path d="M173 116 Q171 119 174 121" stroke="#4a2a18" stroke-width="1.3" />
+    </g>
+    <g id="acc-nosestud">
+      <circle cx="173.5" cy="119.5" r="1.7" fill="url(#tasGold)" stroke="#262421" stroke-width="0.9" />
+    </g>
+
+    <g id="mouth">
+      <!-- полные губы, лёгкая скучающая гримаса -->
+      <path d="M168 133 Q174 129.5 180 131.5 Q186 129.5 192 133 Q186 135 180 134.5 Q174 135 168 133 Z" fill="#8a4a44" stroke="#262421" stroke-width="1.9" stroke-linejoin="round" />
+      <path d="M168.5 133.2 Q174 138.5 180 138.5 Q186 138.5 191.5 133.2 Q186 135 180 134.5 Q174 135 168.5 133.2 Z" fill="#9c5850" stroke="#262421" stroke-width="1.9" stroke-linejoin="round" />
+      <path d="M176 136 Q180 137 183 136" fill="none" stroke="#c98078" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <g id="hair" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- косички, собранные в высокий пучок -->
+      <path d="M137 102 Q131 78 143 62 Q157 46 180 46 Q203 46 217 62 Q229 78 223 102 Q221 86 214 76 Q200 70 180 70 Q160 70 146 76 Q139 86 137 102 Z" fill="url(#tasHair)" />
+      <g fill="none" stroke="#5a463a" stroke-width="1.4" opacity="0.9">
+        <path d="M146 80 Q156 62 172 50" /><path d="M156 74 Q166 60 178 48" /><path d="M168 71 Q174 58 182 47" />
+        <path d="M192 71 Q188 58 184 47" /><path d="M204 74 Q196 60 186 48" /><path d="M214 80 Q204 62 190 50" />
+      </g>
+      <!-- пучок из косичек -->
+      <path d="M154 46 Q150 22 168 16 Q180 10 192 16 Q210 22 206 46 Q194 52 180 52 Q166 52 154 46 Z" fill="url(#tasHair)" />
+      <g fill="none" stroke="#5a463a" stroke-width="1.5" opacity="0.9">
+        <path d="M160 40 Q164 26 176 22" /><path d="M168 46 Q172 30 186 24" /><path d="M180 48 Q184 34 198 30" /><path d="M192 46 Q198 38 202 30" />
+      </g>
+      <!-- резинка на пучке -->
+      <path d="M156 44 Q180 52 204 44 L204 49 Q180 57 156 49 Z" fill="#f6d34a" stroke-width="1.8" />
+      <!-- выбившиеся косички -->
+      <path d="M210 60 Q222 80 220 104" fill="none" stroke="#1a110c" stroke-width="3.4" />
+      <path d="M210 60 Q222 80 220 104" fill="none" stroke="#5a463a" stroke-width="1.2" stroke-dasharray="3 3" />
+      <circle cx="220" cy="106" r="2.6" fill="url(#tasGold)" stroke-width="1" />
+    </g>
+  </g>
+</svg>
