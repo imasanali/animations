@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 169.766,
- "frames": 5093,
+ "duration": 174.866,
+ "frames": 5246,
  "shots": [
   {
    "shot": 2,
@@ -335,37 +335,37 @@
   {
    "shot": 50,
    "start": 152.116,
-   "end": 153.916,
+   "end": 155.716,
    "from": 4563,
-   "frames": 54
+   "frames": 108
   },
   {
    "shot": 51,
-   "start": 153.916,
-   "end": 157.876,
-   "from": 4617,
+   "start": 155.716,
+   "end": 159.676,
+   "from": 4671,
    "frames": 119
   },
   {
    "shot": 52,
-   "start": 157.876,
-   "end": 161.556,
-   "from": 4736,
+   "start": 159.676,
+   "end": 163.356,
+   "from": 4790,
    "frames": 111
   },
   {
    "shot": 53,
-   "start": 161.556,
-   "end": 166.766,
-   "from": 4847,
+   "start": 163.356,
+   "end": 168.566,
+   "from": 4901,
    "frames": 156
   },
   {
    "shot": 54,
-   "start": 166.766,
-   "end": 169.766,
-   "from": 5003,
-   "frames": 90
+   "start": 168.566,
+   "end": 174.866,
+   "from": 5057,
+   "frames": 189
   }
  ],
  "lines": [
@@ -631,22 +631,22 @@
   {
    "line": "51_ray_thought",
    "shot": 51,
-   "start": 154.416,
-   "end": 157.576,
+   "start": 156.216,
+   "end": 159.376,
    "missing": false
   },
   {
    "line": "52_lily",
    "shot": 52,
-   "start": 158.476,
-   "end": 161.256,
+   "start": 160.276,
+   "end": 163.056,
    "missing": false
   },
   {
    "line": "53_vince",
    "shot": 53,
-   "start": 162.156,
-   "end": 166.566,
+   "start": 163.956,
+   "end": 168.366,
    "missing": false
   }
  ],

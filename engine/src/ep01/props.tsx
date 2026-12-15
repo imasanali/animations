@@ -220,16 +220,20 @@ export const Groceries: React.FC<{n: number}> = ({n}) => (
   </g>
 );
 
+export const PlateOne: React.FC<{x: number}> = ({x}) => (
+  <g transform={`translate(${x},1530)`}>
+    <ellipse rx="170" ry="50" fill="#f6f6f2" stroke={O} strokeWidth="7" />
+    <path d="M-110 -10 L20 -60 L60 0 L-60 20Z" fill="#e9c27a" stroke={O} strokeWidth="6" /><path d="M-100 -4 L20 -48 L50 -4" stroke="#a86b2a" strokeWidth="8" fill="none" />
+    <path d="M40 10 q60 -70 120 -60" stroke={O} strokeWidth="30" fill="none" strokeLinecap="round" /><path d="M40 10 q60 -70 120 -60" stroke="#ffd23f" strokeWidth="20" fill="none" strokeLinecap="round" />
+  </g>
+);
+export const NoteCard: React.FC = () => (
+  <g><rect x="-80" y="-50" width="160" height="100" fill="#fff59d" stroke={O} strokeWidth="5" /><text x="0" y="14" textAnchor="middle" fontFamily="PatrickHand" fontSize="44" fill="#333">Eat. – R.</text></g>
+);
 export const PlatesNote: React.FC = () => (
   <g>
-    {[300, 700].map((x) => (
-      <g key={x} transform={`translate(${x},1530)`}>
-        <ellipse rx="170" ry="50" fill="#f6f6f2" stroke={O} strokeWidth="7" />
-        <path d="M-110 -10 L20 -60 L60 0 L-60 20Z" fill="#e9c27a" stroke={O} strokeWidth="6" /><path d="M-100 -4 L20 -48 L50 -4" stroke="#a86b2a" strokeWidth="8" fill="none" />
-        <path d="M40 10 q60 -70 120 -60" stroke={O} strokeWidth="30" fill="none" strokeLinecap="round" /><path d="M40 10 q60 -70 120 -60" stroke="#ffd23f" strokeWidth="20" fill="none" strokeLinecap="round" />
-      </g>
-    ))}
-    <g transform="translate(500,1460) rotate(-6)"><rect x="-80" y="-50" width="160" height="100" fill="#fff59d" stroke={O} strokeWidth="5" /><text x="0" y="14" textAnchor="middle" fontFamily="PatrickHand" fontSize="44" fill="#333">Eat. – R.</text></g>
+    <PlateOne x={300} /><PlateOne x={700} />
+    <g transform="translate(500,1460) rotate(-6)"><NoteCard /></g>
   </g>
 );
 

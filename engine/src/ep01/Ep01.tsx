@@ -1,11 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig} from 'remotion';
 import data from '../data/ep01.json';
 import {Rig, Talk, RigProps} from '../characters/Rig';
 import {Camera, HookTitle, Eyelids, Grade, YELLOW} from '../lib/ui';
 import {tween, rand} from '../lib/anim';
 import {BG, MalibuRoad, Bedroom, BedFront, Bathroom, Sink, MirrorFrame, LivingRoom, Kitchen, Street, Snow, Store, CanMachine, WeddingPhoto, KidDrawing, CanSvg} from './sets';
-import {RoadFront, ConvertibleFront, TruckFront, Ceiling, BigHand, InsertBG, Certificate, DustOutline, PawnTicket, NoodleCup, FridgeInside, CanInsert, TankLid, MoneyPalm, Receipt, Groceries, PlatesNote, NoteInsert, PhoneScreen, CanBag, Cushions} from './props';
+import {RoadFront, ConvertibleFront, TruckFront, Ceiling, BigHand, InsertBG, Certificate, DustOutline, PawnTicket, NoodleCup, FridgeInside, CanInsert, TankLid, MoneyPalm, Receipt, Groceries, PlatesNote, PlateOne, NoteCard, NoteInsert, PhoneScreen, CanBag, Cushions} from './props';
 import {Thought, Subs, SfxWord, BigText, Flash, Fade, Shards, Sparkles, TitleCard, EndCard} from './overlays';
 
 type Line = {line: string; shot: number; start: number; end: number; missing: boolean; text: string; visemes: [number, string][]; words: number[]};
@@ -489,11 +489,23 @@ const SHOT: Record<number, React.FC<SP>> = {
     </S></Camera></>);
   },
   49: ({d}) => (<><Camera dur={d} zoom={[1, 1.14]} origin="50% 40%"><InsertBG c="#a7825a" /><S><g transform="translate(110,360)"><KidDrawing kind="before" w={860} /></g></S></Camera><Words ls={shotLines(49)} bubble={{y: 200}} /></>),
-  50: ({d}) => (<><Camera dur={d} zoom={[1, 1.06]}>
-    <BG><Kitchen fridgeArt="both" table={false} /></BG>
-    <R name="ray" x={600} y={1870} h={1600} emotion="neutral" face="smile" seed={50} />
-    <S><rect x="-40" y="1500" width="900" height="60" fill="#a7825a" stroke={O} strokeWidth="8" /><rect x="40" y="1560" width="40" height="360" fill="#8a6b4c" stroke={O} strokeWidth="6" /><PlatesNote /></S>
-  </Camera></>),
+  50: ({d}) => {
+    // Рэй ставит тарелки на стол, разворачивается и уходит из кухни — только потом мысль на крыльце
+    const f = useCurrentFrame(); const {fps} = useVideoConfig();
+    const p1 = spring({frame: f - 6, fps, config: {damping: 13}}); const p2 = spring({frame: f - 16, fps, config: {damping: 13}});
+    const n = spring({frame: f - 28, fps, config: {damping: 12}});
+    const w0 = 42, w1 = d - 6;
+    const rx = tween(f, w0, w1, 560, 1380); const walking = f > w0 && f < w1;
+    const by = walking ? -Math.abs(Math.sin((f - w0) / 3.2)) * 16 : 0;
+    return (<><Camera dur={d} zoom={[1.04, 1.0]}>
+      <BG><Kitchen fridgeArt="both" table={false} /></BG>
+      <R name="ray" x={rx} y={1870 + by} h={1600} emotion="neutral" face="smile" flip={f > w0 - 4} tilt={walking ? 3 : 0} seed={50} />
+      <TableFront y={1500} />
+      <S><g opacity={p1}><g transform={`translate(0,${-(1 - p1) * 60})`}><PlateOne x={300} /></g></g>
+        <g opacity={p2}><g transform={`translate(0,${-(1 - p2) * 60})`}><PlateOne x={700} /></g></g>
+        <g opacity={n} transform={`translate(500,1460) rotate(-6) scale(${0.6 + 0.4 * n})`}><NoteCard /></g></S>
+    </Camera></>);
+  },
   51: ({d}) => (<><Camera dur={d} zoom={[1, 1.08]}>
     <BG blur={7}><Street side="ours" /></BG>
     <R name="ray" {...at('ray', 540, 900, 3000)} emotion="sad" eyes="half" tilt={-4} seed={51} />
@@ -538,7 +550,7 @@ const SHOT: Record<number, React.FC<SP>> = {
           <Win><R name="lily" {...at('lily', 620, 820, 2000)} emotion="worried" seed={55} /></Win>
           <R name="ray" {...at('ray', 230, 1400, 2500)} emotion="sad" seed={56} flip tilt={-6} /><Snow /></Camera>
       )}
-      <EndCard from={Math.round(d * 0.4)} />
+      <EndCard from={36} />
     </>);
   },
 };
