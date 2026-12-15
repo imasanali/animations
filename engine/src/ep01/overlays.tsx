@@ -145,11 +145,14 @@ export const EndCard: React.FC<{from: number}> = ({from}) => {
   if (f < from) return null;
   const s1 = spring({frame: f - from, fps, config: {damping: 12}}); const s2 = spring({frame: f - from - 14, fps, config: {damping: 12}});
   const s3 = spring({frame: f - from - 30, fps, config: {damping: 10}});
+  const s4 = spring({frame: f - from - 40, fps, config: {damping: 11}});
   return (
     <AbsoluteFill style={{background: `rgba(0,0,0,${Math.min(1, s1 * 1.2)})`, alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: FONT, fontWeight: 800}}>
       <div style={{transform: `scale(${s1})`, fontSize: 96, color: '#fff', lineHeight: 1.08, width: 920}}>Can he make <span style={{color: YELLOW}}>$6,000</span> in <span style={{color: YELLOW}}>7 days?</span> 👇</div>
       <div style={{transform: `scale(${s2})`, fontSize: 52, color: '#bbb', marginTop: 40}}>Tell us in the comments</div>
       <div style={{transform: `scale(${s3})`, marginTop: 80, fontSize: 64, color: '#111', background: YELLOW, padding: '14px 40px', borderRadius: 18, opacity: 0.75 + 0.25 * Math.sin(f / 5)}}>EPISODE 2 — TOMORROW ▶</div>
+      <div style={{transform: `scale(${s4})`, marginTop: 110, fontSize: 130, lineHeight: 0.95, color: YELLOW, WebkitTextStroke: '16px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(255,255,255,.12)'}}>OTHER LIFE</div>
+      <div style={{transform: `scale(${s4})`, marginTop: 18, fontSize: 44, color: '#ddd', letterSpacing: 2}}>SUBSCRIBE FOR THE NEXT EPISODE 🔔</div>
     </AbsoluteFill>
   );
 };
