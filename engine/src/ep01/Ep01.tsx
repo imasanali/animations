@@ -44,6 +44,20 @@ const S: React.FC<{children: React.ReactNode}> = ({children}) => (
 const R: React.FC<RigProps> = (p) => <Rig {...p} />;
 const O = '#262421';
 
+/** Дверца холодильника в 3D: петли слева, ручка справа, рисунок «MY FAMILY» на дверце */
+const FridgeDoor: React.FC<{angle: number; hand?: boolean}> = ({angle, hand}) => (
+  <AbsoluteFill style={{transform: `perspective(1500px) rotateY(${-angle}deg)`, transformOrigin: '40px 50%', backfaceVisibility: 'hidden'}}>
+    <S>
+      <rect x="40" y="0" width="1000" height="1920" rx="40" fill="#e6e8e4" stroke={O} strokeWidth="10" />
+      <rect x="950" y="640" width="40" height="560" rx="18" fill="#a9aeb0" stroke={O} strokeWidth="7" />
+      {[[140, 220, '#e85d5d'], [860, 300, '#3fa0e0'], [200, 1500, '#ffd23f'], [880, 1640, '#66c06a']].map(([a, b, c], i) => <circle key={i} cx={a as number} cy={b as number} r="30" fill={c as string} stroke={O} strokeWidth="6" />)}
+      <g transform="translate(150,420) rotate(-3)"><KidDrawing kind="family" w={780} /></g>
+      {hand ? <BigHand x={1060} y={930} s={0.95} rot={-80} /> : null}
+    </S>
+    <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(0,0,0,0) 30%, rgba(0,0,0,${angle / 260}) 100%)`}} />
+  </AbsoluteFill>
+);
+
 /** Щель приоткрытой двери: тёмные створки по бокам */
 const DoorCrack: React.FC<{w?: number; x?: number}> = ({w = 520, x = 540}) => (
   <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -322,34 +336,68 @@ const SHOT: Record<number, React.FC<SP>> = {
     </Camera><Words ls={[l]} /></>);
   },
   32: ({d}) => {
-    const f = useCurrentFrame(); const half = Math.round(d * 0.5);
-    return (<>
-      {f < half ? (
-        <Camera dur={half} zoom={[1, 1.1]}>
-          <InsertBG c="#7b6a58" />
-          <S>
-            <rect x="290" y="1050" width="500" height="700" rx="30" fill="#7d8a8f" stroke={O} strokeWidth="12" />
-            <rect x="260" y="1010" width="560" height="70" rx="20" fill="#6a777c" stroke={O} strokeWidth="10" />
-            <g transform={`translate(${540 + Math.sin(f / 3) * 10},${tween(f, 0, half - 6, 500, 1040)}) rotate(${f * 12})`}>
-              <circle r="110" fill="#fffdf6" stroke="#cfc6ad" strokeWidth="6" /><path d="M-80 -30 l60 40 l50 -60 l40 70 M-60 50 l70 -20 l40 50" stroke="#b9b09a" strokeWidth="6" fill="none" />
-              <path d="M-40 -60 q20 10 30 -10" stroke="#e0457b" strokeWidth="6" fill="none" />
+    const f = useCurrentFrame(); const A = d - 42;
+    const enter = tween(f, 0, A * 0.2, 0, 1); const c = tween(f, A * 0.2, A * 0.55, 0, 1);
+    const th = tween(f, A * 0.55, A * 0.85, 0, 1, (x) => x);
+    const bx = 540 + (300 - 540) * th; const by = 770 + (1420 - 770) * th - Math.sin(Math.PI * Math.min(th, 1)) * 320;
+    const handOut = tween(f, A * 0.62, A * 0.85, 0, 1);
+    const hx = 640 + (1 - enter) * 800 + (bx - 540) * (1 - handOut) * Math.min(1, th * 3) + handOut * 700;
+    const hy = 760 + (by - 770) * (1 - handOut) * Math.min(1, th * 3);
+    if (f >= A) return (
+      <Camera dur={d - A} zoom={[1, 1.08]}>
+        <BG blur={10}><Kitchen /></BG>
+        <R name="ray" {...at('ray', 540, 920, 3300)} emotion="sad" tears face="frown" tilt={-4} seed={34} />
+        <DoorCrack w={620} />
+      </Camera>
+    );
+    return (
+      <Camera dur={A} zoom={[1, 1.06]} shake={th > 0.97 && th < 1 ? 6 : 0}>
+        <InsertBG c="#8a7660" />
+        <S>
+          <rect y="1180" width="1080" height="740" fill="#7b6a58" />
+          <ellipse cx="300" cy="1300" rx="190" ry="40" fill="#3d4447" stroke={O} strokeWidth="8" />
+          {c < 1 ? <g opacity={1 - c} transform={`translate(${540 + (bx - 540)},${770 + (by - 770)}) rotate(${c * 160}) scale(${1 - 0.72 * c}) translate(-240,-320)`}><KidDrawing kind="before" w={480} crumpled={c} /></g> : null}
+          {c > 0.2 ? (
+            <g opacity={Math.min(1, (c - 0.2) * 2.5)} transform={`translate(${bx},${by}) rotate(${f * 14}) scale(${0.5 + 0.5 * c})`}>
+              <circle r="110" fill="#fffdf6" stroke="#cfc6ad" strokeWidth="7" />
+              <path d="M-80 -30 l60 40 l50 -60 l40 70 M-60 50 l70 -20 l40 50 M-20 -95 l15 60" stroke="#b9b09a" strokeWidth="6" fill="none" />
+              <path d="M-40 -60 q20 10 30 -10 M30 40 q15 -10 30 5" stroke="#2f5fa8" strokeWidth="6" fill="none" />
             </g>
-          </S>
-        </Camera>
-      ) : (
-        <Camera dur={d - half} zoom={[1, 1.08]}>
-          <BG blur={10}><Kitchen /></BG>
-          <R name="ray" {...at('ray', 540, 920, 3300)} emotion="sad" tears face="frown" tilt={-4} seed={34} />
-          <DoorCrack w={620} />
-        </Camera>
-      )}
-    </>);
+          ) : null}
+          <path d="M110 1300 L160 1840 L440 1840 L490 1300 Z" fill="#7d8a8f" stroke={O} strokeWidth="10" strokeLinejoin="round" />
+          <path d="M140 1420 h320 M150 1560 h300" stroke="#6a777c" strokeWidth="8" />
+          {enter > 0 && handOut < 1 ? (
+            <g transform={`translate(${hx},${hy}) rotate(-100) scale(${1.05 - 0.12 * c})`}>
+              <rect x="-150" y="380" width="300" height="800" rx="40" fill="#a58bb5" stroke={O} strokeWidth="9" />
+              <path d="M-150 420 h300" stroke="#e7dff0" strokeWidth="18" />
+              <BigHand x={0} y={0} skin="#f0c8a8" />
+            </g>
+          ) : null}
+        </S>
+      </Camera>
+    );
   },
   33: ({d}) => {
-    const f = useCurrentFrame();
-    return (<><Camera dur={d} zoom={[1, 1.1]}><FridgeInside light={0.7 + 0.3 * Math.sin(f / 2)} /></Camera><Words ls={shotLines(33)} bubble={{y: 120}} /></>);
+    const f = useCurrentFrame(); const ang = tween(f, 8, 22, 0, 84);
+    return (<>
+      <Camera dur={d} zoom={[1, 1.08]}>
+        <FridgeInside light={ang > 30 ? 0.75 + 0.25 * Math.sin(f / 2) : 0} />
+        <AbsoluteFill style={{background: `rgba(0,0,0,${0.55 * (1 - ang / 84)})`}} />
+        <FridgeDoor angle={ang} hand={f < 26} />
+      </Camera>
+      <Words ls={shotLines(33)} bubble={{y: 120}} />
+    </>);
   },
-  34: ({d}) => (<><Camera dur={d} zoom={[1, 1.25]} origin="68% 48%"><InsertBG c="#d9dbd7" /><S><rect x="40" y="0" width="1000" height="1920" rx="40" fill="#e6e8e4" stroke={O} strokeWidth="10" /><g transform="translate(150,420) rotate(-3)"><KidDrawing kind="family" w={780} /></g></S></Camera><Words ls={shotLines(34)} bubble={{y: 200}} /></>),
+  34: ({d}) => {
+    const f = useCurrentFrame(); const ang = tween(f, 0, 13, 84, 0, (x) => x * x);
+    return (<>
+      <Camera dur={d} zoom={[1, 1.22]} origin="68% 40%" shake={f > 12 && f < 17 ? 8 : 0}>
+        <FridgeInside light={0.6} />
+        <FridgeDoor angle={ang} hand={f < 15} />
+      </Camera>
+      <Words ls={shotLines(34)} bubble={{y: 200}} />
+    </>);
+  },
   35: ({d}) => {
     const f = useCurrentFrame(); const ls = shotLines(35); const cut = Math.round(d * 0.6);
     return (<>
@@ -501,7 +549,7 @@ const SFX: Record<number, Cue[]> = {
   3: [[0, 'horn', 0.9], [0, 'roar', 0.6]], 5: [[0, 'crash', 1], [0, 'glass', 0.7]], 6: [[0, 'ring', 0.4]],
   7: [[0, 'tick', 0.5], [15, 'tick', 0.5], [30, 'tick', 0.5]], 8: [[0, 'wind', 0.25]], 16: [[-10, 'click', 0.9]],
   17: [[0, 'water', 0.8]], 19: [[0, 'whoosh', 0.6], [10, 'pop', 0.6]], 24: [[0, 'pop', 0.7], [0, 'paper', 0.5]], 25: [[-8, 'jackpot', 0.25]],
-  27: [[0, 'water', 0.3]], 29: [[-20, 'whoosh', 0.2]], 32: [[0, 'paper', 0.8]], 33: [[0, 'fridge', 0.6]],
+  27: [[0, 'water', 0.3]], 29: [[-20, 'whoosh', 0.2]], 32: [[17, 'paper', 0.9], [46, 'whoosh', 0.5], [71, 'click', 0.6]], 33: [[6, 'click', 0.5], [10, 'fridge', 0.6]], 34: [[11, 'click', 0.9]],
   35: [[0, 'clink', 0.5], [8, 'clink', 0.5], [16, 'clink', 0.4]], 38: [[0, 'whoosh', 0.7], [20, 'whoosh', 0.7], [40, 'whoosh', 0.7]],
   39: [[12, 'jackpot', 0.8]], 41: [[0, 'pop', 0.6]], 43: [[0, 'wind', 0.4]], 44: [[12, 'clink', 0.7], [20, 'clink', 0.7], [28, 'clink', 0.7], [36, 'clink', 0.7], [-30, 'beep', 0.4]],
   45: [[2, 'pop', 0.6], [10, 'pop', 0.6]], 46: [[1, 'beep', 0.35], [11, 'beep', 0.35], [21, 'beep', 0.35], [31, 'beep', 0.35]], 47: [[-10, 'jackpot', 0.25]],
