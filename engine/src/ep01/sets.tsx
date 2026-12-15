@@ -160,6 +160,7 @@ export const CanSvg: React.FC<{c?: number; s?: number}> = ({c = 0, s = 1}) => (
   <g transform={`scale(${s})`}>
     <rect x="-28" y="-110" width="56" height="110" rx="8" fill={CANC[c][0]} stroke={O} strokeWidth="5" />
     <rect x="-28" y="-80" width="56" height="34" fill={CANC[c][1]} opacity=".85" />
+    <text x="0" y="-56" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="17" fill="#fff" stroke={O} strokeWidth="1.2" paintOrder="stroke">BEER</text>
     <ellipse cx="0" cy="-110" rx="28" ry="7" fill="#c9c9c9" stroke={O} strokeWidth="4" />
   </g>
 );

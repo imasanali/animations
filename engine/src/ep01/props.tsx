@@ -163,9 +163,17 @@ const AbsoluteFillSvg: React.FC<{c: string}> = ({c}) => <rect x="80" y="200" wid
 
 export const CanInsert: React.FC = () => (
   <S>
-    <g transform="translate(540,1500) scale(5.2)"><CanSvg c={0} /></g>
-    <rect x="390" y="900" width="300" height="140" rx="18" fill="#fff" stroke={O} strokeWidth="8" />
-    <text x="540" y="1000" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="84" fill="#c23b3b">MI 10¢</text>
+    <g transform="translate(540,1680) scale(6)">
+      <rect x="-28" y="-110" width="56" height="110" rx="8" fill="#c23b3b" stroke={O} strokeWidth="4" />
+      <rect x="-28" y="-92" width="56" height="58" fill="#f4e7c0" stroke={O} strokeWidth="2" />
+      <text x="0" y="-70" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="9" fill="#c23b3b">COLD</text>
+      <text x="0" y="-50" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="20" fill="#1d1d1d">BEER</text>
+      <text x="0" y="-38" textAnchor="middle" fontFamily="Rubik" fontWeight="700" fontSize="8" fill="#333">5% ALC/VOL</text>
+      <text x="0" y="-14" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="9" fill="#fff">MI 10¢</text>
+      <ellipse cx="0" cy="-110" rx="28" ry="7" fill="#c9c9c9" stroke={O} strokeWidth="3" />
+    </g>
+    <rect x="300" y="700" width="480" height="150" rx="18" fill="#fff" stroke={O} strokeWidth="8" />
+    <text x="540" y="805" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="96" fill="#c23b3b">BEER 🍺</text>
   </S>
 );
 
