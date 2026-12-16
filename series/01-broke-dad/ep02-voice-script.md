@@ -25,7 +25,7 @@
 
 | Файл | Реплика | Как играть |
 |---|---|---|
-| `01_ray_thought.wav` | Yesterday I was a billionaire. Today I have twelve cents... and a six-thousand-dollar debt. | Сухая ирония, пауза перед «and» |
+| `01_ray_thought.wav` | Yesterday I was a billionaire. Then a fatal crash... and I woke up in another man's body. In another life. | Спокойно, как рассказ; пауза после «crash», «In another life» тише и медленнее |
 | `03_ray_thought.wav` | Ray has a job. Night shift. I'm guessing he doesn't show up much. | Читает бейдж, иронично |
 | `10_ray_thought.wav` | A seven-year-old just asked me if I'm drunk. And she had every reason to. | Тихо, со стыдом |
 | `16_ray_thought.wav` | Closer than you think. | Усмешка |

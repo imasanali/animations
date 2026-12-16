@@ -4,6 +4,7 @@
 **Формат:** 1080×1920, 30 fps
 **YouTube title:** `He Caught His Boss Stealing on His First Sober Shift 😳 | Other Life Ep. 2 #shorts`
 **Pinned comment:** `Would YOU drink it? Be honest 👇`
+**Related video (при загрузке Shorts):** Ep 1. Плашка «Missed Episode 1?» в заставке указывает на эту ссылку под видео.
 
 Обозначения как в Ep 1: **ГОЛОС** — вслух, **МЫСЛЬ** — облачко, **ТЕКСТ** — надпись, **SFX** — звук.
 
@@ -34,18 +35,14 @@ Ray, Dana, Lily, **Mitch (новый)**, **Carl (новый)**, Mrs. Patterson (
 
 ---
 
-## Сцена 1. Previously (монтаж из Ep 1) · 0:00–0:07
+## Сцена 1. Пересказ + заставка · 0:00–0:09
 
 | # | Время | Кадр | Звук / текст |
 |---|---|---|---|
-| 1 | 0:00–0:07 | Быстрый монтаж кадров Ep 1, по 1 секунде: авария → зеркало → пустой холодильник → «Eat. – R.» → экран «VINCE 🎲». | ТЕКСТ сверху: **PREVIOUSLY ON OTHER LIFE** МЫСЛЬ (РЭЙ): "Yesterday I was a billionaire. Today I have twelve cents... and a six-thousand-dollar debt." |
+| 1 | 0:00–0:06 | Быстрый монтаж кадров из Ep 1 под мысль Рэя: Грант в кабриолете на закате («billionaire») → грузовик, вспышка, осколки («fatal crash») → руки Рэя, треснувшее зеркало с чужим лицом («another man's body») → кухня, Лили, Дана («another life»). | МЫСЛЬ (РЭЙ): "Yesterday I was a billionaire. Then a fatal crash... and I woke up in another man's body. In another life." |
+| 2 | 0:06–0:09 | Заставка, как в Ep 1: звёздный фон, **OTHER LIFE** · *Episode 2*. Ниже всплывает плашка-отсылка: **Missed Episode 1? ▶ Watch it first** со стрелкой вниз, на ссылку под видео. | SFX: «вжух» + «поп» |
 
-## Сцена 2. Работа Рэя (локация E) · 0:07–0:34
-
-| # | Время | Кадр | Звук / текст |
-|---|---|---|---|
-| 2 | 0:07–0:09 | Плашка сериала: звёздный фон, как в Ep 1. | ТЕКСТ: **OTHER LIFE** · *Episode 2* · под ней счётчик **$6,000 · 6 DAYS LEFT** |
-| 3 | 0:09–0:13 | Кухня, вечер. На крючке у двери светоотражающий жилет. Крупно бейдж: **"NORTHSTAR LOGISTICS · R. KOWALSKI · NIGHT SHIFT 10PM–6AM"** | МЫСЛЬ: "Ray has a job. Night shift. I'm guessing he doesn't show up much." |
+| 3 | 0:09–0:13 | Кухня, вечер. В углу кадра счётчик сезона: **$6,000 · 6 DAYS LEFT**. На крючке у двери светоотражающий жилет. Крупно бейдж: **"NORTHSTAR LOGISTICS · R. KOWALSKI · NIGHT SHIFT 10PM–6AM"** | МЫСЛЬ: "Ray has a job. Night shift. I'm guessing he doesn't show up much." |
 | 4 | 0:13–0:18 | Дана в форме официантки застёгивает куртку, на Рэя не смотрит. | ДАНА: "If you're going to the warehouse, go. If you're going to the bar... don't come back tonight." |
 | 5 | 0:18–0:20 | Дверь хлопает. | SFX: хлопок двери, ветер |
 | 6 | 0:20–0:23 | Из-за угла выглядывает Лили в пижаме, прижимает к себе плюшевого зайца. | ЛИЛИ: "Daddy... are you going to work?" |
