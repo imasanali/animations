@@ -20,7 +20,6 @@
 | `14_ray.wav` | I'm good. | Коротко, без нажима |
 | `30_ray.wav` | So do I. | Спокойно, уверенно |
 | `32_ray.wav` | I'll let you know. | С полуулыбкой |
-| `49_ray.wav` | I wonder... will I hold back, or will I drink? Hit like to unlock Episode 3. | В камеру, полушёпотом, с кривой усмешкой; после паузы бодрее на «Hit like» |
 
 ### Мысли
 

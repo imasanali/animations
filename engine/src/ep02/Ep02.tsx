@@ -723,30 +723,7 @@ const SHOT: Record<number, React.FC<SP>> = {
           </g>
         ))}</S>
       </Camera>
-      <Fade from={d - 8} to={d} a={0} b={1} />
-    </>);
-  },
-  /* Рэй ломает четвёртую стену: «лайк — и будет 3 серия» */
-  49: ({d}) => {
-    const [l] = shotLines(49); const f = useCurrentFrame();
-    const end = l ? l.to : 30; const card = end + 6;
-    const likeAt = l && l.words.length > 9 ? Math.round(l.from + l.words[9] * FPS) : Math.round((l ? l.from : 0) + (end - (l ? l.from : 0)) * 0.55);
-    const pop = easeOut(f, likeAt, likeAt + 8, 0, 1); const pulse = 1 + Math.max(0, Math.sin((f - likeAt) / 4)) * 0.08 * pop;
-    const point = easeOut(f, likeAt - 4, likeAt + 6, 0, 1);
-    return (<>
-      <Camera dur={d} zoom={[1.0, 1.08]} origin="50% 40%">
-        <AbsoluteFill style={{filter: 'blur(8px) brightness(.7)'}}><BG><Lockers /></BG></AbsoluteFill>
-        <LockerGlow />
-        <RayV {...at('ray', 540, 760, 3000)} talk={talk(l)} emotion={f < likeAt ? 'worried' : 'raised'} face={l && f > end ? 'smile' : undefined} eyes="open" tilt={f < likeAt ? -5 : 4} seed={49}
-          ra={[-point * 55, 1]} />
-      </Camera>
-      {pop > 0.01 ? <div style={{position: 'absolute', left: 0, right: 0, top: 1400, display: 'flex', justifyContent: 'center', transform: `scale(${pop * pulse})`}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 26, background: '#fff', border: '10px solid #000', borderRadius: 70, padding: '18px 50px', boxShadow: '0 14px 0 rgba(0,0,0,.45)', fontFamily: FONT, fontWeight: 800, fontSize: 76, color: '#111'}}>
-          <span style={{fontSize: 96}}>👍</span> LIKE = <span style={{color: '#e23b3b'}}>EP. 3</span>
-        </div>
-      </div> : null}
-      <Words ls={[l]} subsY={1460} />
-      <EndCard from={card} next={3} question={<>Will he take <span style={{color: YELLOW}}>the drink?</span> 👇</>} />
+      <EndCard from={40} next={3} like question={<>Will he take <span style={{color: YELLOW}}>the drink?</span> 👇</>} />
     </>);
   },
 };
@@ -989,11 +966,10 @@ const SFX: Record<number, Cue[]> = {
   24: [[0, 'hum', 0.25], [56, 'slam', 0.5], [60, 'engine', 0.8]], 25: [[0, 'whoosh', 0.5], [18, 'whoosh', 0.4]], 26: [[8, 'pop', 0.6], [16, 'jackpot', 0.25]],
   27: [[0, 'paper', 0.4], [-30, 'paper', 0.5]], 28: [[48, 'shutter', 0.9]], 33: [[0, 'buzzer', 0.6]], 35: [[12, 'paper', 0.4], [44, 'paper', 0.4], [76, 'paper', 0.4], [108, 'paper', 0.4]],
   36: [[0, 'keys', 0.6], [36, 'click', 0.5], [62, 'click', 0.3]], 38: [[0, 'whoosh', 0.3]], 40: [[10, 'whoosh', 0.25]], 41: [[50, 'pop', 0.3]], 42: [[0, 'drone', 0.9]], 43: [[0, 'hum', 0.25]],
-  48: [[0, 'hum', 0.2], [24, 'creak', 0.6], [56, 'slam', 0.35]], 45: [[3, 'creak', 0.8]], 46: [[0, 'heart', 0.9]], 47: [[0, 'heart', 0.6]], 49: [[0, 'whoosh', 0.3], [-100, 'pop', 0.7], [-96, 'hit', 0.6]],
+  48: [[0, 'hum', 0.2], [24, 'creak', 0.6], [56, 'slam', 0.35]], 45: [[3, 'creak', 0.8]], 46: [[0, 'heart', 0.9]], 47: [[0, 'heart', 0.6], [40, 'hit', 0.9], [62, 'pop', 0.6]],
 };
 const speaking = (frame: number) => LINES.some((l) => !l.missing && frame >= l.start * FPS - 6 && frame <= l.end * FPS + 6);
 const TENSE = SHOTS.find((s) => s.shot === 42)!.from;
-const OUTRO = SHOTS.find((s) => s.shot === 49)!;
 
 export const Ep02: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
@@ -1013,7 +989,6 @@ export const Ep02: React.FC = () => (
     {LINES.filter((l) => !l.missing).map((l) => (
       <Sequence key={l.line} from={Math.round(l.start * FPS)} name={l.line}><Audio src={staticFile(`ep02/lines/${l.line}.wav`)} /></Sequence>
     ))}
-    <Sequence from={OUTRO.from} durationInFrames={OUTRO.frames}><Audio src={staticFile('music/theme.wav')} volume={(f) => 0.16 * interpolate(f, [0, 20, OUTRO.frames - 15, OUTRO.frames], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
     <Sequence from={0} durationInFrames={TENSE + 10}><Audio src={staticFile('music/theme.wav')} volume={(f) => (speaking(f) ? 0.09 : 0.2) * interpolate(f, [0, 30, TENSE - 20, TENSE], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
   </AbsoluteFill>
 );
