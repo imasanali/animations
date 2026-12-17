@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 177.554,
- "frames": 5327,
+ "duration": 178.054,
+ "frames": 5342,
  "shots": [
   {
    "shot": 1,
@@ -125,219 +125,226 @@
   {
    "shot": 18,
    "start": 65.602,
-   "end": 68.402,
+   "end": 68.102,
    "from": 1968,
-   "frames": 84
+   "frames": 75
   },
   {
    "shot": 19,
-   "start": 68.402,
-   "end": 74.827,
-   "from": 2052,
+   "start": 68.102,
+   "end": 74.527,
+   "from": 2043,
    "frames": 193
   },
   {
    "shot": 20,
-   "start": 74.827,
-   "end": 82.125,
-   "from": 2245,
+   "start": 74.527,
+   "end": 81.825,
+   "from": 2236,
    "frames": 219
   },
   {
    "shot": 21,
-   "start": 82.125,
-   "end": 90.026,
-   "from": 2464,
+   "start": 81.825,
+   "end": 89.726,
+   "from": 2455,
    "frames": 237
   },
   {
    "shot": 22,
-   "start": 90.026,
-   "end": 92.226,
-   "from": 2701,
+   "start": 89.726,
+   "end": 91.926,
+   "from": 2692,
    "frames": 66
   },
   {
    "shot": 23,
-   "start": 92.226,
-   "end": 94.226,
-   "from": 2767,
+   "start": 91.926,
+   "end": 93.926,
+   "from": 2758,
    "frames": 60
   },
   {
    "shot": 24,
-   "start": 94.226,
-   "end": 97.426,
-   "from": 2827,
-   "frames": 96
+   "start": 93.926,
+   "end": 96.726,
+   "from": 2818,
+   "frames": 84
   },
   {
    "shot": 25,
-   "start": 97.426,
-   "end": 102.182,
-   "from": 2923,
+   "start": 96.726,
+   "end": 101.482,
+   "from": 2902,
    "frames": 142
   },
   {
    "shot": 26,
-   "start": 102.182,
-   "end": 106.998,
-   "from": 3065,
+   "start": 101.482,
+   "end": 106.298,
+   "from": 3044,
    "frames": 145
   },
   {
    "shot": 27,
-   "start": 106.998,
-   "end": 113.442,
-   "from": 3210,
+   "start": 106.298,
+   "end": 112.742,
+   "from": 3189,
    "frames": 193
   },
   {
    "shot": 28,
-   "start": 113.442,
-   "end": 115.642,
-   "from": 3403,
+   "start": 112.742,
+   "end": 114.942,
+   "from": 3382,
    "frames": 66
   },
   {
    "shot": 29,
-   "start": 115.642,
-   "end": 119.052,
-   "from": 3469,
+   "start": 114.942,
+   "end": 118.352,
+   "from": 3448,
    "frames": 103
   },
   {
    "shot": 30,
-   "start": 119.052,
-   "end": 120.416,
-   "from": 3572,
+   "start": 118.352,
+   "end": 119.716,
+   "from": 3551,
    "frames": 40
   },
   {
    "shot": 31,
-   "start": 120.416,
-   "end": 121.29,
-   "from": 3612,
+   "start": 119.716,
+   "end": 120.59,
+   "from": 3591,
    "frames": 27
   },
   {
    "shot": 32,
-   "start": 121.29,
-   "end": 123.979,
-   "from": 3639,
+   "start": 120.59,
+   "end": 123.279,
+   "from": 3618,
    "frames": 80
   },
   {
    "shot": 33,
-   "start": 123.979,
-   "end": 125.579,
-   "from": 3719,
+   "start": 123.279,
+   "end": 124.879,
+   "from": 3698,
    "frames": 48
   },
   {
    "shot": 34,
-   "start": 125.579,
-   "end": 128.68,
-   "from": 3767,
+   "start": 124.879,
+   "end": 127.98,
+   "from": 3746,
    "frames": 93
   },
   {
    "shot": 35,
-   "start": 128.68,
-   "end": 133.84,
-   "from": 3860,
+   "start": 127.98,
+   "end": 133.14,
+   "from": 3839,
    "frames": 155
   },
   {
    "shot": 36,
-   "start": 133.84,
-   "end": 136.44,
-   "from": 4015,
+   "start": 133.14,
+   "end": 135.74,
+   "from": 3994,
    "frames": 78
   },
   {
    "shot": 37,
-   "start": 136.44,
-   "end": 138.84,
-   "from": 4093,
+   "start": 135.74,
+   "end": 138.14,
+   "from": 4072,
    "frames": 72
   },
   {
    "shot": 38,
-   "start": 138.84,
-   "end": 142.321,
-   "from": 4165,
+   "start": 138.14,
+   "end": 141.621,
+   "from": 4144,
    "frames": 105
   },
   {
    "shot": 39,
-   "start": 142.321,
-   "end": 146.058,
-   "from": 4270,
+   "start": 141.621,
+   "end": 145.358,
+   "from": 4249,
    "frames": 112
   },
   {
    "shot": 40,
-   "start": 146.058,
-   "end": 148.93,
-   "from": 4382,
+   "start": 145.358,
+   "end": 148.23,
+   "from": 4361,
    "frames": 86
   },
   {
    "shot": 41,
-   "start": 148.93,
-   "end": 152.33,
-   "from": 4468,
-   "frames": 102
+   "start": 148.23,
+   "end": 151.23,
+   "from": 4447,
+   "frames": 90
   },
   {
    "shot": 42,
-   "start": 152.33,
-   "end": 153.43,
-   "from": 4570,
+   "start": 151.23,
+   "end": 152.33,
+   "from": 4537,
    "frames": 33
   },
   {
    "shot": 43,
-   "start": 153.43,
-   "end": 157.459,
-   "from": 4603,
+   "start": 152.33,
+   "end": 156.359,
+   "from": 4570,
    "frames": 121
   },
   {
    "shot": 44,
-   "start": 157.459,
-   "end": 163.354,
-   "from": 4724,
+   "start": 156.359,
+   "end": 162.254,
+   "from": 4691,
    "frames": 177
   },
   {
    "shot": 48,
-   "start": 163.354,
-   "end": 165.954,
-   "from": 4901,
+   "start": 162.254,
+   "end": 164.854,
+   "from": 4868,
    "frames": 78
   },
   {
    "shot": 45,
-   "start": 165.954,
-   "end": 167.754,
-   "from": 4979,
+   "start": 164.854,
+   "end": 166.654,
+   "from": 4946,
    "frames": 54
   },
   {
    "shot": 46,
-   "start": 167.754,
-   "end": 171.254,
-   "from": 5033,
-   "frames": 105
+   "start": 166.654,
+   "end": 169.654,
+   "from": 5000,
+   "frames": 90
   },
   {
    "shot": 47,
-   "start": 171.254,
-   "end": 177.554,
-   "from": 5138,
-   "frames": 189
+   "start": 169.654,
+   "end": 171.054,
+   "from": 5090,
+   "frames": 42
+  },
+  {
+   "shot": 49,
+   "start": 171.054,
+   "end": 178.054,
+   "from": 5132,
+   "frames": 210
   }
  ],
  "lines": [
@@ -442,122 +449,131 @@
   {
    "line": "19_carl",
    "shot": 19,
-   "start": 68.702,
-   "end": 74.827,
+   "start": 68.402,
+   "end": 74.527,
    "missing": false
   },
   {
    "line": "20_carl",
    "shot": 20,
-   "start": 75.027,
-   "end": 81.925,
+   "start": 74.727,
+   "end": 81.625,
    "missing": false
   },
   {
    "line": "21_ray_thought",
    "shot": 21,
-   "start": 82.725,
-   "end": 89.826,
+   "start": 82.425,
+   "end": 89.526,
    "missing": false
   },
   {
    "line": "25_grant",
    "shot": 25,
-   "start": 98.426,
-   "end": 101.882,
+   "start": 97.726,
+   "end": 101.182,
    "missing": false
   },
   {
    "line": "26_ray_thought",
    "shot": 26,
-   "start": 102.582,
-   "end": 106.798,
+   "start": 101.882,
+   "end": 106.098,
    "missing": false
   },
   {
    "line": "27_ray_thought",
    "shot": 27,
-   "start": 107.798,
-   "end": 113.242,
+   "start": 107.098,
+   "end": 112.542,
    "missing": false
   },
   {
    "line": "29_mitch",
    "shot": 29,
-   "start": 115.842,
-   "end": 119.052,
+   "start": 115.142,
+   "end": 118.352,
    "missing": false
   },
   {
    "line": "30_ray",
    "shot": 30,
-   "start": 119.252,
-   "end": 120.416,
+   "start": 118.552,
+   "end": 119.716,
    "missing": false
   },
   {
    "line": "31_mitch",
    "shot": 31,
-   "start": 120.616,
-   "end": 121.29,
+   "start": 119.916,
+   "end": 120.59,
    "missing": false
   },
   {
    "line": "32_ray",
    "shot": 32,
-   "start": 121.49,
-   "end": 123.679,
+   "start": 120.79,
+   "end": 122.979,
    "missing": false
   },
   {
    "line": "34_carl",
    "shot": 34,
-   "start": 125.879,
-   "end": 128.48,
+   "start": 125.179,
+   "end": 127.78,
    "missing": false
   },
   {
    "line": "35_ray_thought",
    "shot": 35,
-   "start": 129.68,
-   "end": 133.54,
+   "start": 128.98,
+   "end": 132.84,
    "missing": false
   },
   {
    "line": "38_lily",
    "shot": 38,
-   "start": 139.04,
-   "end": 142.121,
+   "start": 138.34,
+   "end": 141.421,
    "missing": false
   },
   {
    "line": "39_dana_thought",
    "shot": 39,
-   "start": 142.921,
-   "end": 145.858,
+   "start": 142.221,
+   "end": 145.158,
    "missing": false
   },
   {
    "line": "40_dana",
    "shot": 40,
-   "start": 147.058,
-   "end": 148.63,
+   "start": 146.358,
+   "end": 147.93,
    "missing": false
   },
   {
    "line": "43_carl",
    "shot": 43,
-   "start": 154.23,
-   "end": 157.459,
+   "start": 153.13,
+   "end": 156.359,
    "missing": false
   },
   {
    "line": "44_carl",
    "shot": 44,
-   "start": 157.759,
-   "end": 163.154,
+   "start": 156.659,
+   "end": 162.054,
    "missing": false
+  },
+  {
+   "line": "49_ray",
+   "shot": 49,
+   "start": 171.354,
+   "end": 172.154,
+   "missing": true
   }
  ],
- "missing": []
+ "missing": [
+  "49_ray"
+ ]
 }
