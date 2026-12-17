@@ -77,13 +77,35 @@ export type RigProps = {
   /** 0..1 — лёгкое покачивание/дыхание */
   idle?: number;
   style?: React.CSSProperties;
+  /** фаза шага в циклах (f/16 и т.п.); undefined — стоит */
+  walk?: number;
+  /** сила шага 0..1 */
+  stride?: number;
+  /** поворот рук вокруг плеч (°): + у левой = наружу, + у правой = внутрь; [угол, укорочение] */
+  la?: number | [number, number];
+  ra?: number | [number, number];
+  /** поворот ног вокруг бедра (°) */
+  ll?: number; rl?: number;
+  /** что держит в руках: SVG-разметка в координатах рига (360×520), рисуется поверх тела */
+  hold?: string;
+  /** перерисовать кисти поверх hold: true | 'l' | 'r' */
+  front?: boolean | 'l' | 'r';
+  /** скрыть группы по id (например acc-clipboard) */
+  hide?: string[];
 };
 
 /** точка поворота головы = основание шеи (у Лили голова уменьшена и опущена) */
 const PIVOT: Record<string, [number, number]> = {lily: [180, 337]};
 
 let uid = 0;
-export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style}) => {
+const armTf = (v: number | [number, number] | undefined, cx: number, cy: number) => {
+  const [a, k] = Array.isArray(v) ? v : [v ?? 0, 1];
+  return `rotate(${a} ${cx} ${cy}) translate(${cx} ${cy}) scale(1 ${k}) translate(${-cx} ${-cy})`;
+};
+
+export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style,
+  walk, stride = 1, la, ra, ll, rl, hold, front, hide}) => {
+  const bn = name.split('_')[0];
   const f = useCurrentFrame();
   const r = RIGS[name];
   const pre = useMemo(() => `${name}${++uid}`, [name]);
@@ -102,7 +124,7 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
   }
   const [mx, my, mw] = r.mouth;
   if (v) mouth = mouthShape(v === 'X' ? 'A' : v, mx, my, mw, r.lip);
-  else if (face === 'rest' && name === 'lily' && emotion !== 'neutral' && emotion !== 'raised') mouth = mouthShape('frown', mx, my, mw, r.lip);
+  else if (face === 'rest' && bn === 'lily' && emotion !== 'neutral' && emotion !== 'raised') mouth = mouthShape('frown', mx, my, mw, r.lip);
   else if (face === 'rest') mouth = r.rest.replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`);
   else mouth = mouthShape(face === 'closed' ? 'X' : face, mx, my, mw, r.lip);
 
@@ -116,12 +138,39 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
     .replace('__LIDS__', lids(eyeState, r.eyes, skin, emotion === 'sad') + (tears ? tearDrops(r.eyes, f) : ''))
     .replace('__BL__', browTf(emotion, 'l', ey))
     .replace('__BR__', browTf(emotion, 'r', ey))
-    .replace('__HEAD__', `rotate(${tilt + sway} ${PIVOT[name]?.[0] ?? 180} ${PIVOT[name]?.[1] ?? 172})`);
+    .replace('__HEAD__', `rotate(${tilt + sway} ${PIVOT[bn]?.[0] ?? 180} ${PIVOT[bn]?.[1] ?? 172})`);
+  // шаг: ноги качаются от бёдер, нога в замахе приподнимается, руки — в противофазе
+  let lA = ll ?? 0, rA = rl ?? 0, lLift = 0, rLift = 0, bob = 0;
+  let laV = la, raV = ra;
+  if (walk !== undefined) {
+    const ph = walk * Math.PI * 2;
+    const sw = Math.sin(ph) * 12 * stride;
+    lA += sw; rA -= sw;
+    lLift = Math.max(0, Math.cos(ph)) * 14 * stride;
+    rLift = Math.max(0, -Math.cos(ph)) * 14 * stride;
+    bob = -(490 - r.hip) * (1 - Math.cos((sw * Math.PI) / 180)) + Math.abs(Math.cos(ph)) * 2 * stride;
+    const as = Math.sin(ph) * 9 * stride;
+    if (la === undefined) laV = -as;
+    if (ra === undefined) raV = -as;
+  }
+  const hip: number = r.hip; const [slx, sly, srx, sry] = r.sh;
+  const legTf = (a: number, lift: number, cx: number) =>
+    `translate(0 ${-lift}) rotate(${a} ${cx} ${hip}) translate(${cx} ${hip}) scale(1 ${1 - lift / 400}) translate(${-cx} ${-hip})`;
+  const LA = armTf(laV, slx, sly), RA = armTf(raV, srx, sry);
+  let frontSvg = hold ?? '';
+  if (front) {
+    if (front !== 'r') frontSvg += `<g transform="${LA}">${r.lh}</g>`;
+    if (front !== 'l') frontSvg += `<g transform="${RA}">${r.rh}</g>`;
+  }
+  svg = svg.replace('__LA__', LA).replace('__RA__', RA)
+    .replace('__LL__', legTf(lA, lLift, 162)).replace('__RL__', legTf(rA, rLift, 198))
+    .replace('__FRONT__', frontSvg.replace(/url\(#([^)]+)\)/g, (m, id) => (r.svg.includes(`id="${id}"`) ? `url(#${pre}-${id})` : m)));
+  for (const id of hide ?? []) svg = svg.replace(`id="${pre}-${id}"`, `id="${pre}-${id}" style="display:none"`);
   svg = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const w = (h * 360) / 520;
   return (
     <svg viewBox="0 0 360 520" width={w} height={h}
-      style={{position: 'absolute', left: x - w / 2, top: y - (h * 490) / 520, overflow: 'visible',
+      style={{position: 'absolute', left: x - w / 2, top: y - (h * 490) / 520 - (bob * h) / 520, overflow: 'visible',
         transform: `${flip ? 'scaleX(-1) ' : ''}scaleY(${1 + breathe})`, transformOrigin: '50% 94%', ...style}}
       dangerouslySetInnerHTML={{__html: svg}} />
   );

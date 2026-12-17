@@ -79,17 +79,23 @@
       <path d="M111 218 Q122 224 133 222 L131 230 Q120 232 110 226 Z" fill="#6f757d" stroke-width="2" />
     </g>
     <g id="acc-clipboard">
-      <!-- планшет с накладными прижат к боку -->
-      <g transform="rotate(-8 160 250)">
-        <rect x="134" y="210" width="56" height="74" rx="4" fill="#a7825a" stroke-width="2.2" />
-        <rect x="140" y="218" width="44" height="60" fill="#fbfaf5" stroke-width="1.4" />
-        <rect x="152" y="205" width="20" height="10" rx="2" fill="#b9c0c8" stroke-width="1.8" />
-        <g stroke="#8a8f96" stroke-width="1.2"><path d="M145 228 H178 M145 236 H178 M145 244 H170 M145 252 H178 M145 260 H165" /></g>
+      <!-- планшет с накладными: левый край зажат в ладони -->
+      <g transform="rotate(-6 170 250)">
+        <rect x="146" y="206" width="60" height="80" rx="4" fill="#a7825a" stroke-width="2.2" />
+        <rect x="152" y="214" width="48" height="66" fill="#fbfaf5" stroke-width="1.4" />
+        <rect x="166" y="201" width="20" height="10" rx="2" fill="#b9c0c8" stroke-width="1.8" />
+        <g stroke="#8a8f96" stroke-width="1.2"><path d="M162 226 H194 M162 234 H194 M162 242 H186 M162 250 H194 M162 258 H180" /></g>
       </g>
     </g>
     <g id="left-hand">
-      <path d="M146 250 Q156 248 160 254 Q162 260 156 264 L146 266 Q140 262 141 256 Z" fill="url(#carlSkin)" stroke-width="2.2" />
-      <path d="M150 252 L156 251 M149 258 L157 257" stroke-width="1.3" />
+      <!-- ладонь за краем планшета, четыре пальца лежат поверх -->
+      <path d="M138 246 Q146 240 153 244 L154 268 Q146 272 139 266 Q134 256 138 246 Z" fill="url(#carlSkin)" stroke-width="2.2" />
+      <g fill="url(#carlSkin)" stroke-width="1.8">
+        <rect x="148" y="243" width="16" height="6.2" rx="3.1" transform="rotate(-6 156 246)" />
+        <rect x="148" y="249.6" width="17" height="6.2" rx="3.1" transform="rotate(-6 156 252)" />
+        <rect x="148" y="256.2" width="16" height="6.2" rx="3.1" transform="rotate(-6 156 259)" />
+        <rect x="148" y="262.6" width="13" height="5.8" rx="2.9" transform="rotate(-6 154 265)" />
+      </g>
     </g>
   </g>
 
