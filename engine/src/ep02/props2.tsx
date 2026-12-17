@@ -394,7 +394,7 @@ export const OfficeDesk: React.FC<{y?: number; log?: boolean}> = ({y = 860, log 
 );
 
 /** Рэй спит за кухонным столом — вид сбоку. blanket 0..1 — укрыт пледом; bunny — заяц рядом */
-export const SleepSide: React.FC<{breath: number; blanket?: number; bunny?: number; smile?: boolean}> = ({breath, blanket = 0, bunny = 0, smile}) => {
+export const SleepSide: React.FC<{breath: number; blanket?: number; bunny?: number; smile?: boolean; noHead?: boolean}> = ({breath, blanket = 0, bunny = 0, smile, noHead}) => {
   const b = breath * 6;
   return (
     <g stroke={O} strokeLinejoin="round" strokeLinecap="round">
@@ -412,11 +412,13 @@ export const SleepSide: React.FC<{breath: number; blanket?: number; bunny?: numb
         <path d="M238 1300 l34 6 M232 1360 l36 4" stroke="#dfe4ea" strokeWidth="10" />
         {/* шея и голова на руках */}
         <path d="M540 1060 Q580 1040 620 1060 L630 1110 L560 1120 Z" fill="#e2b391" strokeWidth="7" />
+        {noHead ? null : <>
         <ellipse cx="660" cy="1080" rx="92" ry="80" fill="#e2b391" strokeWidth="8" />
         <path d="M580 1040 Q600 960 690 990 Q760 1000 752 1070 Q720 1010 650 1030 Q610 1040 580 1060 Z" fill="#3a2a1e" strokeWidth="7" />
         <path d={smile ? 'M672 1112 q16 14 34 0' : 'M676 1114 q14 4 28 0'} fill="none" strokeWidth="5" />
         <path d="M676 1072 q12 8 24 0" fill="none" strokeWidth="5" />
         <ellipse cx="640" cy="1084" rx="18" ry="22" fill="#d49e78" strokeWidth="5" />
+        </>}
         {/* предплечья под головой */}
         <path d="M560 1150 Q640 1124 800 1150 L806 1190 Q650 1178 560 1192 Z" fill="#e2b391" strokeWidth="7" />
         <ellipse cx="808" cy="1168" rx="26" ry="22" fill="#e2b391" strokeWidth="6" />

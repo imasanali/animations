@@ -622,7 +622,7 @@ const SHOT: Record<number, React.FC<SP>> = {
     const f = useCurrentFrame();
     return (<><Camera dur={d} zoom={[1.08, 1.0]} origin="55% 60%">
       <BG blur={2}><Kitchen table={false} /></BG><Dawn />
-      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} /></S>
+      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} noHead /></S><SleepHead breath={(Math.sin(f / 14) + 1) / 2} />
     </Camera><SfxWord text="Zzz" at={10} x={760} y={860} size={110} color="#fff" /></>);
   },
   38: ({d}) => {
@@ -648,7 +648,7 @@ const SHOT: Record<number, React.FC<SP>> = {
       <BG blur={2}><Kitchen table={false} /></BG><Dawn />
       <R name="dana_coat" {...dp} talk={talk(l)} emotion="sad" face={l && f > l.to ? 'smile' : undefined} eyes="half" tilt={10} seed={41}
         la={on ? lin(f, t2, t2 + 10, 50, 0) : 80 - lower * 30} ra={on ? lin(f, t2, t2 + 10, -50, 0) : -80 + lower * 30} front={!on} />
-      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={on ? 1 : 0} />
+      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={on ? 1 : 0} noHead /></S><SleepHead breath={(Math.sin(f / 14) + 1) / 2} /><S>
         {!on ? <g opacity={lin(f, t1, t2, 1, 0)}><HeldBlanket x={(L1.x + R1.x) / 2} y={(L1.y + R1.y) / 2 + lower * 120} w={Math.abs(R1.x - L1.x)} drop={lower} /></g> : null}
       </S>
     </Camera><Words ls={[l]} subsY={1500} /></>);
@@ -865,11 +865,19 @@ const LilyBunny: React.FC<{d: number}> = ({d}) => {
   return (
     <Camera dur={d} zoom={[1, 1.04]} origin="70% 60%">
       <BG blur={2}><Kitchen table={false} /></BG><Dawn />
-      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={1} bunny={placed ? 1 : 0} /></S>
+      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={1} bunny={placed ? 1 : 0} noHead /></S><SleepHead breath={(Math.sin(f / 14) + 1) / 2} />
       <R name="lily_pj" {...p} walk={w.walk} emotion="raised" face="smile" seed={80} tilt={k * -10}
         la={la} ra={[ra[0] * 0 + la[0] * 0.2 - 10 * k + 25 * (1 - k), ra[1]]} front={!placed} hold={placed ? '' : (k > 0 ? '' : LILY_BUNNY)} />
       {!placed && k > 0 ? <S><g transform={`translate(${hl.x + 20},${hl.y - 10}) scale(${0.55 + k * 0})`}><BunnyMini /></g></S> : null}
     </Camera>
+  );
+};
+/** настоящая голова Рэя (из рига), лежит щекой на руках */
+const SleepHead: React.FC<{breath: number; smile?: boolean}> = ({breath, smile}) => {
+  const h = 860; const cx = 668, cy = 1068 - breath * 6;
+  return (
+    <Rig name="ray" x={cx} y={cy + (390 * h) / 520} h={h} eyes="closed" face={smile ? 'smile' : 'rest'} emotion="neutral" idle={0} seed={90}
+      style={{transform: 'rotate(68deg)', transformOrigin: '50% 19.2%', clipPath: 'inset(3% 30% 67.3% 30%)'}} />
   );
 };
 const BunnyMini: React.FC = () => (
@@ -886,8 +894,7 @@ const SmileClose: React.FC<{d: number}> = ({d}) => {
   return (
     <Camera dur={d} zoom={[2.3, 2.45]} origin="66% 57%">
       <BG blur={2}><Kitchen table={false} /></BG><Dawn />
-      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={1} bunny={1} smile={sm} /></S>
-      {sm ? <S><g opacity={lin(f, d * 0.3, d * 0.3 + 8, 0, 0.55)}><ellipse cx="700" cy="1098" rx="14" ry="8" fill="#ff8a8a" /></g></S> : null}
+      <S><SleepSide breath={(Math.sin(f / 14) + 1) / 2} blanket={1} bunny={1} noHead /></S><SleepHead breath={(Math.sin(f / 14) + 1) / 2} smile={sm} />
     </Camera>
   );
 };
