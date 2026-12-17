@@ -3,7 +3,7 @@ import {Composition} from 'remotion';
 import {CastTest} from './CastTest';
 import {RigTest} from './RigTest';
 import {WalkTest} from './WalkTest';
-import {ThumbV, ThumbH} from './Thumbs';
+import {ThumbV, ThumbH, ThumbV2, ThumbH2} from './Thumbs';
 import {Banner, AvatarFace, AvatarMono} from './Branding';
 import {Ep02, EP02_FRAMES} from './ep02/Ep02';
 import {Ep01, EP01_FRAMES} from './ep01/Ep01';
@@ -20,6 +20,8 @@ export const Root: React.FC = () => (
     <Composition id="avatar-face" component={AvatarFace} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="avatar-mono" component={AvatarMono} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="thumb-v" component={ThumbV} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-v2" component={ThumbV2} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-h2" component={ThumbH2} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="thumb-h" component={ThumbH} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );

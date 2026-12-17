@@ -117,10 +117,59 @@ other life, other life episode 1, heywey series, animated story, animated drama,
 What would YOU do first with only $8 and 7 days? 👇
 ```
 
+## 7б. Вторая серия: готовые метаданные
+
+**Обложка:** `series/01-broke-dad/thumbs/ep02-thumb-v.png` (1080×1920) и `ep02-thumb-h.png` (1280×720).
+
+**Title:**
+```
+His Boss Left Him a "Gift"... It's a Trap 😨 | Other Life Ep. 2 #shorts
+```
+Запасной вариант:
+```
+Day 1 Sober. Then THIS Appeared in His Locker 😨 | Other Life Ep. 2 #shorts
+```
+
+**Description:**
+```
+Day one in Ray's life. Grant shows up sober for the night shift, and the warehouse doesn't add up: 48 TVs on the dock, 40 on the paper. Someone is stealing, and it has been signed off as "damage" in Ray's name every week.
+
+He has 6 days left to find $6,000. And now his boss left him a "gift"...
+
+Will he take the drink? 👇
+Missed Episode 1? Watch it first: [ссылка на Ep. 1]
+▶ Full story (playlist): [ссылка]
+Subscribe for Episode 3 🔔
+
+#otherlife #animation #animatedstory #bodyswap #drama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 2, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, sober, first day sober, addiction story, warehouse theft, evil boss, trap, family drama, second chance, cartoon story, animated shorts, plot twist, storytime
+```
+
+**Pinned comment:**
+```
+Would YOU take the whiskey? 🥃 Yes or No 👇 (Episode 1 is here: [ссылка])
+```
+
+**Настройки загрузки:**
+- Category: Film & Animation
+- Audience: No, it's not made for kids. В серии есть алкоголь, а метка «для детей» отключает комментарии и уведомления.
+- Altered or synthetic content: No. Это рисованная анимация, не реалистичные люди. Голоса сгенерированы ИИ, но реальных людей не имитируют.
+- Playlist: Other Life (сериал). Серия 2 идёт после серии 1.
+- Comments: On. Сортировка: Top.
+- Под серией 1 обнови закреплённый комментарий: «Episode 2 is out 👉 [ссылка]».
+- **Related video** (кнопка в Shorts): серия 1. Это вторая точка входа для новых зрителей.
+
+**Когда публиковать:** подробности в разделе 8.
+
 ## 8. Советы для Shorts
 
-- Длительность серии 2:55. Shorts принимает видео до 3:00, так что держи серии **меньше 3 минут**. Иначе видео уйдёт в обычные ролики.
-- Публикуй в одно и то же время. Для американской аудитории лучше всего 12:00–15:00 или 18:00–21:00 по Нью-Йорку (ET).
+- Длительность серии 1 — 2:55, серии 2 — 2:58. Shorts принимает видео до 3:00, так что держи серии **меньше 3 минут**. Иначе видео уйдёт в обычные ролики.
+- Публикуй в одно и то же время. Для англоязычной (американской) аудитории лучше всего **12:00–14:00 по Нью-Йорку (ET)**: к вечернему пику в США у Shorts будет время набрать первые просмотры. Это **20:00–22:00 по Москве** или **22:00–00:00 по Алматы/Астане**. Второе окно: 18:00–20:00 ET (02:00–04:00 МСК).
+- Лучшие дни — вторник, четверг, суббота. Держи ровный ритм: 2–3 серии в неделю в одни и те же дни.
 - В первой секунде должен быть крючок: прологу с аварией не нужна долгая подводка.
 - Под каждой следующей серией закрепляй комментарий со ссылкой на предыдущую / плейлист.
 - Монетизация: YouTube строг к «повторно используемому» и массовому ИИ-контенту. Тебя защищают оригинальный сюжет, своя анимация и постоянные персонажи. Не загружай одно и то же видео дважды и не перезаливай чужое.
