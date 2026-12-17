@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <!-- Carl, ~50 — начальник ночной смены на складе NORTHSTAR. Худой, вытянутое лицо, густые усы-подкова,
+       залысины с зачёсом, узкие очки. Серое поло, оранжевый светоотражающий жилет с бейджем SHIFT LEAD,
+       ручка в кармане, планшет с бумагами в левой руке, бежевые рабочие брюки. Ворует и сваливает недостачу на Рэя. -->
+  <defs>
+    <linearGradient id="carlSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c09a" />
+      <stop offset="100%" stop-color="#d1a27b" />
+    </linearGradient>
+    <linearGradient id="carlPolo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8d939b" />
+      <stop offset="100%" stop-color="#6f757d" />
+    </linearGradient>
+    <linearGradient id="carlVest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8a2a" />
+      <stop offset="100%" stop-color="#e86d12" />
+    </linearGradient>
+    <linearGradient id="carlPants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bfa77f" />
+      <stop offset="100%" stop-color="#9f8a64" />
+    </linearGradient>
+    <linearGradient id="carlHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7d6a58" />
+      <stop offset="100%" stop-color="#5a4a3c" />
+    </linearGradient>
+  </defs>
+
+  <rect id="bg" width="360" height="520" fill="#ffffff" />
+  <ellipse id="shadow" cx="180" cy="492" rx="70" ry="11" fill="#2c2924" opacity="0.16" />
+
+  <g id="legs" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M147 304 Q180 309 213 304 C217 356, 219 416, 220 468 Q220 475 212 475 L196 475 Q189 475 189 468 C187 424, 185 378, 180 344 C175 378, 173 424, 171 468 Q171 475 164 475 L148 475 Q140 475 140 468 C141 416, 143 356, 147 304 Z" fill="url(#carlPants)" />
+    <g fill="none" stroke="#86714e" stroke-width="1.4" opacity="0.8">
+      <path d="M180 312 L180 342" /><path d="M150 330 L160 330 L160 346 L150 346" /><path d="M210 330 L200 330 L200 346 L210 346" />
+    </g>
+    <path d="M147 304 Q180 309 213 304 L213 312 Q180 317 147 312 Z" fill="#3a2c20" stroke-width="2" />
+    <rect x="174" y="305" width="12" height="9" rx="1.5" fill="#c9a84a" stroke-width="1.5" />
+    <g id="shoes">
+      <path d="M140 473 Q155 470 171 473 Q176 479 175 486 Q175 490 169 490 L136 490 Q130 490 130 485 Q130 477 140 473 Z" fill="#2b2b2e" />
+      <path d="M189 473 Q205 470 220 473 Q229 477 229 485 Q229 490 223 490 L191 490 Q185 490 185 486 Q184 479 189 473 Z" fill="#2b2b2e" />
+      <path d="M131 485 L175 485 M186 485 L229 485" stroke="#555" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <g id="body" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="right-arm">
+      <path d="M224 174 C236 176, 240 186, 244 200 L253 242 Q255 252 252 262 L244 291 L230 289 L234 254 Q235 248 233 242 L216 192 Z" fill="url(#carlSkin)" />
+      <path d="M224 174 C236 176, 240 186, 244 200 L248 220 L228 226 L216 192 Z" fill="url(#carlPolo)" />
+      <path d="M249 218 Q238 224 227 222 L229 230 Q240 232 250 226 Z" fill="#6f757d" stroke-width="2" />
+    </g>
+    <g id="right-hand">
+      <path d="M244 289 Q249 296 249 304 L249 315 Q249 319 246 319 Q244 319 244 315 L244 319 Q244 323 241 323 Q239 323 239 318 L239 320 Q239 323 236 323 Q234 323 234 317 L234 315 Q234 318 231 318 Q229 317 229 312 L230 289 Z" fill="url(#carlSkin)" stroke-width="2.2" />
+      <path d="M232 294 Q226 299 227 307 Q228 310 231 308 Q233 305 233 301" fill="url(#carlSkin)" stroke-width="2.1" />
+    </g>
+
+    <g id="torso">
+      <path d="M150 163 Q180 170 210 163 C222 165, 229 171, 231 181 C229 196, 226 210, 224 224 C221 252, 219 278, 215 304 Q213 310 205 311 Q180 315 155 311 Q147 310 145 304 C141 278, 139 252, 136 224 C134 210, 131 196, 129 181 C131 171, 138 165, 150 163 Z" fill="url(#carlPolo)" />
+      <!-- воротник-поло -->
+      <path d="M163 150 L180 166 L197 150 L204 160 L190 176 L180 168 L170 176 L156 160 Z" fill="#7d838b" stroke-width="2.2" />
+      <path d="M180 168 L180 190" fill="none" stroke-width="1.6" /><circle cx="180" cy="180" r="1.6" fill="#ddd" stroke-width="0.8" />
+      <!-- оранжевый жилет -->
+      <path d="M150 163 C138 165, 131 171, 129 181 C131 196, 134 210, 136 224 C139 252, 141 278, 145 304 Q147 310 155 311 L166 312 L168 220 Q168 190 164 170 Z" fill="url(#carlVest)" />
+      <path d="M210 163 C222 165, 229 171, 231 181 C229 196, 226 210, 224 224 C221 252, 219 278, 215 304 Q213 310 205 311 L194 312 L192 220 Q192 190 196 170 Z" fill="url(#carlVest)" />
+      <!-- светоотражающие полосы -->
+      <g stroke-width="1.6" fill="#dfe4ea">
+        <path d="M134 238 L168 240 L168 250 L135 248 Z" /><path d="M140 282 L167 283 L167 293 L141 292 Z" />
+        <path d="M226 238 L192 240 L192 250 L225 248 Z" /><path d="M220 282 L193 283 L193 293 L219 292 Z" />
+      </g>
+      <!-- бейдж SHIFT LEAD и ручка -->
+      <rect x="198" y="196" width="26" height="15" rx="2" fill="#ffffff" stroke-width="1.6" />
+      <text x="211" y="202.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.6" fill="#262421" stroke="none">SHIFT</text>
+      <text x="211" y="208.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.6" fill="#262421" stroke="none">LEAD</text>
+      <path d="M150 186 L150 204" stroke="#2c4fa0" stroke-width="3" /><path d="M147 186 L153 186" stroke-width="1.4" />
+    </g>
+
+    <g id="left-arm">
+      <path d="M136 174 C124 176, 120 186, 116 200 L110 230 Q108 238 114 244 L146 262 L152 250 L126 232 L142 192 Z" fill="url(#carlSkin)" />
+      <path d="M136 174 C124 176, 120 186, 116 200 L112 220 L132 226 L142 192 Z" fill="url(#carlPolo)" />
+      <path d="M111 218 Q122 224 133 222 L131 230 Q120 232 110 226 Z" fill="#6f757d" stroke-width="2" />
+    </g>
+    <g id="acc-clipboard">
+      <!-- планшет с накладными прижат к боку -->
+      <g transform="rotate(-8 160 250)">
+        <rect x="134" y="210" width="56" height="74" rx="4" fill="#a7825a" stroke-width="2.2" />
+        <rect x="140" y="218" width="44" height="60" fill="#fbfaf5" stroke-width="1.4" />
+        <rect x="152" y="205" width="20" height="10" rx="2" fill="#b9c0c8" stroke-width="1.8" />
+        <g stroke="#8a8f96" stroke-width="1.2"><path d="M145 228 H178 M145 236 H178 M145 244 H170 M145 252 H178 M145 260 H165" /></g>
+      </g>
+    </g>
+    <g id="left-hand">
+      <path d="M146 250 Q156 248 160 254 Q162 260 156 264 L146 266 Q140 262 141 256 Z" fill="url(#carlSkin)" stroke-width="2.2" />
+      <path d="M150 252 L156 251 M149 258 L157 257" stroke-width="1.3" />
+    </g>
+  </g>
+
+  <g id="head">
+    <g id="neck">
+      <path d="M168 140 L168 154 Q180 159 192 154 L192 140 Z" fill="url(#carlSkin)" stroke="#262421" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+    <g id="ear-l" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M143 99 C135 95, 130 101, 131 109 C131 115, 134 119, 136 123 C138 127, 143 126, 144 120" fill="url(#carlSkin)" stroke-width="2.3" />
+      <path d="M141 102 C135 100, 134 106, 135 112" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+    </g>
+    <g id="ear-r" stroke="#262421" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M217 99 C225 95, 230 101, 229 109 C229 115, 226 119, 224 123 C222 127, 217 126, 216 120" fill="url(#carlSkin)" stroke-width="2.3" />
+      <path d="M219 102 C225 100, 226 106, 225 112" fill="none" stroke="#8f5a38" stroke-width="1.5" />
+    </g>
+
+    <g id="face">
+      <!-- вытянутое лицо, впалые щёки -->
+      <path d="M142 90 Q142 50 180 50 Q218 50 218 90 Q219 126 206 144 Q194 157 180 158 Q166 157 154 144 Q141 126 142 90 Z" fill="url(#carlSkin)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
+      <g fill="none" stroke="#a8714c" stroke-linecap="round" opacity="0.6">
+        <path d="M152 118 Q156 132 162 138" stroke-width="1.3" />
+        <path d="M208 118 Q204 132 198 138" stroke-width="1.3" />
+        <path d="M164 72 Q180 68 196 72 M168 78 Q180 75 192 78" stroke-width="1.1" />
+        <path d="M148 104 L144 102 M212 104 L216 102" stroke-width="1" />
+      </g>
+    </g>
+
+    <g id="eye-l" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="162" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-l" cx="162" cy="104.5" r="5" fill="#6a5a3c" />
+      <circle cx="162" cy="104.5" r="2.6" fill="#1e1815" />
+      <circle cx="160.4" cy="102.6" r="1.5" fill="#ffffff" />
+      <!-- прищур -->
+      <path d="M150.5 100.5 Q162 96 173.5 100.5" fill="none" stroke="#262421" stroke-width="3" />
+    </g>
+    <g id="eye-r" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="198" cy="104" rx="11.5" ry="8.5" fill="#ffffff" stroke="#262421" stroke-width="2.1" />
+      <circle id="iris-r" cx="198" cy="104.5" r="5" fill="#6a5a3c" />
+      <circle cx="198" cy="104.5" r="2.6" fill="#1e1815" />
+      <circle cx="196.4" cy="102.6" r="1.5" fill="#ffffff" />
+      <path d="M186.5 100.5 Q198 96 209.5 100.5" fill="none" stroke="#262421" stroke-width="3" />
+    </g>
+
+    <path id="brow-l" d="M149 90 Q161 87 174 92" fill="none" stroke="#5a4a3c" stroke-width="3.4" stroke-linecap="round" />
+    <path id="brow-r" d="M186 92 Q199 87 211 90" fill="none" stroke="#5a4a3c" stroke-width="3.4" stroke-linecap="round" />
+
+    <g id="nose" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- длинный нос с горбинкой -->
+      <path d="M180 100 Q183 110 182 116 Q186 120 185 123 Q181 125 176 123" stroke="#262421" stroke-width="2.2" />
+    </g>
+
+    <g id="mustache">
+      <!-- густые усы-подкова -->
+      <path d="M180 124 Q166 121 160 128 Q156 136 158 146 Q162 140 164 133 Q172 129 180 131 Q188 129 196 133 Q198 140 202 146 Q204 136 200 128 Q194 121 180 124 Z" fill="#5a4a3c" stroke="#262421" stroke-width="2" stroke-linejoin="round" />
+      <g fill="none" stroke="#3a2e24" stroke-width="1" opacity="0.8"><path d="M168 126 L166 131 M174 125 L173 129 M186 125 L187 129 M192 126 L194 131" /></g>
+    </g>
+
+    <g id="mouth">
+      <!-- тонкая ухмылка, уголок вверх -->
+      <path d="M170 135 Q180 137 192 132" fill="none" stroke="#262421" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <g id="glasses" fill="none" stroke="#262421" stroke-linecap="round">
+      <rect x="148" y="96" width="28" height="17" rx="4" fill="#cfe3f0" fill-opacity="0.18" stroke-width="2.2" />
+      <rect x="184" y="96" width="28" height="17" rx="4" fill="#cfe3f0" fill-opacity="0.18" stroke-width="2.2" />
+      <path d="M176 102 Q180 99 184 102" stroke-width="2" />
+      <path d="M148 101 L141 99 M212 101 L219 99" stroke-width="2" />
+      <path d="M152 99 L158 99 M188 99 L194 99" stroke="#ffffff" stroke-width="1.4" opacity="0.8" />
+    </g>
+
+    <g id="hair" stroke="#262421" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- залысины, бока с проседью и жалкий зачёс поверх макушки -->
+      <path d="M142 96 Q138 80 144 68 Q148 62 154 60 L156 66 Q148 74 148 96 Z" fill="url(#carlHair)" />
+      <path d="M218 96 Q222 80 216 68 Q212 62 206 60 L204 66 Q212 74 212 96 Z" fill="url(#carlHair)" />
+      <path d="M143 84 Q145 76 149 72" fill="none" stroke="#b5aaa0" stroke-width="1.5" />
+      <path d="M217 84 Q215 76 211 72" fill="none" stroke="#b5aaa0" stroke-width="1.5" />
+      <g fill="none" stroke="#5a4a3c" stroke-width="2">
+        <path d="M152 62 Q176 46 210 58" />
+        <path d="M156 58 Q180 46 206 54" />
+        <path d="M160 55 Q182 47 200 51" />
+      </g>
+    </g>
+  </g>
+</svg>

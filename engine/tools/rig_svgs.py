@@ -16,6 +16,8 @@ CFG = {  # skin gradient, eye centers/radii, mouth center/width, brow markers (G
  "grant": dict(skin="grantSkin", eyes=[(162,104,11.5,8.5),(198,104,11.5,8.5)], mouth=(180,133,26), lip="#a8714c"),
  "patterson": dict(skin="patSkin", eyes=[(162,104,11.5,8.5),(198,104,11.5,8.5)], mouth=(180,135,22), lip="#c7576b"),
  "tasha": dict(skin="tasSkin", eyes=[(162,104,11.5,8.5),(198,104,11.5,8.5)], mouth=(180,134,24), lip="#9c5850"),
+ "mitch": dict(skin="mitchSkin", eyes=[(162,104,11.5,8.5),(198,104,11.5,8.5)], mouth=(180,134,26), lip="#b86a50"),
+ "carl":  dict(skin="carlSkin", eyes=[(162,104,11.5,8.5),(198,104,11.5,8.5)], mouth=(181,135,22), lip="#a8714c"),
 }
 def group_span(s, start):
     """index range of the <g ...> element starting at `start` (handles nesting)."""
