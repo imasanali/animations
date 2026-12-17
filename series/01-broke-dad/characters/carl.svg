@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
-  <!-- Carl, ~50 — начальник ночной смены на складе NORTHSTAR. Худой, вытянутое лицо, густые усы-подкова,
-       залысины с зачёсом, узкие очки. Серое поло, оранжевый светоотражающий жилет с бейджем SHIFT LEAD,
+  <!-- Carl, ~32 — начальник ночной смены на складе NORTHSTAR. Худой, вытянутое лицо, густые усы-подкова,
+       тёмные волосы зализаны набок гелем, узкие очки. Серое поло, оранжевый светоотражающий жилет с бейджем SHIFT LEAD,
        ручка в кармане, планшет с бумагами в левой руке, бежевые рабочие брюки. Ворует и сваливает недостачу на Рэя. -->
   <defs>
     <linearGradient id="carlSkin" x1="0" y1="0" x2="0" y2="1">
@@ -20,8 +20,8 @@
       <stop offset="100%" stop-color="#9f8a64" />
     </linearGradient>
     <linearGradient id="carlHair" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7d6a58" />
-      <stop offset="100%" stop-color="#5a4a3c" />
+      <stop offset="0%" stop-color="#4a3424" />
+      <stop offset="100%" stop-color="#2e2016" />
     </linearGradient>
   </defs>
 
@@ -110,10 +110,8 @@
       <!-- вытянутое лицо, впалые щёки -->
       <path d="M142 90 Q142 50 180 50 Q218 50 218 90 Q219 126 206 144 Q194 157 180 158 Q166 157 154 144 Q141 126 142 90 Z" fill="url(#carlSkin)" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" />
       <g fill="none" stroke="#a8714c" stroke-linecap="round" opacity="0.6">
-        <path d="M152 118 Q156 132 162 138" stroke-width="1.3" />
-        <path d="M208 118 Q204 132 198 138" stroke-width="1.3" />
-        <path d="M164 72 Q180 68 196 72 M168 78 Q180 75 192 78" stroke-width="1.1" />
-        <path d="M148 104 L144 102 M212 104 L216 102" stroke-width="1" />
+        <path d="M154 122 Q157 130 161 134" stroke-width="1" />
+        <path d="M206 122 Q203 130 199 134" stroke-width="1" />
       </g>
     </g>
 
@@ -133,8 +131,8 @@
       <path d="M186.5 100.5 Q198 96 209.5 100.5" fill="none" stroke="#262421" stroke-width="3" />
     </g>
 
-    <path id="brow-l" d="M149 90 Q161 87 174 92" fill="none" stroke="#5a4a3c" stroke-width="3.4" stroke-linecap="round" />
-    <path id="brow-r" d="M186 92 Q199 87 211 90" fill="none" stroke="#5a4a3c" stroke-width="3.4" stroke-linecap="round" />
+    <path id="brow-l" d="M149 90 Q161 87 174 92" fill="none" stroke="#2e2016" stroke-width="3.6" stroke-linecap="round" />
+    <path id="brow-r" d="M186 92 Q199 87 211 90" fill="none" stroke="#2e2016" stroke-width="3.6" stroke-linecap="round" />
 
     <g id="nose" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <!-- длинный нос с горбинкой -->
@@ -143,8 +141,8 @@
 
     <g id="mustache">
       <!-- густые усы-подкова -->
-      <path d="M180 124 Q166 121 160 128 Q156 136 158 146 Q162 140 164 133 Q172 129 180 131 Q188 129 196 133 Q198 140 202 146 Q204 136 200 128 Q194 121 180 124 Z" fill="#5a4a3c" stroke="#262421" stroke-width="2" stroke-linejoin="round" />
-      <g fill="none" stroke="#3a2e24" stroke-width="1" opacity="0.8"><path d="M168 126 L166 131 M174 125 L173 129 M186 125 L187 129 M192 126 L194 131" /></g>
+      <path d="M180 124 Q166 121 160 128 Q156 136 158 146 Q162 140 164 133 Q172 129 180 131 Q188 129 196 133 Q198 140 202 146 Q204 136 200 128 Q194 121 180 124 Z" fill="#3a2819" stroke="#262421" stroke-width="2" stroke-linejoin="round" />
+      <g fill="none" stroke="#1e140c" stroke-width="1" opacity="0.8"><path d="M168 126 L166 131 M174 125 L173 129 M186 125 L187 129 M192 126 L194 131" /></g>
     </g>
 
     <g id="mouth">
@@ -161,16 +159,14 @@
     </g>
 
     <g id="hair" stroke="#262421" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <!-- залысины, бока с проседью и жалкий зачёс поверх макушки -->
-      <path d="M142 96 Q138 80 144 68 Q148 62 154 60 L156 66 Q148 74 148 96 Z" fill="url(#carlHair)" />
-      <path d="M218 96 Q222 80 216 68 Q212 62 206 60 L204 66 Q212 74 212 96 Z" fill="url(#carlHair)" />
-      <path d="M143 84 Q145 76 149 72" fill="none" stroke="#b5aaa0" stroke-width="1.5" />
-      <path d="M217 84 Q215 76 211 72" fill="none" stroke="#b5aaa0" stroke-width="1.5" />
-      <g fill="none" stroke="#5a4a3c" stroke-width="2">
-        <path d="M152 62 Q176 46 210 58" />
-        <path d="M156 58 Q180 46 206 54" />
-        <path d="M160 55 Q182 47 200 51" />
+      <!-- тёмные волосы, зализаны гелем набок, косой пробор, короткие виски -->
+      <path d="M141 98 Q136 74 146 60 Q160 42 184 42 Q210 42 219 60 Q224 74 219 98 Q217 84 212 76 Q206 70 196 68 Q176 66 160 70 Q148 76 141 98 Z" fill="url(#carlHair)" />
+      <path d="M160 70 Q166 50 186 44 Q208 42 218 58 Q206 54 192 56 Q174 60 160 70 Z" fill="url(#carlHair)" />
+      <path d="M161 69 Q160 56 166 48" fill="none" stroke="#1a110a" stroke-width="1.8" />
+      <g fill="none" stroke="#7a5e46" stroke-width="1.4" opacity="0.75">
+        <path d="M170 60 Q186 50 206 50" /><path d="M176 64 Q192 57 212 58" /><path d="M150 72 Q152 60 160 52" />
       </g>
-    </g>
+      <path d="M180 47 Q196 44 208 50" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.5" />
+</g>
   </g>
 </svg>
