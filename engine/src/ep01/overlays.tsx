@@ -121,7 +121,7 @@ export const Sparkles: React.FC<{x: number; y: number; r?: number; n?: number}> 
 };
 
 /** Титр сериала отдельным кадром: ночное небо со звёздами, «OTHER LIFE / EPISODE 1» */
-export const TitleCard: React.FC<{d: number}> = ({d}) => {
+export const TitleCard: React.FC<{d: number; ep?: number; children?: React.ReactNode}> = ({d, ep = 1, children}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const s1 = spring({frame: f - 2, fps, config: {damping: 11, stiffness: 170}});
   const s2 = spring({frame: f - 12, fps, config: {damping: 10, stiffness: 200}});
@@ -133,14 +133,15 @@ export const TitleCard: React.FC<{d: number}> = ({d}) => {
       </svg>
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: o, fontFamily: FONT, fontWeight: 800, textAlign: 'center'}}>
         <div style={{transform: `scale(${s1})`, fontSize: 190, lineHeight: 0.95, color: YELLOW, WebkitTextStroke: '22px #000', paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,.45)'}}>OTHER<br />LIFE</div>
-        <div style={{transform: `scale(${s2})`, marginTop: 40, background: '#fff', color: '#111', fontSize: 64, padding: '10px 36px', borderRadius: 16, border: '6px solid #000'}}>EPISODE 1</div>
+        <div style={{transform: `scale(${s2})`, marginTop: 40, background: '#fff', color: '#111', fontSize: 64, padding: '10px 36px', borderRadius: 16, border: '6px solid #000'}}>EPISODE {ep}</div>
+        {children}
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 /** Финал: чёрный экран, вопрос + «EPISODE 2 — TOMORROW» */
-export const EndCard: React.FC<{from: number}> = ({from}) => {
+export const EndCard: React.FC<{from: number; question?: React.ReactNode; next?: number}> = ({from, question, next = 2}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   if (f < from) return null;
   const s1 = spring({frame: f - from, fps, config: {damping: 12}}); const s2 = spring({frame: f - from - 14, fps, config: {damping: 12}});
@@ -148,9 +149,9 @@ export const EndCard: React.FC<{from: number}> = ({from}) => {
   const s4 = spring({frame: f - from - 40, fps, config: {damping: 11}});
   return (
     <AbsoluteFill style={{background: `rgba(0,0,0,${Math.min(1, s1 * 1.2)})`, alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: FONT, fontWeight: 800}}>
-      <div style={{transform: `scale(${s1})`, fontSize: 96, color: '#fff', lineHeight: 1.08, width: 920}}>Can he make <span style={{color: YELLOW}}>$6,000</span> in <span style={{color: YELLOW}}>7 days?</span> 👇</div>
+      <div style={{transform: `scale(${s1})`, fontSize: 96, color: '#fff', lineHeight: 1.08, width: 920}}>{question ?? <>Can he make <span style={{color: YELLOW}}>$6,000</span> in <span style={{color: YELLOW}}>7 days?</span> 👇</>}</div>
       <div style={{transform: `scale(${s2})`, fontSize: 52, color: '#bbb', marginTop: 40}}>Tell us in the comments</div>
-      <div style={{transform: `scale(${s3})`, marginTop: 80, fontSize: 64, color: '#111', background: YELLOW, padding: '14px 40px', borderRadius: 18, opacity: 0.75 + 0.25 * Math.sin(f / 5)}}>EPISODE 2 — TOMORROW ▶</div>
+      <div style={{transform: `scale(${s3})`, marginTop: 80, fontSize: 64, color: '#111', background: YELLOW, padding: '14px 40px', borderRadius: 18, opacity: 0.75 + 0.25 * Math.sin(f / 5)}}>EPISODE {next} — TOMORROW ▶</div>
       <div style={{transform: `scale(${s4})`, marginTop: 110, fontSize: 130, lineHeight: 0.95, color: YELLOW, WebkitTextStroke: '16px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(255,255,255,.12)'}}>OTHER LIFE</div>
       <div style={{transform: `scale(${s4})`, marginTop: 18, fontSize: 44, color: '#ddd', letterSpacing: 2}}>SUBSCRIBE FOR THE NEXT EPISODE 🔔</div>
     </AbsoluteFill>
