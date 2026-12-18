@@ -9,7 +9,8 @@
 |---|---|---|
 | `01_ray_thought.wav` | I was a billionaire. One crash... and I woke up as Ray. A drunk his own wife and daughter are afraid of. Day one sober, I caught my boss stealing. And he left me a gift. | Сухо; на «afraid of» — горько; с иронией на «gift» |
 | `03_ray_thought.wav` | This body wants a drink. Badly. Hands shaking. Mouth dry. One sip... and everything stops hurting. | Тихо, рвано, с паузами между кусками; «One sip…» — почти соблазнённо |
-| `05_ray_thought.wav` | But... this body doesn't make the calls anymore. I do. Seal's intact. Carl's handwriting. He wants me drunk on camera. Then he'll get the opposite. | «But…» — пауза, перелом; дальше твёрдо, короткими выводами, как детектив; на «opposite» — полуулыбка |
+| `05_ray_thought.wav` | But... this body doesn't make the calls anymore. I do. | «But…» — пауза, перелом; «I do» — твёрдо |
+| `05a_ray_thought.wav` | Seal's intact. Carl's handwriting. Carl really thinks I'll fold that easy? Hmm... We'll see about that. | Холодно, как детектив; «Hmm…» — с усмешкой; последняя фраза тихо, с угрозой |
 | `12_ray_thought.wav` | Twelve inches of snow. Forty driveways. Zero plows. Everyone's late for work... In my old life, we called this a market. | Короткими выводами с паузами, как будто считает; на «market» — азарт |
 | `14_ray_thought.wav` | Ten bucks a driveway? That's a job. People pay once and forget you. Forty a month... they pay every time it snows. That's a business. | Рассудительно, как на совете директоров; в конце — полуулыбка |
 | `15_ray_thought.wav` | Product: done. Price: done. Marketing... was never my department. | Деловито, на последней фразе — самоирония |
