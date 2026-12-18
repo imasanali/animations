@@ -8,8 +8,8 @@
 | Файл | Реплика | Как играть |
 |---|---|---|
 | `01_ray_thought.wav` | I was a billionaire. One crash... and I woke up as Ray. A drunk his own wife and daughter are afraid of. Day one sober, I caught my boss stealing. And he left me a gift. | Сухо; на «afraid of» — горько; с иронией на «gift» |
-| `03_ray_thought.wav` | Ray's body is screaming for it. | Напряжённо, тихо |
-| `05_ray_thought.wav` | But Ray's body doesn't make the calls anymore. | Твёрдо, спокойно |
+| `03_ray_thought.wav` | This body wants a drink. Badly. Hands shaking. Mouth dry. One sip... and everything stops hurting. | Тихо, рвано, с паузами между кусками; «One sip…» — почти соблазнённо |
+| `05_ray_thought.wav` | But... this body doesn't make the calls anymore. I do. Seal's intact. Carl's handwriting. He wants me drunk on camera. Then he'll get the opposite. | «But…» — пауза, перелом; дальше твёрдо, короткими выводами, как детектив; на «opposite» — полуулыбка |
 | `12_ray_thought.wav` | Forty driveways. Zero plows. In my old life... we called this a market. | Медленно, на «market» — азарт |
 | `14_ray_thought.wav` | Ten bucks a driveway is a job. Forty a month... is a business. | С полуулыбкой |
 | `17_ray.wav` | It's a snowman. I need an artist. Paid job. | Серьёзно, по-деловому, но тепло |
