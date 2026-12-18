@@ -7,15 +7,15 @@ const FACE_Y: Record<string, number> = {lily: 287};
 const at = (name: string, cx: number, cy: number, h: number) => ({name, x: cx, y: cy + (h * (490 - (FACE_Y[name] ?? 110))) / 520, h});
 
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const Stars: React.FC<{w: number; h: number; n: number}> = ({w, h, n}) => (
+export const Stars: React.FC<{w: number; h: number; n: number}> = ({w, h, n}) => (
   <svg width={w} height={h} style={{position: 'absolute'}}>
     {Array.from({length: n}).map((_, i) => <circle key={i} cx={rnd(i) * w} cy={rnd(i + 999) * h} r={0.8 + rnd(i + 77) * 2.6} fill="#fff" opacity={0.25 + rnd(i + 5) * 0.6} />)}
   </svg>
 );
-const BGD = 'radial-gradient(ellipse at 50% 50%, #3a2a7a 0%, #1a1240 45%, #0b0a1e 85%)';
+export const BGD = 'radial-gradient(ellipse at 50% 50%, #3a2a7a 0%, #1a1240 45%, #0b0a1e 85%)';
 const stroke = (px: number) => ({WebkitTextStroke: `${px}px #000`, paintOrder: 'stroke fill' as const});
 
-const Logo: React.FC<{size: number}> = ({size}) => (
+export const Logo: React.FC<{size: number}> = ({size}) => (
   <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: FONT, fontWeight: 800}}>
     <div style={{fontSize: size, lineHeight: 0.95, color: YELLOW, ...stroke(size * 0.11), textShadow: `0 ${size * 0.06}px 0 rgba(0,0,0,.5)`, letterSpacing: -size * 0.01}}>
       Hey<span style={{color: '#fff'}}>Wey</span>

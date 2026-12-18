@@ -8,10 +8,12 @@ import {Banner, AvatarFace, AvatarMono} from './Branding';
 import {Ep02, EP02_FRAMES} from './ep02/Ep02';
 import {Ep01, EP01_FRAMES} from './ep01/Ep01';
 import {Ep01Proto, EP01_PROTO_FRAMES} from './scenes/Ep01Proto';
+import {Appeal, APPEAL_FRAMES} from './Appeal';
 export const Root: React.FC = () => (
   <>
     <Composition id="ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="appeal" component={Appeal} durationInFrames={APPEAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep01-proto" component={Ep01Proto} durationInFrames={EP01_PROTO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="cast" component={CastTest} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="rigtest" component={RigTest} durationInFrames={1} fps={30} width={1080} height={2100} />

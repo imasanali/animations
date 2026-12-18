@@ -1,0 +1,11 @@
+{
+ "episode": "appeal", "audio_dir": "audio/appeal", "line_gap": 0.25,
+ "shots": [
+  {"shot": 1, "items": [{"pause": 0.3}, "01_ray", {"pause": 0.3}], "min": 2.2},
+  {"shot": 2, "items": [{"pause": 0.1}, "02_ray", {"pause": 0.3}], "min": 7.0},
+  {"shot": 3, "items": [{"pause": 0.1}, "03_ray", {"pause": 0.4}], "min": 2.2},
+  {"shot": 4, "items": [{"pause": 0.1}, "04_ray", {"pause": 0.3}], "min": 3.6},
+  {"shot": 5, "items": [{"pause": 0.1}, "05_ray", {"pause": 0.3}], "min": 4.6},
+  {"shot": 6, "items": [{"pause": 0.1}, "06_ray", {"pause": 2.0}], "min": 4.0}
+ ]
+}
