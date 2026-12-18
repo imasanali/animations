@@ -17,6 +17,9 @@ const lin = (f: number, f0: number, f1: number, a: number, b: number) => interpo
 const eo = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 const sp = (f: number, d = 12) => spring({frame: f, fps: FPS, config: {damping: d}});
 const S = (n: number) => SHOTS.find((s) => s.shot === n)!;
+/** кадр внутри шота, когда звучит слово i реплики */
+const wordF = (line: string, i: number) => { const l = LINES.find((x) => x.line === line)!; const sh = S(l.shot); return Math.round((l.start + (l.words[i] ?? 0)) * FPS) - sh.from; };
+const T_CRASH = wordF('02_ray', 8), T_LIFE = wordF('02_ray', 12), T_FEW = wordF('05_ray', 8), T_PUSH = wordF('05_ray', 10);
 const stroke = (px: number) => ({WebkitTextStroke: `${px}px #000`, paintOrder: 'stroke fill' as const});
 /** голова рига (u,v) → экран */
 const FY = 110;
@@ -59,7 +62,7 @@ const Pop: React.FC<{at: number; children: React.ReactNode; style?: React.CSSPro
 /** окно-флешбек: мини-кадры сериала */
 const Flashback: React.FC<{d: number}> = ({d}) => {
   const f = useCurrentFrame();
-  const t1 = Math.round(d * 0.32), t2 = Math.round(d * 0.58);
+  const t1 = T_CRASH - 4, t2 = T_LIFE - 2;
   const s = sp(f, 13); const out = lin(f, d - 8, d, 1, 0);
   const tag = (txt: string, c: string) => <div style={{position: 'absolute', bottom: 24, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 54, color: c, ...stroke(10)}}>{txt}</div>;
   return (
@@ -95,7 +98,7 @@ const Flashback: React.FC<{d: number}> = ({d}) => {
 const Bars: React.FC<{d: number}> = ({d}) => {
   const f = useCurrentFrame();
   const vh = eo(f, 4, 34, 0, 620), lh = eo(f, 30, 50, 0, 46);
-  const out = lin(f, d * 0.7, d * 0.7 + 8, 1, 0);
+  const out = lin(f, T_PUSH - 8, T_PUSH, 1, 0);
   const bar = (x: number, h: number, c: string, icon: string, label: string) => (
     <div style={{position: 'absolute', left: x, bottom: 1920 - 1240, width: 190, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={{fontSize: 80}}>{icon}</div>
@@ -107,7 +110,7 @@ const Bars: React.FC<{d: number}> = ({d}) => {
     <div style={{position: 'absolute', inset: 0, opacity: out}}>
       {bar(40, vh, '#4fd1ff', '👀', 'VIEWS')}
       {bar(250, lh, '#ff4d6d', '👍', 'LIKES')}
-      {f > 52 ? <Pop at={52} rot={-10} style={{left: 250, top: 880, fontSize: 64, color: '#ff4d6d', ...stroke(10)}}>so few 😢</Pop> : null}
+      {f > T_FEW ? <Pop at={T_FEW} rot={-10} style={{left: 250, top: 880, fontSize: 64, color: '#ff4d6d', ...stroke(10)}}>so few 😢</Pop> : null}
     </div>
   );
 };
@@ -150,7 +153,7 @@ const RayOnStage: React.FC = () => {
   const s2 = S(2);
   const shift = eo(f, s2.from, s2.from + 12, 0, 1) * (1 - eo(f, s2.from + s2.frames - 8, s2.from + s2.frames + 6, 0, 1));
   const s5 = S(5);
-  const shift5 = eo(f, s5.from, s5.from + 10, 0, 1) * (1 - eo(f, s5.from + s5.frames * 0.7, s5.from + s5.frames * 0.7 + 10, 0, 1));
+  const shift5 = eo(f, s5.from, s5.from + 10, 0, 1) * (1 - eo(f, s5.from + T_PUSH - 8, s5.from + T_PUSH + 4, 0, 1));
   const cx = 540 + shift * 230 + shift5 * 210;
   // руки
   type A = number | [number, number] | [number, number, boolean];
@@ -161,7 +164,7 @@ const RayOnStage: React.FC = () => {
   if (cur === 3) { const k = sp(g(3), 9); la = [158 * k + Math.sin(f / 3) * 6, 1, k > 0.5]; ra = [-158 * k - Math.sin(f / 3) * 6, 1, k > 0.5]; emotion = 'raised'; }
   if (cur === 4) { emotion = 'raised'; ra = [-25, 1]; la = [25, 1]; }
   if (cur === 5) {
-    const t = g(5), push = s5.frames * 0.62;
+    const t = g(5), push = T_PUSH;
     emotion = t < push ? 'worried' : 'raised'; face = t < push ? 'frown' : 'smile';
     if (t >= push) { const k = sp(t - push, 7); ra = [-168 * k + Math.sin(t / 2) * 8 * k, 1, k > 0.5]; }
   }
@@ -194,10 +197,10 @@ const AllSubs: React.FC = () => (
 type Cue = [number, string, number?];
 const SFX: Record<number, Cue[]> = {
   1: [[0, 'whoosh', 0.4], [8, 'pop', 0.5]],
-  2: [[0, 'whoosh', 0.5], [Math.round(S(2).frames * 0.32), 'crash', 0.35], [Math.round(S(2).frames * 0.58), 'whoosh', 0.4]],
+  2: [[0, 'whoosh', 0.5], [T_CRASH - 4, 'crash', 0.35], [T_LIFE - 2, 'whoosh', 0.4]],
   3: [[0, 'hit', 0.8], [4, 'jackpot', 0.3]],
   4: [[6, 'pop', 0.5]],
-  5: [[4, 'tick', 0.4], [30, 'pop', 0.4], [Math.round(S(5).frames * 0.62), 'hit', 0.6]],
+  5: [[4, 'tick', 0.4], [T_FEW, 'pop', 0.4], [T_PUSH, 'hit', 0.6]],
   6: [[4, 'pop', 0.5], [10, 'jackpot', 0.35]],
 };
 
@@ -234,7 +237,7 @@ export const Appeal: React.FC = () => {
       {/* 5 */}
       <Sequence from={s(5).from} durationInFrames={s(5).frames}>
         <Bars d={s(5).frames} />
-        <LikePush at={Math.round(s(5).frames * 0.62)} />
+        <LikePush at={T_PUSH} />
       </Sequence>
       {/* 6 */}
       <Sequence from={s(6).from} durationInFrames={s(6).frames}>

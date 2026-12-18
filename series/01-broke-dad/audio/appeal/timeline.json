@@ -1,49 +1,49 @@
 {
  "fps": 30,
- "duration": 23.6,
- "frames": 708,
+ "duration": 29.06,
+ "frames": 872,
  "shots": [
   {
    "shot": 1,
    "start": 0.0,
-   "end": 2.2,
+   "end": 3.447,
    "from": 0,
-   "frames": 66
+   "frames": 103
   },
   {
    "shot": 2,
-   "start": 2.2,
-   "end": 9.2,
-   "from": 66,
-   "frames": 210
+   "start": 3.447,
+   "end": 11.318,
+   "from": 103,
+   "frames": 237
   },
   {
    "shot": 3,
-   "start": 9.2,
-   "end": 11.4,
-   "from": 276,
-   "frames": 66
+   "start": 11.318,
+   "end": 14.666,
+   "from": 340,
+   "frames": 100
   },
   {
    "shot": 4,
-   "start": 11.4,
-   "end": 15.0,
-   "from": 342,
-   "frames": 108
+   "start": 14.666,
+   "end": 19.036,
+   "from": 440,
+   "frames": 131
   },
   {
    "shot": 5,
-   "start": 15.0,
-   "end": 19.6,
-   "from": 450,
-   "frames": 138
+   "start": 19.036,
+   "end": 24.844,
+   "from": 571,
+   "frames": 174
   },
   {
    "shot": 6,
-   "start": 19.6,
-   "end": 23.6,
-   "from": 588,
-   "frames": 120
+   "start": 24.844,
+   "end": 29.06,
+   "from": 745,
+   "frames": 127
   }
  ],
  "lines": [
@@ -51,51 +51,44 @@
    "line": "01_ray",
    "shot": 1,
    "start": 0.3,
-   "end": 1.1,
-   "missing": true
+   "end": 3.147,
+   "missing": false
   },
   {
    "line": "02_ray",
    "shot": 2,
-   "start": 2.3,
-   "end": 3.1,
-   "missing": true
+   "start": 3.547,
+   "end": 11.018,
+   "missing": false
   },
   {
    "line": "03_ray",
    "shot": 3,
-   "start": 9.3,
-   "end": 10.1,
-   "missing": true
+   "start": 11.418,
+   "end": 14.266,
+   "missing": false
   },
   {
    "line": "04_ray",
    "shot": 4,
-   "start": 11.5,
-   "end": 12.3,
-   "missing": true
+   "start": 14.766,
+   "end": 18.736,
+   "missing": false
   },
   {
    "line": "05_ray",
    "shot": 5,
-   "start": 15.1,
-   "end": 15.9,
-   "missing": true
+   "start": 19.136,
+   "end": 24.544,
+   "missing": false
   },
   {
    "line": "06_ray",
    "shot": 6,
-   "start": 19.7,
-   "end": 20.5,
-   "missing": true
+   "start": 24.944,
+   "end": 27.06,
+   "missing": false
   }
  ],
- "missing": [
-  "01_ray",
-  "02_ray",
-  "03_ray",
-  "04_ray",
-  "05_ray",
-  "06_ray"
- ]
+ "missing": []
 }
