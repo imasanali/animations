@@ -1,0 +1,286 @@
+{
+ "episode": "ep03b",
+ "audio_dir": "audio/ep03b",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": "c",
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "24_patterson",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "заставка Part 2"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 25,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "25_ray",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "26_patterson",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "27_patterson",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 28,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "28_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "29_ray_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": "29a",
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "29a_dana_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "items": [
+    {
+     "pause": 0.6,
+     "why": "пикап подъезжает"
+    },
+    "30_mitch",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "items": [
+    "31_ray_thought",
+    {
+     "pause": 0.2
+    },
+    "31_ray",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "32_mitch",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 33,
+   "items": [
+    "33_ray",
+    "33_mitch",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 34,
+   "items": [
+    {
+     "pause": 3.2,
+     "why": "монтаж: счётчик до $240"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 35,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "35_ray_thought",
+    {
+     "pause": 0.3
+    },
+    "35_ray",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 36,
+   "items": [
+    "36_lily",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 37,
+   "items": [
+    {
+     "pause": 1.0,
+     "why": "Дана считает"
+    },
+    "37a_dana_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 38,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "38_dana",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 39,
+   "items": [
+    {
+     "pause": 1.4,
+     "why": "тень улыбки"
+    }
+   ],
+   "min": 1.4
+  },
+  {
+   "shot": 40,
+   "items": [
+    {
+     "pause": 1.6
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "shot": 41,
+   "items": [
+    {
+     "pause": 2.0
+    }
+   ],
+   "min": 2.0
+  },
+  {
+   "shot": 42,
+   "items": [
+    {
+     "pause": 2.4
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 43,
+   "items": [
+    {
+     "pause": 1.8
+    }
+   ],
+   "min": 1.8
+  },
+  {
+   "shot": 44,
+   "items": [
+    {
+     "pause": 2.2
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 45,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "45_lily",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 3.6,
+     "why": "финальная карточка"
+    }
+   ],
+   "min": 3.6
+  }
+ ]
+}

@@ -88,17 +88,17 @@ const TableFront: React.FC<{y?: number}> = ({y = 1480}) => (
   <S><rect x="-40" y={y} width="1160" height="70" fill="#a7825a" stroke={O} strokeWidth="9" /><rect x="-40" y={y + 70} width="1160" height={1920 - y} fill="#6e5440" /></S>
 );
 /** подкадр внутри шота со своим отсчётом кадров */
-const Seg: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => (
+export const Seg: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => (
   <Sequence from={a} durationInFrames={Math.max(1, b - a)} layout="none">{children}</Sequence>
 );
-const Badge: React.FC<{text: React.ReactNode; from?: number}> = ({text, from = 0}) => {
+export const Badge: React.FC<{text: React.ReactNode; from?: number}> = ({text, from = 0}) => {
   const f = useCurrentFrame(); const k = tween(f, from, from + 8, 0, 1);
   return (
     <div style={{position: 'absolute', left: 40, top: 60, transform: `scale(${k})`, transformOrigin: 'left top', fontFamily: FONT, fontWeight: 800, fontSize: 52, color: '#111', background: YELLOW, border: '7px solid #000', borderRadius: 18, padding: '6px 24px', boxShadow: '0 8px 0 rgba(0,0,0,.4)'}}>{text}</div>
   );
 };
 /** Слой, обрезанный CSS clip-path */
-const Clip: React.FC<{c: string; style?: React.CSSProperties; children: React.ReactNode}> = ({c, style, children}) => (
+export const Clip: React.FC<{c: string; style?: React.CSSProperties; children: React.ReactNode}> = ({c, style, children}) => (
   <AbsoluteFill style={{clipPath: c, ...style}}>{children}</AbsoluteFill>
 );
 /** Бумажный пакет (экран) */
@@ -151,8 +151,8 @@ const CCTVLive: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y,
   );
 };
 /** Шкафчик Рэя в раздевалке (дверь открывается вокруг левой петли) */
-const LockerX = 444;
-const LockerInner: React.FC<{bottle: number; note: boolean}> = ({bottle, note}) => (
+export const LockerX = 444;
+export const LockerInner: React.FC<{bottle: number; note: boolean}> = ({bottle, note}) => (
   <S>
     <rect x={LockerX} y="300" width="200" height="1100" fill="#1f252c" stroke={O} strokeWidth="8" />
     <rect x={LockerX + 10} y="760" width="180" height="12" fill="#555" />
@@ -165,7 +165,7 @@ const LockerInner: React.FC<{bottle: number; note: boolean}> = ({bottle, note}) 
     {note ? <g transform={`translate(${LockerX + 140},900) rotate(8)`}><rect x="-40" y="-30" width="80" height="60" fill="#fff59d" stroke={O} strokeWidth="4" /><text x="0" y="6" textAnchor="middle" fontFamily="PatrickHand" fontSize="18" fill="#333">On me.</text></g> : null}
   </S>
 );
-const LockerDoor: React.FC<{open: number}> = ({open}) => (
+export const LockerDoor: React.FC<{open: number}> = ({open}) => (
   <S>
     <g transform={`translate(${LockerX},0) scale(${Math.cos(open * 1.4)},1) translate(${-LockerX},0)`}>
       <rect x={LockerX} y="300" width="200" height="1100" fill="#6d7f93" stroke={O} strokeWidth="8" />
@@ -746,7 +746,7 @@ const Closet: React.FC<{d: number}> = ({d}) => {
   );
 };
 /** полотно входной двери поверх Даны (когда она уходит в проём) */
-const FrontDoorLeaf: React.FC<{open: number}> = ({open}) => {
+export const FrontDoorLeaf: React.FC<{open: number}> = ({open}) => {
   const x = 600;
   return (
     <g transform={`translate(${x + 360},0) scale(${Math.max(0.02, Math.cos(open * 1.45))},1) translate(${-x - 360},0)`}>
@@ -758,7 +758,7 @@ const FrontDoorLeaf: React.FC<{open: number}> = ({open}) => {
   );
 };
 /** рука Митча (фланель) из окна; can — банка в кулаке */
-const MitchArm: React.FC<{x0: number; y0: number; x1: number; y1: number; can?: boolean; s?: number}> = ({x0, y0, x1, y1, can, s = 1}) => {
+export const MitchArm: React.FC<{x0: number; y0: number; x1: number; y1: number; can?: boolean; s?: number}> = ({x0, y0, x1, y1, can, s = 1}) => {
   const a = Math.atan2(y1 - y0, x1 - x0); const len = Math.hypot(x1 - x0, y1 - y0);
   return (
     <g transform={`translate(${x0},${y0}) rotate(${(a * 180) / Math.PI})`} stroke={O} strokeLinejoin="round">
@@ -880,7 +880,7 @@ const SleepHead: React.FC<{breath: number; smile?: boolean}> = ({breath, smile})
       style={{transform: 'rotate(68deg)', transformOrigin: '50% 19.2%', clipPath: 'inset(3% 30% 67.3% 30%)'}} />
   );
 };
-const LockerGlow: React.FC = () => (
+export const LockerGlow: React.FC = () => (
   <AbsoluteFill style={{background: 'radial-gradient(ellipse 50% 40% at 50% 38%, rgba(255,214,140,.35), transparent 70%)'}} />
 );
 const BunnyMini: React.FC = () => (
@@ -934,7 +934,7 @@ const TemptClose: React.FC<{d: number}> = ({d}) => {
   </>);
 };
 
-const CrashMini: React.FC<{d: number}> = ({d}) => {
+export const CrashMini: React.FC<{d: number}> = ({d}) => {
   const f = useCurrentFrame(); const k = tween(f, 0, d * 0.6, 0.3, 1.3);
   return (<>
     <Camera dur={d} zoom={[1.1, 1.3]} shake={30}>

@@ -1,0 +1,333 @@
+{
+ "episode": "ep03a",
+ "audio_dir": "audio/ep03a",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 1,
+   "items": [
+    {
+     "pause": 0.2,
+     "why": "монтаж Ep1–2"
+    },
+    "01_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "заставка OTHER LIFE · Ep3 Part 1 + Missed Ep2?"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 3,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "03_ray_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "items": [
+    {
+     "pause": 1.6,
+     "why": "эхо Лили из Ep2"
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "shot": 5,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "05_ray_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": "5a",
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "05a_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "items": [
+    {
+     "pause": 1.8,
+     "why": "пишет записку"
+    }
+   ],
+   "min": 1.8
+  },
+  {
+   "shot": 7,
+   "items": [
+    {
+     "pause": 2.0,
+     "why": "ставит бутылку на стол Карла"
+    }
+   ],
+   "min": 2.0
+  },
+  {
+   "shot": 8,
+   "items": [
+    {
+     "pause": 2.4,
+     "why": "Карл читает записку"
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 9,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "09_carl",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "10_mitch",
+    {
+     "pause": 0.3
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 11,
+   "items": [
+    {
+     "pause": 1.8,
+     "why": "панорама: соседи откапываются"
+    }
+   ],
+   "min": 1.8
+  },
+  {
+   "shot": 12,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "12_ray_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "13_grant",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "14_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "15_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "16_lily",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": "16a",
+   "items": [
+    {
+     "pause": 0.1
+    },
+    "16a_ray_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "items": [
+    "17_ray",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "items": [
+    "18_lily",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "items": [
+    "19_ray",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "20_lily",
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "таймлапс: Лили рисует флаер"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 22,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "22_dana",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": "22a",
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "22a_dana_thought",
+    {
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "shot": "22b",
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "22b_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "23_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "items": [
+    {
+     "pause": 0.6,
+     "why": "дверь на цепочке"
+    },
+    "24_patterson",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 3.6,
+     "why": "финальная карточка"
+    }
+   ],
+   "min": 3.6
+  }
+ ]
+}
