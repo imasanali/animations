@@ -76,3 +76,12 @@
 | Файл | Реплика | Как играть |
 |---|---|---|
 | `13_grant.wav` | Never sell a product once. Sell a subscription. | Холодно, уверенно, как со сцены |
+
+## RAY — ПАУЗА ПЕРЕД ЗАСТАВКОЙ (обращение к зрителю)
+
+Кадр замирает, мир «на паузе», Рэй поворачивается прямо в камеру. Говорит не в мыслях, а вслух, зрителю. Тон — свой парень, чуть заговорщицки.
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `90a_ray.wav` | Whoa, whoa — pause. Cops? Seriously? ...Okay, I need backup. Double-tap the screen, hit that like — and I'll see you in Part 2. | Быстро, с юмором, на последней фразе — подмигнуть голосом |
+| `90b_ray.wav` | Hold on. Freeze. ...Who IS that? I don't like this. Double-tap, smash that like — and Episode 4 comes faster. Trust me. | Тише, напряжённо, потом — бодро на призыве |
