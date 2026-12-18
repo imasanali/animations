@@ -7,7 +7,7 @@
 
 | Файл | Реплика | Как играть |
 |---|---|---|
-| `01_ray_thought.wav` | Day one sober. I caught my boss stealing. And he left me a gift. | Сухо, с иронией на «gift» |
+| `01_ray_thought.wav` | I was a billionaire. One crash... and I woke up as Ray. A drunk his own wife and daughter are afraid of. Day one sober, I caught my boss stealing. And he left me a gift. | Сухо; на «afraid of» — горько; с иронией на «gift» |
 | `03_ray_thought.wav` | Ray's body is screaming for it. | Напряжённо, тихо |
 | `05_ray_thought.wav` | But Ray's body doesn't make the calls anymore. | Твёрдо, спокойно |
 | `12_ray_thought.wav` | Forty driveways. Zero plows. In my old life... we called this a market. | Медленно, на «market» — азарт |
@@ -36,6 +36,9 @@
 | Файл | Реплика | Как играть |
 |---|---|---|
 | `22_dana.wav` | Nobody's paying you forty bucks, Ray. | Устало, скептично |
+| `22a_dana_thought.wav` | She's not hiding from him. Two days... Is he really changing? Or is he just a better liar? | Тихо, мысль про себя; надежда борется со страхом |
+| `29a_dana_thought.wav` | He has cash in his pocket... and he's walking past the liquor store? | Недоверчиво, почти шёпотом |
+| `37a_dana_thought.wav` | Ray never brought money home. He only took it. So who is this man? | Растерянно, на «who is this man» — почти испуганно |
 | `38_dana.wav` | ...It's a start. | После паузы, сдержанно, почти мягко |
 
 ## MITCH
