@@ -173,3 +173,41 @@ Would YOU take the whiskey? 🥃 Yes or No 👇 (Episode 1 is here: [ссылк�
 - В первой секунде должен быть крючок: прологу с аварией не нужна долгая подводка.
 - Под каждой следующей серией закрепляй комментарий со ссылкой на предыдущую / плейлист.
 - Монетизация: YouTube строг к «повторно используемому» и массовому ИИ-контенту. Тебя защищают оригинальный сюжет, своя анимация и постоянные персонажи. Не загружай одно и то же видео дважды и не перезаливай чужое.
+
+## 7в. Обращение Рэя («I need you 🙏»)
+
+Файл: `appeal_final.mp4` (0:29). Обложки: `series/01-broke-dad/thumbs/appeal-thumb-v.png` (Shorts), `appeal-thumb-h.png` (16:9).
+
+**Название:**
+`He Died a Billionaire… Now He Needs YOUR Help 🙏 | Other Life #shorts`
+Запасное: `Ray Has Something to Tell You… 👀 Episode 3 Drops TODAY #shorts`
+
+**Описание:**
+```
+Ray stepped out of the story to talk to YOU 👋
+
+OTHER LIFE is our mini-series about a billionaire who died in a crash… and woke up as Ray, a broke dad with a family to save.
+
+🔥 Episode 3 drops TODAY.
+👍 We see your views — but the likes are low. If you enjoy the story, smash LIKE: it tells us to keep making it.
+💬 Tell us in the comments: should we keep going?
+🔔 Subscribe so you don't miss the next episode.
+
+▶ Episode 1 & 2 — on our channel (playlist "OTHER LIFE").
+
+#otherlife #heyweyseries #shorts #animation #animatedseries #storytime #billionaire #secondchance
+```
+
+**Теги:**
+`other life, heywey series, animated series, animation shorts, cartoon story, billionaire reborn, second chance story, broke dad, reincarnation story, mini series, story animation, episode 3, shorts series, emotional story, animated drama`
+
+**Закреплённый комментарий:**
+```
+Be honest 👇 Should Ray's story continue?
+👍 = YES, keep going!
+Episode 3 is out today 🔥
+```
+
+**Настройки:** не для детей · категория «Фильмы и анимация» · язык English · плейлист «OTHER LIFE» · Related video → Ep. 3 (когда выйдет; до этого — Ep. 2) · комментарии включены, сортировка «Популярные».
+
+**Время:** за 2–3 часа до Ep. 3 — например, обращение в 18:00 MSK (10:00 ET), а Ep. 3 в 20:00–21:00 MSK (12:00–13:00 ET). Так обращение «разогреет» зрителей, и на вкладке Shorts они увидят следующей уже новую серию.
