@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, Easing, Freeze, spring} from 'remotion';
 import dataA from '../data/ep03a.json';
 import dataB from '../data/ep03b.json';
 import './coat';
@@ -543,6 +543,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   },
   /* дверь на цепочке: «If you're selling something stolen, I'm calling the cops.» */
   24: ({d}) => <PattersonThreat d={d} />,
+  pause: ({d}) => <PauseScene d={d} part="a" />,
   end: ({d}) => (<>
     <Camera dur={d} zoom={[1.1, 1.18]}><PorchScene open={0.35} closeup pat={{eyes: 'half', emotion: 'angry'}} /></Camera>
     <EndCard from={0} next={3} like nextLabel="PART 2" question={<>Will she <span style={{color: YELLOW}}>buy it?</span> 👇</>} />
@@ -826,6 +827,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <R name="lily_pj" {...at('lily', 540, lin(f, 0, d, 980, 1040), lin(f, 0, d, 3000, 2700))} talk={talk(l)} emotion="worried" eyes="wide" seed={85} {...LILY_HANDS} hold={LILY_BUNNY} />
     </Camera><Words ls={[l]} /></>);
   },
+  pause: ({d}) => <PauseScene d={d} part="b" />,
   end: ({d}) => (<>
     <Camera dur={d} zoom={[1.2, 1.3]} origin="50% 40%"><S><NightYard steps={1} /></S><S><Goon x={560} y={820} s={1.15} /></S><S><FrostWindow wipe={1} /></S></Camera>
     <EndCard from={0} next={4} like question={<>Who's at <span style={{color: YELLOW}}>the window?</span> 👇</>} />
@@ -861,6 +863,84 @@ const Snowflakes: React.FC = () => {
   return <S>{Array.from({length: 14}).map((_, i) => <circle key={i} cx={120 + rand(i) * 360} cy={900 + rand(i + 5) * 700 + Math.sin((f + i * 10) / 12) * 6} r={5 + rand(i + 2) * 5} fill="#fff" opacity=".8" />)}</S>;
 };
 
+
+/* ===================================== ПАУЗА: Рэй ломает четвёртую стену ===================================== */
+/** индекс слова в реплике (тире не считаются словами) */
+const wordIdx = (l: L | undefined, re: RegExp, last = false) => {
+  if (!l) return 0; const t = l.text.split(/\s+/).filter((x) => x !== '—');
+  const ix = t.map((x, i) => (re.test(x) ? i : -1)).filter((i) => i >= 0);
+  return ix.length ? (last ? ix[ix.length - 1] : ix[0]) : 0;
+};
+const TapFinger: React.FC<{at: number; x: number; y: number}> = ({at: t0, x, y}) => {
+  const f = useCurrentFrame() - t0;
+  if (f < -6 || f > 40) return null;
+  const a = lin(f, -6, 0, 0, 1) * lin(f, 32, 40, 1, 0);
+  const press = (k: number) => Math.max(0, 1 - Math.abs(f - k) / 4);
+  const p = Math.max(press(4), press(14));
+  const ring = (k: number) => (f >= k && f < k + 16 ? <div style={{position: 'absolute', left: x - 90, top: y - 90, width: 180, height: 180, borderRadius: '50%', border: '10px solid #fff', opacity: 1 - (f - k) / 16, transform: `scale(${0.4 + (f - k) / 10})`}} /> : null);
+  const heart = f >= 14 ? spring({frame: f - 14, fps: FPS, config: {damping: 9, stiffness: 160}}) : 0;
+  return (
+    <AbsoluteFill style={{opacity: a}}>
+      {ring(4)}{ring(14)}
+      {heart > 0 ? <div style={{position: 'absolute', left: x - 160, top: y - 330 - (f - 14) * 3, width: 320, textAlign: 'center', fontSize: 260, transform: `scale(${heart})`}}>❤️</div> : null}
+      <div style={{position: 'absolute', left: x - 40, top: y - 20 + p * 22, fontSize: 280, transform: `scale(${1 - p * 0.12})`, filter: 'drop-shadow(0 10px 0 rgba(0,0,0,.35))'}}>👆</div>
+    </AbsoluteFill>
+  );
+};
+const LikeButton: React.FC<{at: number; y: number}> = ({at: t0, y}) => {
+  const f = useCurrentFrame() - t0;
+  if (f < 0) return null;
+  const s = spring({frame: f, fps: FPS, config: {damping: 10, stiffness: 170}});
+  const on = f > 10; const press = Math.max(0, 1 - Math.abs(f - 10) / 4);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: `scale(${s * (1 - press * 0.15)})`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 24, padding: '26px 60px', borderRadius: 100, background: on ? YELLOW : '#fff', border: `8px solid ${O}`, boxShadow: '0 14px 0 rgba(0,0,0,.35)', fontFamily: FONT, fontWeight: 900, fontSize: 90, color: O}}>
+        <span style={{fontSize: 110, transform: `rotate(${on ? -12 + Math.sin(f / 3) * 6 : 0}deg)`, display: 'inline-block'}}>👍</span>{on ? 'LIKED!' : 'LIKE'}
+      </div>
+    </div>
+  );
+};
+const LikeRain: React.FC<{from: number}> = ({from}) => {
+  const f = useCurrentFrame() - from;
+  if (f < 0) return null;
+  return (<AbsoluteFill>{Array.from({length: 22}).map((_, i) => {
+    const t = f - i * 2.2; if (t < 0) return null;
+    const x = 80 + rand(i + 31) * 920; const y = 1950 - t * (18 + rand(i + 7) * 14);
+    return <div key={i} style={{position: 'absolute', left: x - 60, top: y, fontSize: 90 + rand(i + 3) * 70, transform: `rotate(${Math.sin(t / 6 + i) * 18}deg)`, opacity: lin(t, 0, 4, 0, 1)}}>{i % 3 === 0 ? '❤️' : '👍'}</div>;
+  })}</AbsoluteFill>);
+};
+const PauseScene: React.FC<{d: number; part: 'a' | 'b'}> = ({d, part}) => {
+  const [l] = useLines('pause'); const f = useCurrentFrame();
+  const {data} = PARTS[part];
+  const prevId = part === 'a' ? '24' : '45';
+  const prev = data.shots.find((s) => String(s.shot) === prevId)!;
+  const Prev = (part === 'a' ? SHOT_A : SHOT_B)[prevId];
+  const dim = lin(f, 0, 8, 0, 1);
+  const tap = wf(l, wordIdx(l, /^Double/)); const like = wf(l, wordIdx(l, /^like[,.!]?$/, true)); const go = part === 'a' ? wf(l, wordIdx(l, /^Go/)) : wf(l, wordIdx(l, /^Trust/));
+  const rise = easeOut(f, 6, 20, 1, 0);
+  const wave = part === 'a' && f < tap - 4;
+  const ra: [number, number, boolean] | [number, number] = wave ? [-150 + Math.sin(f / 3) * 14, 1, true] : f >= tap - 4 && f < like + 20 ? [-58, 1.05] : [-20, 0.9];
+  const name = part === 'a' ? 'ray_coat' : 'ray';
+  return (<>
+    <AbsoluteFill style={{filter: `grayscale(${dim * 0.85}) brightness(${1 - dim * 0.45}) blur(${dim * 6}px)`}}>
+      <Freeze frame={prev.frames - 1}><Prev d={prev.frames} /></Freeze>
+    </AbsoluteFill>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', opacity: dim * (Math.floor(f / 15) % 2 === 0 || f > 30 ? 1 : 0.35)}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: '#fff', background: 'rgba(0,0,0,.55)', border: '6px solid #fff', borderRadius: 24, padding: '10px 40px', letterSpacing: 6}}>⏸ PAUSED</div>
+    </div>
+    <AbsoluteFill style={{transform: `translateY(${rise * 1100}px)`}}>
+      <R name={name} {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'raised' : 'neutral'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
+        ra={ra as RigProps['ra']} front="r" />
+    </AbsoluteFill>
+    <TapFinger at={tap} x={760} y={1150} />
+    <LikeButton at={like - 4} y={1380} />
+    <LikeRain from={go} />
+    {([[tap + 4, 'click', 0.8], [tap + 14, 'click', 0.8], [tap + 15, 'pop', 0.6], [like + 6, 'pop', 0.8], [like + 7, 'jackpot', 0.3], [go, 'jackpot', 0.35]] as [number, string, number][]).map(([t, n, v], i) => (
+      <Sequence key={i} from={Math.max(0, t)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>))}
+    <Subs text={l.text} from={l.from} to={l.to} words={l.words} y={1650} />
+  </>);
+};
+
 /* ===================================== ЗВУК ===================================== */
 type Cue = [number, string, number?];
 const SFX_A: Record<string, Cue[]> = {
@@ -870,14 +950,14 @@ const SFX_A: Record<string, Cue[]> = {
   10: [[0, 'engine', 0.4], [0, 'wind', 0.4], [20, 'hit', 0.4]], 11: [[0, 'wind', 0.4], [8, 'buzz', 0.2]], 12: [[0, 'wind', 0.2], [-30, 'pop', 0.5]],
   13: [[0, 'whoosh', 0.3]], 14: [[0, 'wind', 0.2]], 15: [[0, 'paper', 0.3]], 16: [[0, 'pop', 0.3]], 20: [[16, 'jackpot', 0.25], [16, 'pop', 0.6]],
   21: [[0, 'whoosh', 0.4], [10, 'paper', 0.3], [30, 'paper', 0.3]], 22: [[0, 'creak', 0.3]], '22b': [[0, 'slam', 0.45]],
-  23: [[0, 'wind', 0.25], [-22, 'hit', 0.5], [-14, 'hit', 0.5]], 24: [[0, 'creak', 0.8], [6, 'keys', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+  23: [[0, 'wind', 0.25], [-22, 'hit', 0.5], [-14, 'hit', 0.5]], 24: [[0, 'creak', 0.8], [6, 'keys', 0.5]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 const SFX_B: Record<string, Cue[]> = {
   c: [[0, 'creak', 0.6], [4, 'keys', 0.4]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 25: [[0, 'paper', 0.4]],
   27: [[0, 'paper', 0.5]], 28: [[4, 'jackpot', 0.35]], 29: [[0, 'wind', 0.25]], 30: [[0, 'engine', 0.6], [16, 'honk', 0.5]],
   33: [[30, 'pop', 0.6]], 34: [[0, 'jackpot', 0.3], [27, 'jackpot', 0.3], [54, 'jackpot', 0.3], [81, 'jackpot', 0.4], [30, 'paper', 0.3], [60, 'beep', 0.4], [66, 'beep', 0.4], [72, 'beep', 0.4]],
   35: [[0, 'creak', 0.4], [-40, 'paper', 0.5]], 36: [[0, 'pop', 0.4]], 40: [[0, 'tick', 0.5], [15, 'tick', 0.5], [30, 'tick', 0.5]], 41: [[0, 'drone', 0.9]],
-  42: [[0, 'creak', 0.5], [20, 'creak', 0.4]], 43: [[0, 'heart', 0.9]], 44: [[0, 'buzz', 0.9], [20, 'buzz', 0.9]], 45: [[0, 'heart', 0.7]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+  42: [[0, 'creak', 0.5], [20, 'creak', 0.4]], 43: [[0, 'heart', 0.9]], 44: [[0, 'buzz', 0.9], [20, 'buzz', 0.9]], 45: [[0, 'heart', 0.7]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 
 const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
@@ -906,7 +986,7 @@ const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
           <Sequence key={l.line + l.start} from={Math.round(l.start * FPS)} name={l.line}><Audio src={staticFile(`${pub}/lines/${l.line}.wav`)} /></Sequence>
         ))}
         <Sequence from={0} durationInFrames={tense + 10}><Audio src={staticFile('music/theme.wav')} volume={(f) => (speaking(f) ? 0.08 : 0.18) * interpolate(f, [0, 30, tense - 20, tense], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
-        {part === 'b' ? <Sequence from={tense} durationInFrames={T - tense}><Audio src={staticFile('sfx/drone.wav')} volume={0.35} loop /></Sequence> : null}
+        {part === 'b' ? <Sequence from={tense} durationInFrames={(data.shots.find((s) => s.shot === 'pause')?.from ?? T) - tense}><Audio src={staticFile('sfx/drone.wav')} volume={0.35} loop /></Sequence> : null}
       </AbsoluteFill>
     </PartCtx.Provider>
   );

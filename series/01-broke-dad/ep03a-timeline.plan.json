@@ -320,6 +320,18 @@
    ]
   },
   {
+   "shot": "pause",
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "90a_ray",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
    "shot": "end",
    "items": [
     {

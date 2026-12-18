@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 142.725,
- "frames": 4282,
+ "duration": 154.285,
+ "frames": 4629,
  "shots": [
   {
    "shot": 1,
@@ -200,10 +200,17 @@
    "frames": 180
   },
   {
-   "shot": "end",
+   "shot": "pause",
    "start": 139.125,
-   "end": 142.725,
+   "end": 150.685,
    "from": 4174,
+   "frames": 347
+  },
+  {
+   "shot": "end",
+   "start": 150.685,
+   "end": 154.285,
+   "from": 4521,
    "frames": 108
   }
  ],
@@ -353,6 +360,13 @@
    "shot": 24,
    "start": 133.741,
    "end": 138.725,
+   "missing": false
+  },
+  {
+   "line": "90a_ray",
+   "shot": "pause",
+   "start": 139.625,
+   "end": 149.885,
    "missing": false
   }
  ],
