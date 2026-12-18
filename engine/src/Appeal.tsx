@@ -257,3 +257,40 @@ export const Appeal: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- обложки обращения ---------- */
+const ThumbText: React.FC<{s: number}> = ({s}) => (
+  <div style={{fontFamily: FONT, fontWeight: 800, textAlign: 'center', lineHeight: 0.95}}>
+    <div style={{fontSize: 150 * s, color: '#fff', ...stroke(22 * s), transform: 'rotate(-4deg)'}}>I NEED</div>
+    <div style={{fontSize: 210 * s, color: YELLOW, ...stroke(26 * s), transform: 'rotate(-4deg)', textShadow: `0 ${12 * s}px 0 rgba(0,0,0,.5)`}}>YOU 🙏</div>
+  </div>
+);
+const LikeBadge: React.FC<{s: number}> = ({s}) => (
+  <div style={{display: 'inline-flex', alignItems: 'center', gap: 16 * s, fontFamily: FONT, fontWeight: 800, fontSize: 70 * s, color: '#111', background: '#fff', border: `${9 * s}px solid #000`, borderRadius: 70 * s, padding: `${10 * s}px ${40 * s}px`, boxShadow: `0 ${12 * s}px 0 rgba(0,0,0,.5)`}}>
+    <span style={{fontSize: 96 * s}}>👍</span>LIKES: <span style={{color: '#e23b3b'}}>LOW</span> 😢
+  </div>
+);
+export const ThumbAppealV: React.FC = () => (
+  <AbsoluteFill>
+    <Stage />
+    <Rig name="ray" {...ray(540, 980, 1700)} face="smile" emotion="raised" ra={[-162, 1, true]} la={[30, 1]} seed={7} idle={0} />
+    <div style={{position: 'absolute', top: 380, left: 0, right: 0}}><ThumbText s={1} /></div>
+    <div style={{position: 'absolute', top: 1380, left: 0, right: 0, textAlign: 'center'}}><LikeBadge s={1} /></div>
+    <div style={{position: 'absolute', top: 1560, left: 0, right: 0, textAlign: 'center'}}>
+      <span style={{display: 'inline-block', background: '#e23b3b', border: '9px solid #000', borderRadius: 24, padding: '10px 34px', fontFamily: FONT, fontWeight: 800, fontSize: 62, whiteSpace: 'nowrap', color: '#fff', transform: 'rotate(2deg)'}}>OTHER LIFE · EP 3 TODAY 🔥</span>
+    </div>
+    <Grade vignette={0.3} />
+  </AbsoluteFill>
+);
+export const ThumbAppealH: React.FC = () => (
+  <AbsoluteFill style={{background: BGD, overflow: 'hidden'}}>
+    <Stars w={1280} h={720} n={90} />
+    <Rig name="ray" {...ray(960, 260, 820)} face="smile" emotion="raised" ra={[-162, 1, true]} la={[20, 1]} seed={7} idle={0} />
+    <div style={{position: 'absolute', left: 40, top: 40, width: 700}}>
+      <div style={{transform: 'scale(0.62)', transformOrigin: '0 0'}}><Logo size={120} /></div>
+      <div style={{marginTop: -20}}><ThumbText s={0.68} /></div>
+      <div style={{marginTop: 26, textAlign: 'center'}}><LikeBadge s={0.62} /></div>
+    </div>
+    <Grade vignette={0.3} />
+  </AbsoluteFill>
+);
