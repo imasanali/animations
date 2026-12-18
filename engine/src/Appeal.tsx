@@ -153,18 +153,19 @@ const RayOnStage: React.FC = () => {
   const shift5 = eo(f, s5.from, s5.from + 10, 0, 1) * (1 - eo(f, s5.from + s5.frames * 0.7, s5.from + s5.frames * 0.7 + 10, 0, 1));
   const cx = 540 + shift * 230 + shift5 * 210;
   // руки
-  let la: number | [number, number] = 4, ra: number | [number, number] = -4, face: 'rest' | 'smile' | 'frown' = 'smile';
+  type A = number | [number, number] | [number, number, boolean];
+  let la: A = 4, ra: A = -4, face: 'rest' | 'smile' | 'frown' = 'smile';
   let emotion: 'neutral' | 'raised' | 'worried' | 'sad' = 'neutral';
-  if (cur === 1) { const k = eo(g(1), 2, 12, 0, 1); ra = [-150 * k + Math.sin(g(1) / 3) * 14 * k, 1]; emotion = 'raised'; }
+  if (cur === 1) { const k = eo(g(1), 2, 12, 0, 1); ra = [-162 * k + Math.sin(g(1) / 3) * 12 * k, 1, k > 0.5]; emotion = 'raised'; }
   if (cur === 2) { la = [80 * shift + Math.sin(f / 9) * 4, 1]; }
-  if (cur === 3) { const k = sp(g(3), 9); la = [150 * k + Math.sin(f / 3) * 6, 1]; ra = [-150 * k - Math.sin(f / 3) * 6, 1]; emotion = 'raised'; }
+  if (cur === 3) { const k = sp(g(3), 9); la = [158 * k + Math.sin(f / 3) * 6, 1, k > 0.5]; ra = [-158 * k - Math.sin(f / 3) * 6, 1, k > 0.5]; emotion = 'raised'; }
   if (cur === 4) { emotion = 'raised'; ra = [-25, 1]; la = [25, 1]; }
   if (cur === 5) {
     const t = g(5), push = s5.frames * 0.62;
     emotion = t < push ? 'worried' : 'raised'; face = t < push ? 'frown' : 'smile';
-    if (t >= push) { const k = sp(t - push, 7); ra = [-165 * k + Math.sin(t / 2) * 8 * k, 1]; }
+    if (t >= push) { const k = sp(t - push, 7); ra = [-168 * k + Math.sin(t / 2) * 8 * k, 1, k > 0.5]; }
   }
-  if (cur === 6) { const t = g(6); const k = eo(t, 2, 14, 0, 1); ra = [-150 * k + Math.sin(t / 3) * 14 * k, 1]; la = [40 * k, 1]; }
+  if (cur === 6) { const t = g(6); const k = eo(t, 2, 14, 0, 1); ra = [-162 * k + Math.sin(t / 3) * 12 * k, 1, k > 0.5]; la = [10 * k, 1]; }
   const tilt = cur === 4 ? 6 : Math.sin(f / 30) * 2;
   return <Rig name="ray" {...ray(cx, 860, 1500)} talk={talk} face={face} emotion={emotion} la={la} ra={ra} tilt={tilt} seed={7} />;
 };

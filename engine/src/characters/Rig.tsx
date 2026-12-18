@@ -82,8 +82,8 @@ export type RigProps = {
   /** сила шага 0..1 */
   stride?: number;
   /** поворот рук вокруг плеч (°): + у левой = наружу, + у правой = внутрь; [угол, укорочение] */
-  la?: number | [number, number];
-  ra?: number | [number, number];
+  la?: number | [number, number] | [number, number, boolean];
+  ra?: number | [number, number] | [number, number, boolean];
   /** поворот ног вокруг бедра (°) */
   ll?: number; rl?: number;
   /** что держит в руках: SVG-разметка в координатах рига (360×520), рисуется поверх тела */
@@ -98,9 +98,10 @@ export type RigProps = {
 const PIVOT: Record<string, [number, number]> = {lily: [180, 337]};
 
 let uid = 0;
-const armTf = (v: number | [number, number] | undefined, cx: number, cy: number) => {
-  const [a, k] = Array.isArray(v) ? v : [v ?? 0, 1];
-  return `rotate(${a} ${cx} ${cy}) translate(${cx} ${cy}) scale(1 ${k}) translate(${-cx} ${-cy})`;
+const armTf = (v: number | [number, number] | [number, number, boolean] | undefined, cx: number, cy: number) => {
+  const [a, k, m] = Array.isArray(v) ? v : [v ?? 0, 1, false];
+  // m: зеркалить руку вокруг её оси (для поднятой руки — изгиб локтя смотрит наружу, кисть не «выворачивается»)
+  return `rotate(${a} ${cx} ${cy}) translate(${cx} ${cy}) scale(${m ? -1 : 1} ${k}) translate(${-cx} ${-cy})`;
 };
 
 export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style,
