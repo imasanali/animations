@@ -1,0 +1,68 @@
+# Ep 3 «The Shovel» — реплики для озвучки
+
+Голоса те же, что в Ep 1–2. Один файл — одна реплика. Имена файлов — как в таблице (можно mp3).
+Эхо Лили в кадре 4 берём из Ep 2 (`08_lily.wav`), записывать не нужно.
+
+## RAY (голос — Грант, мысли тоже Рэй)
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `01_ray_thought.wav` | Day one sober. I caught my boss stealing. And he left me a gift. | Сухо, с иронией на «gift» |
+| `03_ray_thought.wav` | Ray's body is screaming for it. | Напряжённо, тихо |
+| `05_ray_thought.wav` | But Ray's body doesn't make the calls anymore. | Твёрдо, спокойно |
+| `12_ray_thought.wav` | Forty driveways. Zero plows. In my old life... we called this a market. | Медленно, на «market» — азарт |
+| `14_ray_thought.wav` | Ten bucks a driveway is a job. Forty a month... is a business. | С полуулыбкой |
+| `17_ray.wav` | It's a snowman. I need an artist. Paid job. | Серьёзно, по-деловому, но тепло |
+| `19_ray.wav` | Ten percent. And hot chocolate. | Как на переговорах |
+| `25_ray.wav` | Forty bucks. Every snow, all month. You never touch a shovel again. | Уверенно, продающе |
+| `28_ray_thought.wav` | Best marketing department in Michigan. | Иронично |
+| `29_ray_thought.wav` | This body hates me. Good. It'll get used to it. | Сквозь одышку |
+| `31_ray.wav` | Got a shovel in that truck? Twenty percent. | Буднично |
+| `33_ray.wav` | Twenty-five. | Не глядя, быстро |
+| `35_ray.wav` | Your cut, partner. | Тепло, подмигивая |
+
+## LILY
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `16_lily.wav` | ...Is that a potato? | Серьёзно, без насмешки |
+| `18_lily.wav` | How much? | Деловито, прищурившись |
+| `20_lily.wav` | Deal. | Коротко, важно |
+| `36_lily.wav` | Mom! Daddy made a BUSINESS! And I'm IN it! | Взахлёб, радостно |
+| `45_lily.wav` | Daddy... there's a man outside. | Шёпотом, испуганно |
+
+## DANA
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `22_dana.wav` | Nobody's paying you forty bucks, Ray. | Устало, скептично |
+| `38_dana.wav` | ...It's a start. | После паузы, сдержанно, почти мягко |
+
+## MITCH
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `10_mitch.wav` | Biggest storm in ten years, baby! | Радостно, из окна машины |
+| `30_mitch.wav` | Ray-Ray! Shoveling? Sober AND working? I'm calling a doctor. | Громко, весело, в шоке |
+| `32_mitch.wav` | ...Thirty. | Хитро, после паузы |
+| `33_mitch.wav` | Deal! | Мгновенно, радостно |
+
+## CARL
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `09_carl.wav` | ...Funny guy. | Сквозь зубы, зло |
+
+## MRS. PATTERSON
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `24_patterson.wav` | Kowalski. If you're selling something stolen, I'm calling the cops. | Подозрительно, ворчливо |
+| `26_patterson.wav` | My late husband promised me that for forty years. Never did it once. | Сухо, с горькой иронией |
+| `27_patterson.wav` | If you're late, I'm telling the whole street. | Строго, с угрозой |
+
+## GRANT (воспоминание)
+
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `13_grant.wav` | Never sell a product once. Sell a subscription. | Холодно, уверенно, как со сцены |
