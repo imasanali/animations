@@ -9,6 +9,7 @@ import {Ep02, EP02_FRAMES} from './ep02/Ep02';
 import {Ep01, EP01_FRAMES} from './ep01/Ep01';
 import {Ep01Proto, EP01_PROTO_FRAMES} from './scenes/Ep01Proto';
 import {Ep03A, Ep03B, EP03A_FRAMES, EP03B_FRAMES} from './ep03/Ep03';
+import {ThumbEp3aV, ThumbEp3aH, ThumbEp3bV, ThumbEp3bH} from './ThumbsEp3';
 import {Appeal, APPEAL_FRAMES, ThumbAppealV, ThumbAppealH} from './Appeal';
 export const Root: React.FC = () => (
   <>
@@ -16,6 +17,10 @@ export const Root: React.FC = () => (
     <Composition id="ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep03a" component={Ep03A} durationInFrames={EP03A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep03b" component={Ep03B} durationInFrames={EP03B_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-ep3a-v" component={ThumbEp3aV} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-ep3a-h" component={ThumbEp3aH} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="thumb-ep3b-v" component={ThumbEp3bV} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-ep3b-h" component={ThumbEp3bH} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="appeal" component={Appeal} durationInFrames={APPEAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="thumb-appeal-v" component={ThumbAppealV} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="thumb-appeal-h" component={ThumbAppealH} durationInFrames={1} fps={30} width={1280} height={720} />

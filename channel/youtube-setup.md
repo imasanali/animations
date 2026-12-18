@@ -211,3 +211,88 @@ Episode 3 is out today 🔥
 **Настройки:** не для детей · категория «Фильмы и анимация» · язык English · плейлист «OTHER LIFE» · Related video → Ep. 3 (когда выйдет; до этого — Ep. 2) · комментарии включены, сортировка «Популярные».
 
 **Время:** за 2–3 часа до Ep. 3 — например, обращение в 18:00 MSK (10:00 ET), а Ep. 3 в 20:00–21:00 MSK (12:00–13:00 ET). Так обращение «разогреет» зрителей, и на вкладке Shorts они увидят следующей уже новую серию.
+
+## 7г. Третья серия, часть 1 («The Shovel»)
+
+Файл: `ep03a_final.mp4` (2:34). Обложки: `series/01-broke-dad/thumbs/ep03a-thumb-v.png` (1080×1920) и `ep03a-thumb-h.png` (1280×720).
+
+**Title:**
+```
+$6,000 in 5 Days… With a SHOVEL? 😳 | Other Life Ep. 3 Part 1 #shorts
+```
+Запасной вариант:
+```
+Ex-Billionaire Turns a Snowstorm Into a Business ❄️ | Other Life Ep. 3 #shorts
+```
+
+**Description:**
+```
+Grant died a billionaire and woke up as Ray: a broke drunk his own wife and daughter are afraid of.
+
+Carl left a sealed bottle in his locker. Ray didn't open it. 5 days left to find $6,000 — and the biggest storm in ten years just buried the whole street.
+Zero plows. Forty driveways. One shovel. Time to think like a billionaire.
+
+But Mrs. Patterson isn't buying it… 👀
+
+Will she buy it? 👇
+👍 More likes = faster Part 2.
+Missed Episode 2? Watch it first: [ссылка на Ep. 2]
+▶ Full story (playlist): [ссылка]
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 3, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, sober, snowstorm, snow shoveling business, side hustle, subscription business, recurring revenue, family drama, second chance, cartoon story, animated shorts, storytime
+```
+
+**Pinned comment:**
+```
+Would YOU pay $40 a month to never shovel again? ❄️ Yes or No 👇 Part 2 drops soon — like if you want it faster 👍
+```
+
+**Настройки загрузки:** как у серии 2 (Film & Animation, «не для детей», синтетический контент — No, плейлист Other Life). Related video — серия 2. Под серией 2 обнови закреплённый комментарий: «Episode 3 is out 👉 [ссылка]».
+
+## 7д. Третья серия, часть 2
+
+Файл: `ep03b_final.mp4` (1:44). Обложки: `series/01-broke-dad/thumbs/ep03b-thumb-v.png` и `ep03b-thumb-h.png`.
+
+**Title:**
+```
+He Finally Made Money… Then Someone Showed Up at 2:47 AM 😨 | Other Life Ep. 3 Part 2 #shorts
+```
+Запасной вариант:
+```
+Sober, Working… and Now Someone's Watching the House 😨 | Other Life #shorts
+```
+
+**Description:**
+```
+Mrs. Patterson said no… then she said yes. Ray's Snow Pass is selling, Lily is the art department, and the money is finally coming in.
+
+Even Dana is starting to wonder: is he really changing?
+
+But at 2:47 AM, someone is standing at the window. And Vince knows exactly where Ray lives.
+
+Who's at the window? 👇
+👍 More likes = faster Episode 4.
+Missed Part 1? Watch it first: [ссылка на Ep. 3 Part 1]
+▶ Full story (playlist): [ссылка]
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #thriller #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 3 part 2, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, debt, bookie, loan shark, someone at the window, 3am, middle of the night, scary, family drama, second chance, cartoon story, animated shorts, storytime
+```
+
+**Pinned comment:**
+```
+Who do you think is at the window? 👀 Wrong answers only 👇 (Part 1 is here: [ссылка])
+```
+
+**Настройки загрузки:** как у части 1. Related video — Ep. 3 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
+
+**Расписание:** часть 2 выпускай через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК). Если в первые 24 часа у части 1 много лайков, можно выпустить раньше: в ролике Рэй сам обещает «more likes, faster Part 2».
