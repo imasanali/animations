@@ -83,5 +83,5 @@
 
 | Файл | Реплика | Как играть |
 |---|---|---|
-| `90a_ray.wav` | Whoa, whoa — pause. Cops? Seriously? ...Okay, I need backup. Double-tap the screen, hit that like — and I'll see you in Part 2. | Быстро, с юмором, на последней фразе — подмигнуть голосом |
+| `90a_ray.wav` | Whoa, whoa — pause. Cops? Seriously? ...Okay, I need backup. Double-tap the screen, hit that like — more likes, faster Part 2. Go, go, go! | Быстро, с юмором; «Go, go, go!» — подгоняя, азартно |
 | `90b_ray.wav` | Hold on. Freeze. ...Who IS that? I don't like this. Double-tap, smash that like — and Episode 4 comes faster. Trust me. | Тише, напряжённо, потом — бодро на призыве |
