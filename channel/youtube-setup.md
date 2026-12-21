@@ -82,7 +82,7 @@ HeyWey Series, animated series, animated stories, animated drama, cartoon drama,
 
 ## 6. Плейлисты (Content → Playlists)
 
-- **OTHER LIFE — Season 1**: все серии по порядку, отметить *«Set as official series playlist»*.
+- **OTHER LIFE — Season 1** (https://youtube.com/playlist?list=PLe4txjvywHBY): все серии по порядку, отметить *«Set as official series playlist»*.
 - Поставить этот плейлист первым разделом на главной канала (Customization → Layout → Featured sections).
 - Trailer for non-subscribers: Episode 1.
 
@@ -100,7 +100,7 @@ He had everything. Then he crashed... and woke up as Ray: a broke dad his own fa
 Can he make $6,000 in 7 days? Tell us in the comments 👇
 Episode 2 is coming. Subscribe so you don't miss it 🔔
 
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #animation #animatedstory #bodyswap #drama #shorts
 ```
@@ -138,7 +138,7 @@ He has 6 days left to find $6,000. And now his boss left him a "gift"...
 
 Will he take the drink? 👇
 Missed Episode 1? Watch it first: [ссылка на Ep. 1]
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 Subscribe for Episode 3 🔔
 
 #otherlife #animation #animatedstory #bodyswap #drama #shorts
@@ -193,7 +193,7 @@ OTHER LIFE is our mini-series about a billionaire who died in a crash… and wok
 💬 Tell us in the comments: should we keep going?
 🔔 Subscribe so you don't miss the next episode.
 
-▶ Episode 1 & 2 — on our channel (playlist "OTHER LIFE").
+▶ Episode 1 & 2 — full playlist: https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #heyweyseries #shorts #animation #animatedseries #storytime #billionaire #secondchance
 ```
@@ -237,7 +237,7 @@ But Mrs. Patterson isn't buying it… 👀
 Will she buy it? 👇
 👍 More likes = faster Part 2.
 Missed Episode 2? Watch it first: [ссылка на Ep. 2]
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
 ```
@@ -278,7 +278,7 @@ But at 2:47 AM, someone is standing at the window. And Vince knows exactly where
 Who's at the window? 👇
 👍 More likes = faster Episode 4.
 Missed Part 1? Watch it first: [ссылка на Ep. 3 Part 1]
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #heyweyseries #animation #animatedstory #bodyswap #thriller #shorts
 ```
@@ -323,7 +323,7 @@ Then Mrs. Patterson finds Dana first… 👀
 Did he steal it? 👇
 👍 More likes = faster Part 2.
 Missed Episode 3? Watch it first: [ссылка на Ep. 3 Part 2]
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
 ```
@@ -366,7 +366,7 @@ But Dana is at the bus stop. She sees him walk into the pawn shop. And she calls
 Will Dana leave? 👇
 👍 More likes = faster Episode 5.
 Missed Part 1? Watch it first: [ссылка на Ep. 4 Part 1]
-▶ Full story (playlist): [ссылка]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
 
 #otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
 ```
