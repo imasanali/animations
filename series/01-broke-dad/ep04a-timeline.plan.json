@@ -1,0 +1,305 @@
+{
+ "episode": "ep04a",
+ "audio_dir": "audio/ep04a",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 1,
+   "items": [
+    {
+     "pause": 0.1
+    },
+    "01_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "02_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "03_lily",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "04_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "заставка Ep4 Part 1"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 6,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "06_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "07_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "08_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "09_grant",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "10_patterson",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "11_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "12_mitch",
+    {
+     "pause": 0.25
+    },
+    "12_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": "12a",
+   "items": [
+    {
+     "pause": 1.6,
+     "why": "монтаж кузова"
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "shot": 13,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "13_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "14_mitch",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "15_lily",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "16_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "17_lily",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "18_lily_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "19_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "20_mitch",
+    {
+     "pause": 1.6
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "21_patterson",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "22_dana_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "23_dana",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 3.6,
+     "why": "финальная карточка"
+    }
+   ],
+   "min": 3.6
+  }
+ ]
+}
