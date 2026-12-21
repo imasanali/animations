@@ -22,6 +22,7 @@
 | `26_ray.wav` | Ask the Hendersons. It was on their curb. | Спокойно, не повышая голос |
 | `28_ray_thought.wav` | Five grand left for Vince. Every dollar should go to him... But Ray pawned his wife's dream. For forty bucks. | Сначала расчётливо, на «forty bucks» — с презрением к Рэю |
 | `29_ray_thought.wav` | Vince wants money. Dana needs a reason to believe. Some investments don't show up on a balance sheet. | Решение принято; последняя фраза — тепло |
+| `90a_ray.wav` | Whoa — pause. She thinks I STOLE it? ...Okay, I need backup. Double-tap, hit like — more likes, faster Part 2. Go! | Прямо в камеру: сначала возмущённо-ошарашенно, потом быстро и азартно (пауза в конце Part 1) |
 | `90_ray.wav` | Whoa — pause. She thinks I pawned something AGAIN? ...Okay, she can't leave. Double-tap, hit like — more likes, faster Episode 5. Go! | Прямо в камеру: сначала ошарашенно, потом быстро и азартно |
 
 ## DANA

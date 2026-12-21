@@ -418,6 +418,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     </>);
   },
   23: ({d}) => <DanaAccuse d={d} id={23} />,
+  pause: ({d}) => <PauseScene d={d} />,
   end: ({d}) => (<>
     <Freeze frame={10}><DanaAccuse d={d} id={23} /></Freeze>
     <EndCard from={0} next={4} like nextLabel="PART 2" question={<>Did he <span style={{color: YELLOW}}>steal it?</span> 👇</>} />
@@ -607,20 +608,20 @@ const LikeRain: React.FC<{from: number}> = ({from}) => {
   })}</AbsoluteFill>);
 };
 const PauseScene: React.FC<{d: number}> = ({d}) => {
-  const [l] = useLines('pause'); const f = useCurrentFrame();
+  const part = useContext(PartCtx); const [l] = useLines('pause'); const f = useCurrentFrame();
   const dim = lin(f, 0, 8, 0, 1);
   const tap = ww(l, /^Double/); const like = wf(l, wordIdx(l, /^like[,.!]?$/, true)); const go = ww(l, /^Go/);
   const rise = easeOut(f, 6, 20, 1, 0);
   const ra: [number, number, boolean] | [number, number] = f < tap - 4 ? [-150 + Math.sin(f / 3) * 14, 1, true] : f < like + 20 ? [-58, 1.05] : [-20, 0.9];
   return (<>
     <AbsoluteFill style={{filter: `grayscale(${dim * 0.85}) brightness(${1 - dim * 0.45}) blur(${dim * 6}px)`}}>
-      <Freeze frame={Math.round(110)}><SHOT_B_34 d={120} /></Freeze>
+      {part === 'a' ? <Freeze frame={40}><DanaAccuse d={120} id={23} /></Freeze> : <Freeze frame={110}><SHOT_B_34 d={120} /></Freeze>}
     </AbsoluteFill>
     <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', opacity: dim * (Math.floor(f / 15) % 2 === 0 || f > 30 ? 1 : 0.35)}}>
       <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: '#fff', background: 'rgba(0,0,0,.55)', border: '6px solid #fff', borderRadius: 24, padding: '10px 40px', letterSpacing: 6}}>⏸ PAUSED</div>
     </div>
     <AbsoluteFill style={{transform: `translateY(${rise * 1100}px)`}}>
-      <R name="ray_coat" {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'worried' : 'raised'} eyes={f < tap ? 'wide' : 'open'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
+      <R name={part === 'a' ? 'ray' : 'ray_coat'} {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'worried' : 'raised'} eyes={f < tap ? 'wide' : 'open'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
         ra={ra as RigProps['ra']} front="r" />
     </AbsoluteFill>
     <TapFinger at={tap} x={760} y={1150} />
@@ -640,7 +641,7 @@ const SFX_A: Record<string, Cue[]> = {
   12: [[0, 'engine', 0.5], [14, 'honk', 0.4]], '12a': [[0, 'whoosh', 0.5], [10, 'hit', 0.4], [20, 'whoosh', 0.5], [30, 'hit', 0.4]],
   13: [[0, 'clink', 0.4], [-30, 'clink', 0.4]], 14: [[0, 'forklift', 0.6], [0, 'roar', 0.5]], 15: [[0, 'pop', 0.3]], 17: [[0, 'pop', 0.3]],
   19: [[8, 'shutter', 0.8]], 20: [[0, 'beep', 0.4], [6, 'jackpot', 0.3], [18, 'jackpot', 0.3], [30, 'jackpot', 0.3], [42, 'jackpot', 0.3], [50, 'pop', 0.5]],
-  21: [[0, 'wind', 0.25]], 22: [[0, 'heart', 0.6]], 23: [[0, 'slam', 0.6]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+  21: [[0, 'wind', 0.25]], 22: [[0, 'heart', 0.6]], 23: [[0, 'slam', 0.6]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 const SFX_B: Record<string, Cue[]> = {
   c: [[0, 'slam', 0.6]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 25: [[0, 'pop', 0.4]], 26: [[0, 'beep', 0.4]],
