@@ -91,10 +91,10 @@ const TableFront: React.FC<{y?: number}> = ({y = 1480}) => (
 export const Seg: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => (
   <Sequence from={a} durationInFrames={Math.max(1, b - a)} layout="none">{children}</Sequence>
 );
-export const Badge: React.FC<{text: React.ReactNode; from?: number}> = ({text, from = 0}) => {
+export const Badge: React.FC<{text: React.ReactNode; from?: number; top?: number}> = ({text, from = 0, top = 60}) => {
   const f = useCurrentFrame(); const k = tween(f, from, from + 8, 0, 1);
   return (
-    <div style={{position: 'absolute', left: 40, top: 60, transform: `scale(${k})`, transformOrigin: 'left top', fontFamily: FONT, fontWeight: 800, fontSize: 52, color: '#111', background: YELLOW, border: '7px solid #000', borderRadius: 18, padding: '6px 24px', boxShadow: '0 8px 0 rgba(0,0,0,.4)'}}>{text}</div>
+    <div style={{position: 'absolute', left: 40, top, transform: `scale(${k})`, transformOrigin: 'left top', fontFamily: FONT, fontWeight: 800, fontSize: 52, color: '#111', background: YELLOW, border: '7px solid #000', borderRadius: 18, padding: '6px 24px', boxShadow: '0 8px 0 rgba(0,0,0,.4)'}}>{text}</div>
   );
 };
 /** Слой, обрезанный CSS clip-path */

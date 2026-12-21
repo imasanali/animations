@@ -12,7 +12,7 @@ import {Thought, Subs, Flash, TitleCard, EndCard} from '../ep01/overlays';
 import {S, Night, Dawn, Sepia} from '../ep02/sets';
 import {svgStr, handPt, hBunny, hPhone, Hallway, PickupSide, pickupWin, NeighborWall, NeighborWindowFrame, WIN} from '../ep02/props2';
 import {Seg, Clip, Badge, CrashMini} from '../ep02/Ep02';
-import {StreetDay, Flurry, ShovelProp, hShovel, hBills, FrostWindow, PhoneText} from '../ep03/props3';
+import {StreetDay, Flurry, ShovelProp, hShovel, hBills, FrostWindow, PhoneText, NightYard, Goon} from '../ep03/props3';
 import {Snowblower, Dollhouse, KidBike, FloorLamp, FreeBox, CurbStreet, Garage, Workbench, GrantGarage, PawnFront, EarlHands, BusStop, Bus, MixerBox,
   hMixerBox, hBrush, hWrench, PhoneListing, PhoneHendersons, FrostDigit, NightYardLeaving} from './props4';
 
@@ -133,13 +133,15 @@ const DanaAccuse: React.FC<{d: number; id: string | number}> = ({d, id}) => {
 /* ================================ ЧАСТЬ 1 ================================ */
 type SP = {d: number};
 const SHOT_A: Record<string, React.FC<SP>> = {
-  /* Рэй вбегает и задвигает Лили за спину */
+  /* Лили стоит у окна (за стеклом громила) → Рэй подходит и заслоняет её */
   1: ({d}) => {
-    const [l] = useLines(1); const f = useCurrentFrame(); const w = walkAt(f, 0, 12, -200, 420, 1700, 0.5);
-    return (<><Camera dur={d} zoom={[1, 1.05]}>
-      <HallNight />
-      <R name="lily_pj" x={lin(f, 8, 20, 760, 840)} y={1880} h={1250} emotion="worried" eyes="wide" seed={1} {...LILY_HANDS} hold={LILY_BUNNY} />
-      <R name="ray" x={w.x} y={2000} h={1700} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={2} la={[lin(f, 10, 16, 0, -60), 1]} />
+    const [l] = useLines(1); const f = useCurrentFrame(); const t0 = l ? l.from : 40;
+    const w = walkAt(f, 4, t0 - 2, 1350, 600, 1900, 0.42);
+    const hide = easeOut(f, t0, t0 + 12, 0, 1);
+    return (<><Camera dur={d} zoom={[1, 1.06]} origin="50% 45%">
+      <S><NightYard steps={1} /></S><S><Goon x={560} y={820} s={1.15} /></S><S><FrostWindow wipe={1} /></S>
+      <R name="lily_pj" x={lin(hide, 0, 1, 420, 900)} y={2000} h={1250} emotion="worried" eyes="wide" seed={1} tilt={-6 * hide} {...LILY_HANDS} hold={LILY_BUNNY} />
+      <R name="ray" x={w.x} y={2080} h={1900} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={2} la={f > t0 ? [lin(f, t0, t0 + 8, 0, -55), 1] : 0} />
     </Camera><Words ls={[l]} subsY={1450} /></>);
   },
   /* окно: внедорожник уезжает, на инее «4» */
@@ -151,7 +153,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <S><FrostDigit text="4" x={330} y={1150} k={1} /></S>
     </Camera>
     <Pop at={ww(l, /^Four/)} rot={-4} style={{left: 140, top: 1500, fontSize: 110, color: '#ff5a5a'}}>4 DAYS</Pop>
-    <Words ls={[l]} bubble={{y: 120}} /></>);
+    <Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* Лили выглядывает из-за ноги */
   3: ({d}) => {
@@ -200,8 +202,8 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         <R name="lily_pj" x={760} y={1420} h={700} emotion="neutral" eyes="closed" face="rest" seed={12} tilt={22} {...LILY_HANDS} hold={LILY_BUNNY} idle={0.2} />
         <R name="ray" x={300} y={2060} h={1750} emotion="worried" eyes="open" seed={13} la={[-36, 0.95]} ra={[22, 0.75]} front hold={shovelArms('ray', [-36, 0.95], [22, 0.75])} />
       </Camera></Seg>
-      <Badge text={DEBT('$5,760')} from={c4} />
-      <Words ls={[l]} bubble={{y: 130}} />
+      <Badge text={DEBT('$5,760')} from={c4} top={250} />
+      <Words ls={[l]} bubble={{y: 460}} />
     </>);
   },
   /* рассвет: считает */
@@ -214,7 +216,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     <Pop at={ww(l, /^Snow/)} rot={-5} style={{left: 60, top: 1180, fontSize: 92, color: '#4ade80'}}>$240 / month</Pop>
     <Pop at={ww(l, /^Vince/)} rot={4} style={{left: 300, top: 1360, fontSize: 92, color: '#ff5a5a'}}>$5,760 / 4 days</Pop>
     <Pop at={ww(l, /^speed/)} rot={-3} style={{left: 0, right: 0, top: 1560, textAlign: 'center', fontSize: 150, color: YELLOW}}>SPEED ⚡</Pop>
-    <Words ls={[l]} bubble={{y: 130}} /></>);
+    <Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* утро вывоза мусора: ценники $0 */
   8: ({d}) => {
@@ -223,7 +225,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <BG><CurbStreet tags={lin(f, t0, t0 + 20, 0, 1)} /></BG>
       <R name="ray_coat" x={460} y={1760} h={620} emotion="raised" eyes="half" seed={15} />
       <Flurry a={0.3} />
-    </Camera><Words ls={[l]} bubble={{y: 130}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* воспоминание: гараж Гранта */
   9: ({d}) => {
@@ -255,7 +257,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <BG blur={7}><CurbStreet /></BG>
       <R name="ray_coat" {...at('ray', 540, 860, 3200)} emotion={f < fine ? 'sad' : 'raised'} eyes="half" face={f < fine ? 'rest' : 'smile'} seed={18} tilt={f < fine ? -4 : 3} />
       <Flurry a={0.3} />
-    </Camera><Words ls={[l]} bubble={{y: 130}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* пикап Митча; Рэй: «Back the truck up» */
   12: ({d}) => {
@@ -313,7 +315,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         <GarageBG blur={8} />
         <R name="ray" {...at('ray', 540, 860, 3100)} emotion="raised" eyes="wide" face="smile" seed={22} la={[-60, 0.9]} ra={[60, 0.9]} front />
       </Camera></Seg>
-      <Words ls={[l]} bubble={{y: 130}} />
+      <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
   /* мотор ревёт, Митч прыгает */
@@ -359,7 +361,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <S><Dollhouse x={720} y={1740} s={0.9} fixed={fix} brush={f / 2} /><KidBike x={250} y={1760} s={0.9} /></S>
       <R name="ray" x={180} y={2000} h={1500} emotion="neutral" eyes="half" seed={28} ra={[-40, 1]} front="r" hold={hWrench(...handPt('ray', 'r', -40, 1), 30)} />
       <R name="lily" x={480} y={1920} h={1000} emotion="raised" eyes={sniff ? 'closed' : 'open'} face="smile" seed={29} tilt={sniff} ra={ra} la={-25} front hold={hBrush(...handPt('lily', 'r', ra[0], ra[1]))} />
-    </Camera><Words ls={[l]} bubble={{y: 160, tail: [520, 1080]}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340, tail: [520, 1080]}} /></>);
   },
   /* фото + объявление */
   19: ({d}) => {
@@ -374,7 +376,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         {f > 8 && f < 14 ? <AbsoluteFill style={{background: '#fff', opacity: 1 - (f - 8) / 6}} /> : null}
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}><AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={0} /></Camera></Seg>
-      <Words ls={[l]} bubble={{y: 120}} />
+      <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
   /* телефон в огне */
@@ -384,8 +386,8 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.05]} shake={2}>
       <AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={n} />
     </Camera>
-    {['+$350', '+$120', '+$80', '+$50'].map((t, i) => <Pop key={i} at={st[i]} rot={i % 2 ? 6 : -6} style={{left: i % 2 ? 620 : 60, top: 200 + i * 130, fontSize: 96, color: '#4ade80'}}>{t}</Pop>)}
-    <Badge text={<>$5,760 · <span style={{color: '#2f9a46'}}>+$600</span></>} from={50} />
+    {['+$350', '+$120', '+$80', '+$50'].map((t, i) => <Pop key={i} at={st[i]} rot={i % 2 ? 6 : -6} style={{left: i % 2 ? 620 : 60, top: 360 + i * 130, fontSize: 96, color: '#4ade80'}}>{t}</Pop>)}
+    <Badge text={<>$5,760 · <span style={{color: '#2f9a46'}}>+$600</span></>} from={50} top={250} />
     <Words ls={[l]} subsY={1700} /></>);
   },
   /* Паттерсон ловит Дану у забора */
@@ -414,7 +416,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         <BG blur={8}><StreetDay plowed={1} /></BG>
         <R name="dana_work" {...at('dana', 540, 860, 3000)} emotion="worried" eyes="wide" seed={38} tilt={-4} />
       </Camera></Seg>
-      <Words ls={[l]} bubble={{y: 130}} />
+      <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
   23: ({d}) => <DanaAccuse d={d} id={23} />,
@@ -435,7 +437,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.08]}>
       <GarageBG blur={8} />
       <R name="ray" {...at('ray', 540, 860, 3100)} emotion="sad" eyes="half" seed={40} tilt={-3} ra={ra} front="r" hold={hBills(...handPt('ray', 'r', ra[0], ra[1]), -10, 1.3)} />
-    </Camera><Words ls={[l]} bubble={{y: 130}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* Лили между родителями */
   25: ({d}) => {
@@ -467,7 +469,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <GarageBG blur={8} />
       <R name="dana_work" {...at('dana', 560, 820, 3000)} emotion="worried" eyes="half" seed={45} tilt={6} />
       <S><Dollhouse x={220} y={1900} s={0.9} fixed={1} /></S>
-    </Camera><Words ls={[l]} bubble={{y: 130}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* Дана уходит, счётчик */
   '27a': ({d}) => {
@@ -490,7 +492,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
         <S>{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={300 + i * 100} y={1480 - (i % 2) * 6} width="150" height="66" rx="6" fill="#8fbf7a" stroke={O} strokeWidth="5" transform={`rotate(${i * 7 - 12} ${375 + i * 100} 1510)`} />)}</S>
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}><AbsoluteFill style={{background: '#3e3326'}} /><PawnTicket /></Camera></Seg>
-      <Words ls={[l]} bubble={{y: 130}} />
+      <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
   /* решение: инвестиция */
@@ -509,7 +511,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
         <GarageBG blur={8} evening />
         <R name="ray_coat" {...at('ray', 540, 860, 3000)} emotion="raised" eyes="half" face="smile" seed={51} ra={ra} front="r" hold={hBills(...handPt('ray', 'r', ra[0], ra[1]), -10, 1.2)} />
       </Camera></Seg>
-      <Words ls={[l]} bubble={{y: 130}} />
+      <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
   /* неон ломбарда: Рэй заходит */
@@ -531,7 +533,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
         <S><rect x="360" y="1150" width="180" height="120" fill="#8a6440" stroke={O} strokeWidth="5" /><circle cx="470" cy="1060" r="40" fill="#d9a882" stroke={O} strokeWidth="5" /></S>
       </Clip>
       <R name="dana_coat" x={920} y={2100} h={1700} emotion="worried" eyes="wide" seed={54} tilt={-6} />
-    </Camera><Words ls={[l]} bubble={{y: 130}} /></>);
+    </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
   /* Earl: лупа и квитанция */
   32: ({d}) => {
@@ -558,7 +560,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       {gone ? null : <R name="dana_coat" x={980} y={2140} h={1000} emotion="sad" eyes="half" seed={57} />}
       <S><Bus x={bx} y={1960} s={1.3} /></S>
     </Camera>
-    <Pop at={Math.round(d * 0.65)} rot={-3} style={{left: 0, right: 0, top: 260, textAlign: 'center', fontSize: 84, color: '#fff'}}>−$48 → <span style={{color: YELLOW}}>$5,112</span></Pop></>);
+    <Pop at={Math.round(d * 0.65)} rot={-3} style={{left: 0, right: 0, top: 330, textAlign: 'center', fontSize: 84, color: '#fff'}}>−$48 → <span style={{color: YELLOW}}>$5,112</span></Pop></>);
   },
   pause: ({d}) => <PauseScene d={d} />,
   end: ({d}) => (<>
@@ -617,7 +619,7 @@ const PauseScene: React.FC<{d: number}> = ({d}) => {
     <AbsoluteFill style={{filter: `grayscale(${dim * 0.85}) brightness(${1 - dim * 0.45}) blur(${dim * 6}px)`}}>
       {part === 'a' ? <Freeze frame={40}><DanaAccuse d={120} id={23} /></Freeze> : <Freeze frame={110}><SHOT_B_34 d={120} /></Freeze>}
     </AbsoluteFill>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', opacity: dim * (Math.floor(f / 15) % 2 === 0 || f > 30 ? 1 : 0.35)}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 270, display: 'flex', justifyContent: 'center', opacity: dim * (Math.floor(f / 15) % 2 === 0 || f > 30 ? 1 : 0.35)}}>
       <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: '#fff', background: 'rgba(0,0,0,.55)', border: '6px solid #fff', borderRadius: 24, padding: '10px 40px', letterSpacing: 6}}>⏸ PAUSED</div>
     </div>
     <AbsoluteFill style={{transform: `translateY(${rise * 1100}px)`}}>
