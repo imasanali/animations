@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate,
 import dataA from '../data/ep04a.json';
 import dataB from '../data/ep04b.json';
 import '../ep03/coat';
+import './rigfix';
 import {Rig, Talk, RigProps} from '../characters/Rig';
 import {Camera, Grade, YELLOW, FONT} from '../lib/ui';
 import {tween, rand} from '../lib/anim';
@@ -61,7 +62,7 @@ const walkAt = (f: number, f0: number, f1: number, x0: number, x1: number, h: nu
 };
 const O = '#262421';
 const R: React.FC<RigProps> = (p) => <Rig {...p} />;
-const LILY_HANDS = {la: -25, ra: 25, front: true as const};
+const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
 const LILY_BUNNY = hBunny(180, 420, 0.26);
 const shovelArms = (name: string, la: [number, number], ra: [number, number], ext = 2.1) => {
   const a = handPt(name, 'l', la[0], la[1]); const b = handPt(name, 'r', ra[0], ra[1]);
@@ -132,7 +133,7 @@ const DanaAccuse: React.FC<{d: number; id: string | number}> = ({d, id}) => {
   return (<><Camera dur={d} zoom={[1, 1.06]} shake={f > (l?.from ?? 0) && f < (l?.from ?? 0) + 14 ? 6 : 0}>
     <GarageBG />
     <R name="ray" x={250} y={2060} h={1750} emotion="worried" eyes="wide" seed={30} tilt={4} ra={ra} front="r" hold={hBills(...handPt('ray', 'r', ra[0], ra[1]), -10, 1.3)} />
-    <R name="dana_work" x={w.x} y={2040} h={1820} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={31} tilt={-6} la={[lin(f, 8, 16, 0, 38), 1]} front="l" />
+    <R name="dana_coat" x={w.x} y={2040} h={1820} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={31} tilt={-6} la={[lin(f, 8, 16, 0, 38), 1]} front="l" />
   </Camera><Words ls={[l]} subsY={1400} /></>);
 };
 
@@ -147,7 +148,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.06]} origin="50% 45%">
       <S><NightYard steps={1} /></S><S><Goon x={560} y={820} s={1.15} /></S><S><FrostWindow wipe={1} /></S>
       <R name="lily_pj" x={lin(hide, 0, 1, 420, 900)} y={2000} h={1250} emotion="worried" eyes="wide" seed={1} tilt={-6 * hide} {...LILY_HANDS} hold={LILY_BUNNY} />
-      <R name="ray" x={w.x} y={2080} h={1900} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={2} la={f > t0 ? [lin(f, t0, t0 + 8, 0, -55), 1] : 0} />
+      <R name="ray" x={w.x} y={2080} h={1900} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={2} ra={f > t0 ? [lin(f, t0, t0 + 8, 0, -35), 1] : undefined} />
     </Camera><Words ls={[l]} subsY={1450} /></>);
   },
   /* окно: внедорожник уезжает, на инее «4» */
@@ -206,7 +207,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <Seg a={c4} b={d}><Camera dur={d - c4} zoom={[1.05, 1.15]}>
         <BG blur={3}><LivingRoom photo={false} /></BG><Night a={0.6} />
         <R name="lily_pj" x={760} y={1420} h={700} emotion="neutral" eyes="closed" face="rest" seed={12} tilt={22} {...LILY_HANDS} hold={LILY_BUNNY} idle={0.2} />
-        <R name="ray" x={300} y={2060} h={1750} emotion="worried" eyes="open" seed={13} la={[-36, 0.95]} ra={[22, 0.75]} front hold={shovelArms('ray', [-36, 0.95], [22, 0.75])} />
+        <R name="ray" x={300} y={2060} h={1750} emotion="worried" eyes="open" seed={13} la={[-36, 0.95]} ra={[22, 0.75]} over front hold={shovelArms('ray', [-36, 0.95], [22, 0.75])} />
       </Camera></Seg>
       <Badge text={DEBT('$5,760')} from={c4} top={250} />
       <Words ls={[l]} bubble={{y: 460}} />
@@ -250,7 +251,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <Clip c={`inset(${WIN.y}px ${1080 - WIN.x - WIN.w}px ${1920 - WIN.y - WIN.h}px ${WIN.x}px)`}>
         <AbsoluteFill style={{background: '#ffe0a0'}} />
         <R name="patterson" {...at('patterson', 540, 790, 900)} talk={talk(l)} emotion="angry" eyes={bino ? 'open' : 'wide'} seed={17} tilt={-4 + Math.sin(f / 20) * 2}
-          la={bino ? [-150, 0.8] : [-120, 0.9]} ra={bino ? [150, 0.8] : 0} />
+          la={bino ? [-150, 0.8] : 0} ra={bino ? [150, 0.8] : [-125 + Math.sin(f / 3) * 8, 0.9]} over={bino} />
       </Clip>
       <S><NeighborWindowFrame /></S>
       <Flurry a={0.3} />
@@ -380,7 +381,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         <GarageBG blur={3} />
         <S><Dollhouse x={720} y={1740} s={0.9} fixed={1} /></S>
         <R name="lily" x={820} y={1880} h={900} emotion="raised" eyes="open" face="smile" seed={32} {...RAISE} />
-        <R name="ray" x={220} y={2040} h={1700} emotion="raised" eyes="half" face="smile" seed={33} ra={ra} front="r" hold={hPhone(...handPt('ray', 'r', ra[0], ra[1]), 90, 1.6)} />
+        <R name="ray" x={220} y={2040} h={1700} emotion="raised" eyes="half" face="smile" seed={33} ra={ra} hold={hPhone(...handPt('ray', 'r', ra[0], ra[1]), 90, 1.6)} />
         {f > 8 && f < 14 ? <AbsoluteFill style={{background: '#fff', opacity: 1 - (f - 8) / 6}} /> : null}
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}><AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={0} /><ListingLily /></Camera></Seg>
@@ -400,18 +401,18 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   },
   /* Паттерсон ловит Дану у забора */
   21: ({d}) => {
-    const [l] = useLines(21); const f = useCurrentFrame(); const w = walkAt(f, 0, 16, 1200, 800, 1800, 0.36);
+    const [l] = useLines(21); const f = useCurrentFrame(); const w = walkAt(f, 0, 16, 1200, 800, 1800, 0.36); const hus = ww(l, /^husband/);
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={3}><StreetDay plowed={1} /></BG>
       <S><rect x="-20" y="1520" width="560" height="20" fill="#f3f6f9" stroke={O} strokeWidth="6" />{Array.from({length: 7}).map((_, i) => <rect key={i} x={i * 80} y="1440" width="26" height="320" fill="#f3f6f9" stroke={O} strokeWidth="6" />)}</S>
-      <R name="patterson" x={280} y={1980} h={1500} talk={talk(l)} emotion="raised" eyes="wide" face="smile" seed={34} tilt={8} la={[-70, 1]} />
-      <R name="dana_work" x={w.x} y={2040} h={1750} walk={w.walk} emotion="worried" eyes="half" seed={35} tilt={f > 30 ? -6 : 0} />
+      <R name="patterson_coat" x={280} y={1980} h={1500} talk={talk(l)} emotion="raised" eyes="wide" face="smile" seed={34} tilt={8} ra={[lin(f, 4, 14, 0, -62), 1]} over="r" />
+      <R name="dana_coat" x={w.x} y={2040} h={1750} walk={w.walk} emotion={f < hus ? 'neutral' : 'raised'} eyes={f < hus ? 'half' : 'wide'} face={f < hus ? 'rest' : 'shock'} seed={35} tilt={f < hus ? 0 : -4 - lin(f, hus, hus + 6, 0, 4)} />
       <Flurry a={0.3} />
     </Camera><Words ls={[l]} subsY={1450} /></>);
   },
   /* глазами Даны: чужие вещи, деньги */
   22: ({d}) => {
-    const [l] = useLines(22); const f = useCurrentFrame(); const c = ww(l, /^Not/);
+    const [l] = useLines(22); const f = useCurrentFrame(); const c = ww(l, /^Not/); const pl = ww(l, /^Please/);
     const ra: [number, number] = [-35, 0.9];
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.1]}>
@@ -422,7 +423,8 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
         <BG blur={8}><StreetDay plowed={1} /></BG>
-        <R name="dana_work" {...at('dana', 540, 860, 3000)} emotion="worried" eyes="wide" seed={38} tilt={-4} />
+        <R name="dana_coat" {...at('dana', 540, lin(f, pl, pl + 20, 860, 900), 3000)} emotion="sad" eyes={f < pl ? 'half' : f < pl + 26 ? 'closed' : 'half'} face="frown" seed={38}
+          tilt={f < pl ? Math.sin((f - c) / 5) * 5 * lin(f, c, c + 6, 0, 1) * lin(f, pl - 10, pl, 1, 0) : lin(f, pl, pl + 14, 0, -9)} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 340}} />
     </>);
@@ -453,7 +455,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <GarageBG blur={4} />
       <R name="ray" x={160} y={2060} h={1800} emotion="sad" eyes="half" seed={41} />
-      <R name="dana_work" x={930} y={2040} h={1800} emotion="angry" eyes="half" seed={42} tilt={-4} />
+      <R name="dana_coat" x={930} y={2040} h={1800} emotion="angry" eyes="half" seed={42} tilt={-4} />
       <R name="lily" {...at('lily', 540, 1000 - hop, 2100)} talk={talk(l)} emotion="angry" eyes="wide" face="smile" seed={43} {...RAISE} />
       <S>{[[350, 900], [730, 880]].map(([x, y], i) => <g key={i}>{[0, 1, 2].map((k) => <circle key={k} cx={x + k * 18 - 18} cy={y - hop + k * 10} r="12" fill="#d6372f" />)}</g>)}</S>
     </Camera><Words ls={[l]} subsY={1500} /></>);
@@ -464,7 +466,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.05]}>
         <GarageBG blur={6} />
-        <R name="ray" {...at('ray', 420, 860, 2800)} talk={talk(l)} emotion="neutral" eyes="open" seed={44} ra={[lin(f, 0, 10, 0, -70), 1]} front="r" hold={f > 8 ? hPhone(...handPt('ray', 'r', ra[0], ra[1]), 0, 1.6) : ''} />
+        <R name="ray" {...at('ray', 420, 860, 2800)} talk={talk(l)} emotion="neutral" eyes="open" seed={44} ra={[lin(f, 0, 10, 0, -70), 1]} hold={f > 8 ? hPhone(...handPt('ray', 'r', ra[0], ra[1]), 0, 1.6) : ''} />
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}><AbsoluteFill style={{background: '#2b241e'}} /><PhoneHendersons /></Camera></Seg>
       <Words ls={[l]} subsY={1700} />
@@ -475,7 +477,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(27);
     return (<><Camera dur={d} zoom={[1, 1.1]}>
       <GarageBG blur={8} />
-      <R name="dana_work" {...at('dana', 560, 820, 3000)} emotion="worried" eyes="half" seed={45} tilt={6} />
+      <R name="dana_coat" {...at('dana', 560, 820, 3000)} emotion="worried" eyes="half" seed={45} tilt={6} />
       <S><Dollhouse x={220} y={1900} s={0.9} fixed={1} /></S>
     </Camera><Words ls={[l]} bubble={{y: 340}} /></>);
   },
@@ -485,7 +487,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.03]}>
       <GarageBG blur={3} />
       <R name="ray" x={300} y={2060} h={1800} emotion="sad" eyes="half" seed={46} />
-      <R name="dana_work" x={w.x} y={2040} h={1800} walk={w.walk} emotion="sad" eyes="half" seed={47} />
+      <R name="dana_coat" x={w.x} y={2040} h={1800} walk={w.walk} emotion="sad" eyes="half" seed={47} />
     </Camera>
     <Pop at={4} rot={-3} style={{left: 0, right: 0, top: 1240, textAlign: 'center', fontSize: 88, color: '#fff'}}>$5,760 − $600 = <span style={{color: YELLOW}}>$5,160</span></Pop></>);
   },
@@ -495,7 +497,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}>
         <GarageBG blur={4} evening />
-        <R name="ray" {...at('ray', 540, 900, 2700)} emotion="worried" eyes="half" seed={48} la={[-40, 0.9]} ra={[40, 0.9]} front />
+        <R name="ray" {...at('ray', 540, 900, 2700)} emotion="worried" eyes="half" seed={48} la={[-40, 0.9]} ra={[40, 0.9]} over front />
         <Workbench y={1520} />
         <S>{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={300 + i * 100} y={1480 - (i % 2) * 6} width="150" height="66" rx="6" fill="#8fbf7a" stroke={O} strokeWidth="5" transform={`rotate(${i * 7 - 12} ${375 + i * 100} 1510)`} />)}</S>
       </Camera></Seg>
@@ -513,7 +515,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       </Camera></Seg>
       <Seg a={c1} b={c2}><Camera dur={c2 - c1} zoom={[1.05, 1.15]}>
         <BG blur={2}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={0.35} />
-        <R name="dana_work" x={560} y={2020} h={1650} emotion="sad" eyes="half" seed={50} tilt={-10} la={[-60, 0.8]} ra={[60, 0.8]} front />
+        <R name="dana_work" x={560} y={2020} h={1650} emotion="sad" eyes="half" seed={50} tilt={-10} la={[-60, 0.8]} ra={[60, 0.8]} over front />
       </Camera></Seg>
       <Seg a={c2} b={d}><Camera dur={d - c2} zoom={[1, 1.08]}>
         <GarageBG blur={8} evening />
@@ -559,12 +561,12 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   },
   /* Рэй выходит с коробкой — автобус увозит Дану */
   34: ({d}) => {
-    const f = useCurrentFrame(); const w = walkAt(f, 6, d, 660, 820, 900, 0.4); const ra: [number, number] = [-40, 0.85];
+    const f = useCurrentFrame(); const w = walkAt(f, 6, d, 660, 820, 900, 0.4);
     const bx = interpolate(f, [0, d * 0.35, d * 0.6, d], [2000, 760, 760, -800], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const gone = f > d * 0.5;
     return (<><Camera dur={d} zoom={[1, 1.04]}>
       <BG><BusStop /></BG>
-      <R name="ray_coat" x={w.x} y={1500} h={720} walk={w.walk} emotion="raised" face="smile" eyes="half" seed={56} la={[40, 0.85]} ra={ra} front hold={hMixerBox(180, 300, 0.3)} />
+      <R name="ray_coat" x={w.x} y={1500} h={720} walk={w.walk} emotion="raised" face="smile" eyes="half" seed={56} la={[-35, 0.85]} ra={[35, 0.85]} over front hold={hMixerBox(180, 300, 0.3)} />
       {gone ? null : <R name="dana_coat" x={980} y={2140} h={1000} emotion="sad" eyes="half" seed={57} />}
       <S><Bus x={bx} y={1960} s={1.3} /></S>
     </Camera>

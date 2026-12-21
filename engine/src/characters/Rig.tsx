@@ -90,6 +90,8 @@ export type RigProps = {
   hold?: string;
   /** перерисовать кисти поверх hold: true | 'l' | 'r' */
   front?: boolean | 'l' | 'r';
+  /** перерисовать руку ЦЕЛИКОМ поверх тела (рука тянется вперёд/поперёк корпуса): true | 'l' | 'r' */
+  over?: boolean | 'l' | 'r';
   /** скрыть группы по id (например acc-clipboard) */
   hide?: string[];
 };
@@ -105,7 +107,7 @@ const armTf = (v: number | [number, number] | [number, number, boolean] | undefi
 };
 
 export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest', emotion = 'neutral', eyes = 'open', tilt = 0, seed = 1, tears, idle = 1, style,
-  walk, stride = 1, la, ra, ll, rl, hold, front, hide}) => {
+  walk, stride = 1, la, ra, ll, rl, hold, front, over, hide}) => {
   const bn = name.split('_')[0];
   const f = useCurrentFrame();
   const r = RIGS[name];
@@ -158,7 +160,12 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
   const legTf = (a: number, lift: number, cx: number) =>
     `translate(0 ${-lift}) rotate(${a} ${cx} ${hip}) translate(${cx} ${hip}) scale(1 ${1 - lift / 400}) translate(${-cx} ${-hip})`;
   const LA = armTf(laV, slx, sly), RA = armTf(raV, srx, sry);
-  let frontSvg = hold ?? '';
+  let frontSvg = '';
+  if (over) {
+    if (over !== 'r') frontSvg += armGroup(base, '__LA__').replace('__LA__', LA);
+    if (over !== 'l') frontSvg += armGroup(base, '__RA__').replace('__RA__', RA);
+  }
+  frontSvg += hold ?? '';
   if (front) {
     if (front !== 'r') frontSvg += `<g transform="${LA}">${r.lh}</g>`;
     if (front !== 'l') frontSvg += `<g transform="${RA}">${r.rh}</g>`;
@@ -175,6 +182,14 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
         transform: `${flip ? 'scaleX(-1) ' : ''}scaleY(${1 + breathe})`, transformOrigin: '50% 94%', ...style}}
       dangerouslySetInnerHTML={{__html: svg}} />
   );
+};
+
+/** вырезать группу руки <g transform="__LA__">…</g> (с учётом вложенности) */
+const armGroup = (svg: string, ph: string): string => {
+  const a = svg.indexOf(`<g transform="${ph}">`); if (a < 0) return '';
+  const re = /<g[\s>]|<\/g>/g; re.lastIndex = a; let depth = 0; let m: RegExpExecArray | null;
+  while ((m = re.exec(svg))) { depth += m[0] === '</g>' ? -1 : 1; if (!depth) return `<g stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${svg.slice(a, m.index + 4).replace(/ id="[^"]+"/g, '')}</g>`; }
+  return '';
 };
 
 const tearDrops = (eyes: number[][], f: number) => eyes.map(([cx, cy, , ry], i) => {
