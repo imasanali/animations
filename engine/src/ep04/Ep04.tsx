@@ -112,6 +112,12 @@ const Pop: React.FC<{at: number; children: React.ReactNode; style?: React.CSSPro
   return <div style={{position: 'absolute', transform: `rotate(${rot}deg) scale(${s})`, fontFamily: FONT, fontWeight: 800, WebkitTextStroke: '12px #000', paintOrder: 'stroke fill', ...style}}>{children}</div>;
 };
 const DEBT = (n: string, days = 4) => <>{n} · <span style={{color: '#c23b3b'}}>{days} DAYS LEFT</span></>;
+/** Лили на фото объявления (поверх PhoneListing) */
+const ListingLily: React.FC<{sh?: number}> = ({sh = 0}) => (
+  <Clip c="inset(510px 270px 990px 270px)">
+    <R name="lily" {...at('lily', 670 + sh, 690, 560)} emotion="raised" eyes="open" face="smile" seed={90} idle={0} {...RAISE} />
+  </Clip>
+);
 const Tears: React.FC<{x: number; y: number; f: number}> = ({x, y, f}) => (
   <S>{[0, 1].map((i) => { const t = ((f + i * 22) % 44) / 44; return <path key={i} transform={`translate(${x + i * 150},${y + t * 160})`} opacity={1 - t} d="M0 -22 Q16 0 0 16 Q-16 0 0 -22 Z" fill="#bfe6ff" stroke={O} strokeWidth="4" />; })}</S>
 );
@@ -121,12 +127,12 @@ const HallNight: React.FC = () => (<><BG><Hallway /></BG><Night a={0.55} /></>);
 const GarageBG: React.FC<{blur?: number; evening?: boolean}> = ({blur = 4, evening}) => <BG blur={blur}><Garage evening={evening} /></BG>;
 /** Дана врывается в гараж: «Whose stuff is that, Ray?!» */
 const DanaAccuse: React.FC<{d: number; id: string | number}> = ({d, id}) => {
-  const [l] = useLines(id); const f = useCurrentFrame(); const w = walkAt(f, 0, 10, 1150, 760, 1900, 0.36);
+  const [l] = useLines(id); const f = useCurrentFrame(); const w = walkAt(f, 0, 10, 1200, 880, 1900, 0.36);
   const ra: [number, number] = [-20, 0.9];
   return (<><Camera dur={d} zoom={[1, 1.06]} shake={f > (l?.from ?? 0) && f < (l?.from ?? 0) + 14 ? 6 : 0}>
     <GarageBG />
-    <R name="ray" x={300} y={2060} h={1800} emotion="worried" eyes="wide" seed={30} tilt={4} ra={ra} front="r" hold={hBills(...handPt('ray', 'r', ra[0], ra[1]), -10, 1.3)} />
-    <R name="dana_work" x={w.x} y={2040} h={1820} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={31} tilt={-6} la={[lin(f, 8, 16, 0, -70), 1]} />
+    <R name="ray" x={250} y={2060} h={1750} emotion="worried" eyes="wide" seed={30} tilt={4} ra={ra} front="r" hold={hBills(...handPt('ray', 'r', ra[0], ra[1]), -10, 1.3)} />
+    <R name="dana_work" x={w.x} y={2040} h={1820} walk={w.walk} talk={talk(l)} emotion="angry" eyes="wide" seed={31} tilt={-6} la={[lin(f, 8, 16, 0, 38), 1]} front="l" />
   </Camera><Words ls={[l]} subsY={1400} /></>);
 };
 
@@ -313,7 +319,8 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       </Camera></Seg>
       <Seg a={c2} b={d}><Camera dur={d - c2} zoom={[1, 1.08]}>
         <GarageBG blur={8} />
-        <R name="ray" {...at('ray', 540, 860, 3100)} emotion="raised" eyes="wide" face="smile" seed={22} la={[-60, 0.9]} ra={[60, 0.9]} front />
+        <R name="ray" {...at('ray', 540, 820, 3100)} emotion="raised" eyes="wide" face="smile" seed={22} tilt={-6} />
+        <S><BigHand x={300} y={easeOut(f - c2, 0, 12, 2300, 1560)} s={1.25} rot={14} palm /><BigHand x={780} y={easeOut(f - c2, 2, 14, 2300, 1580)} s={1.25} rot={-14} palm flip /></S>
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 340}} />
     </>);
@@ -355,13 +362,14 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   18: ({d}) => {
     const [l] = useLines(18); const f = useCurrentFrame(); const fix = lin(f, 0, d * 0.8, 0, 1);
     const sniff = f > ww(l, /^smells/) ? -14 : 0;
-    const ra: [number, number] = [-50 + Math.sin(f / 2) * 14, 0.95];
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <GarageBG blur={3} />
-      <S><Dollhouse x={720} y={1740} s={0.9} fixed={fix} brush={f / 2} /><KidBike x={250} y={1760} s={0.9} /></S>
-      <R name="ray" x={180} y={2000} h={1500} emotion="neutral" eyes="half" seed={28} ra={[-40, 1]} front="r" hold={hWrench(...handPt('ray', 'r', -40, 1), 30)} />
-      <R name="lily" x={480} y={1920} h={1000} emotion="raised" eyes={sniff ? 'closed' : 'open'} face="smile" seed={29} tilt={sniff} ra={ra} la={-25} front hold={hBrush(...handPt('lily', 'r', ra[0], ra[1]))} />
-    </Camera><Words ls={[l]} bubble={{y: 340, tail: [520, 1080]}} /></>);
+      <S><KidBike x={230} y={1780} s={0.9} /></S>
+      <R name="ray" x={330} y={2000} h={1500} emotion="neutral" eyes="half" seed={28} tilt={6} ra={[-8, 0.95]} front="r" hold={hWrench(...handPt('ray', 'r', -8, 0.95), 160)} />
+      <S><Dollhouse x={800} y={1910} s={0.75} fixed={fix} /></S>
+      <R name="lily" x={540} y={1930} h={1000} emotion="raised" eyes={sniff ? 'closed' : 'open'} face="smile" seed={29} tilt={sniff} la={-25} ra={[-150 + Math.sin(f / 2) * 8, 1, true]} />
+      <S><g transform={`translate(${720 + Math.sin(f / 2) * 10},${1570 + Math.cos(f / 2) * 6}) rotate(-40)`} stroke={O} strokeWidth="6"><rect x="-8" y="-110" width="16" height="100" fill="#c89c64" /><path d="M-14 -12 h28 l-4 40 h-20 z" fill="#d6372f" /></g></S>
+    </Camera><Words ls={[l]} bubble={{y: 340, tail: [600, 1260]}} /></>);
   },
   /* фото + объявление */
   19: ({d}) => {
@@ -375,7 +383,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
         <R name="ray" x={220} y={2040} h={1700} emotion="raised" eyes="half" face="smile" seed={33} ra={ra} front="r" hold={hPhone(...handPt('ray', 'r', ra[0], ra[1]), 90, 1.6)} />
         {f > 8 && f < 14 ? <AbsoluteFill style={{background: '#fff', opacity: 1 - (f - 8) / 6}} /> : null}
       </Camera></Seg>
-      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}><AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={0} /></Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}><AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={0} /><ListingLily /></Camera></Seg>
       <Words ls={[l]} bubble={{y: 340}} />
     </>);
   },
@@ -384,7 +392,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     const [l] = useLines(20); const f = useCurrentFrame(); const n = Math.min(5, Math.floor(f / 7));
     const st = [6, 18, 30, 42];
     return (<><Camera dur={d} zoom={[1, 1.05]} shake={2}>
-      <AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={n} />
+      <AbsoluteFill style={{background: '#2b241e'}} /><PhoneListing n={n} /><ListingLily sh={n > 0 ? Math.sin(f * 2.2) * 4 : 0} />
     </Camera>
     {['+$350', '+$120', '+$80', '+$50'].map((t, i) => <Pop key={i} at={st[i]} rot={i % 2 ? 6 : -6} style={{left: i % 2 ? 620 : 60, top: 360 + i * 130, fontSize: 96, color: '#4ade80'}}>{t}</Pop>)}
     <Badge text={<>$5,760 · <span style={{color: '#2f9a46'}}>+$600</span></>} from={50} top={250} />

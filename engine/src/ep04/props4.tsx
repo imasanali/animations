@@ -292,8 +292,7 @@ export const PhoneListing: React.FC<{n?: number}> = ({n = 0}) => {
       <text x="0" y="-505" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="40" fill="#fff">Marketplace</text>
       <rect x="-270" y="-450" width="540" height="420" rx="20" fill="#5d5448" />
       <path d="M-270 -230 q270 -60 540 0 V-30 H-270Z" fill="#9a958c" />
-      <Dollhouse x={-80} y={-90} s={0.5} fixed={1} />
-      <circle cx="170" cy="-260" r="50" fill="#e2b391" stroke={O} strokeWidth="6" /><path d="M120 -300 q50 -60 100 0" fill="#d4622c" stroke={O} strokeWidth="6" />
+      <Dollhouse x={-120} y={-90} s={0.5} fixed={1} />
       <text x="-270" y="40" fontFamily="Rubik" fontWeight="800" fontSize="34" fill="#111">Rescued from the curb.</text>
       <text x="-270" y="88" fontFamily="Rubik" fontWeight="700" fontSize="30" fill="#333">Restored by a dad &amp; his 7-year-old</text>
       <text x="-270" y="130" fontFamily="Rubik" fontWeight="700" fontSize="30" fill="#333">for Christmas 🎄</text>
