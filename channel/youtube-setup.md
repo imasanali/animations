@@ -296,3 +296,91 @@ Who do you think is at the window? 👀 Wrong answers only 👇 (Part 1 is here:
 **Настройки загрузки:** как у части 1. Related video — Ep. 3 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
 
 **Расписание:** часть 2 выпускай через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК). Если в первые 24 часа у части 1 много лайков, можно выпустить раньше: в ролике Рэй сам обещает «more likes, faster Part 2».
+
+## 7е. Четвёртая серия, часть 1 («Curb Alert»)
+
+Файл: `ep04a_final.mp4` (2:18). Обложки: `series/01-broke-dad/thumbs/ep04a-thumb-v.png` (1080×1920) и `ep04a-thumb-h.png` (1280×720).
+
+**Title:**
+```
+He Turned Trash Into $600 in ONE Day… Then His Wife Saw It 😳 | Other Life Ep. 4 Part 1 #shorts
+```
+Запасной вариант:
+```
+Ex-Billionaire Digs Through the Trash… For a Reason 🗑️💰 | Other Life Ep. 4 #shorts
+```
+
+**Description:**
+```
+Grant died a billionaire and woke up as Ray: a broke drunk with a bookie on his back.
+
+Vince's guy stood at the window. Lily saw everything. 4 days left — and $5,760 to go.
+
+So Ray does what billionaires do: he finds value where nobody's looking. Trash day, a week before Christmas. A dead snowblower, a broken dollhouse, Mitch's pickup — and a 7-year-old art department.
+
+Then Mrs. Patterson finds Dana first… 👀
+
+Did he steal it? 👇
+👍 More likes = faster Part 2.
+Missed Episode 3? Watch it first: [ссылка на Ep. 3 Part 2]
+▶ Full story (playlist): [ссылка]
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 4, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, trash to treasure, curb alert, flipping, side hustle, marketplace, christmas, dad and daughter, family drama, second chance, cartoon story, animated shorts, storytime
+```
+
+**Pinned comment:**
+```
+Would YOU buy a dollhouse rescued from the curb? 🏠 Yes or No 👇 Part 2 drops soon — like if you want it faster 👍
+```
+
+**Настройки загрузки:** как у серии 3 (Film & Animation, «не для детей», синтетический контент — No, плейлист Other Life). Related video — Ep. 3 Part 2. Под Ep. 3 Part 2 обнови закреплённый комментарий: «Episode 4 is out 👉 [ссылка]».
+
+## 7ж. Четвёртая серия, часть 2
+
+Файл: `ep04b_final.mp4` (1:21). Обложки: `series/01-broke-dad/thumbs/ep04b-thumb-v.png` и `ep04b-thumb-h.png`.
+
+**Title:**
+```
+She Saw Him at the Pawn Shop… and Packed Her Bags 💔 | Other Life Ep. 4 Part 2 #shorts
+```
+Запасной вариант:
+```
+He Was Buying Back Her Dream… She Thought He Was Selling It 💔 | Other Life #shorts
+```
+
+**Description:**
+```
+"Whose stuff is that, Ray?!" Dana is sure he stole it. Lily isn't: it was in the TRASH, and she painted the roof herself.
+
+Ray still owes Vince $5,160, and the clock is ticking. Every dollar should go to the bookie… but Ray once pawned his wife's stand mixer. For forty bucks.
+
+Some investments don't show up on a balance sheet.
+
+But Dana is at the bus stop. She sees him walk into the pawn shop. And she calls her mom.
+
+Will Dana leave? 👇
+👍 More likes = faster Episode 5.
+Missed Part 1? Watch it first: [ссылка на Ep. 4 Part 1]
+▶ Full story (playlist): [ссылка]
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 4 part 2, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, pawn shop, stand mixer, misunderstanding, she's leaving, christmas, redemption, family drama, second chance, cartoon story, animated shorts, storytime, sad story
+```
+
+**Pinned comment:**
+```
+Should Dana get on that bus? 🚌 Team Dana or Team Ray 👇 (Part 1 is here: [ссылка])
+```
+
+**Настройки загрузки:** как у части 1. Related video — Ep. 4 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
+
+**Расписание:** часть 2 через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК). Если у части 1 быстро набираются лайки, выпускай раньше: Рэй в ролике сам обещает «more likes, faster Part 2».
