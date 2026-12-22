@@ -6,16 +6,20 @@ import '../ep03/coat';
 import '../ep04/rigfix';
 import './rig5';
 import {Rig, Talk, RigProps} from '../characters/Rig';
+import {RIGS} from '../characters/rigs';
 import {Camera, Grade, YELLOW, FONT} from '../lib/ui';
 import {tween, rand} from '../lib/anim';
-import {BG, Bathroom, MirrorFrame, Kitchen} from '../ep01/sets';
+import {BG, Bathroom, MirrorFrame, Kitchen, Sink} from '../ep01/sets';
 import {Thought, Subs, TitleCard, EndCard, Sparkles} from '../ep01/overlays';
 import {S, Night, Dawn, Warehouse, VestOn} from '../ep02/sets';
-import {svgStr, handPt, hBunny, hPen, Hallway, OutsideNight, BedroomWall, Wardrobe, NeighborWall, NeighborWindowFrame, WIN, WarehouseExt} from '../ep02/props2';
+import {svgStr, handPt, hBunny, hPen, hBox, Hallway, OutsideNight, BedroomWall, Wardrobe, NeighborWall, NeighborWindowFrame, WIN, WarehouseExt} from '../ep02/props2';
 import {Seg, Clip, Badge} from '../ep02/Ep02';
 import {StreetDay, Flurry, FrostWindow, NightYard} from '../ep03/props3';
 import {Garage, Workbench, BusStop, Bus, MixerBox, hMixerBox, FrostDigit, NightYardLeaving} from '../ep04/props4';
-import {Mixer, LilyCard, TicketRedeemed, WallClock, Suitcase, PhoneChat, TabletCCTV, hTablet, hBadge, foam, hRazor} from './props5';
+import {Mixer, LilyCard, TicketRedeemed, WallClock, Suitcase, PhoneChat, hTablet, hBadge, foam, hRazor} from './props5';
+import {BigHand} from '../ep01/props';
+import {Sepia, Lockers, Van as VanBack} from '../ep02/sets';
+import {hVest, VanSide} from '../ep02/props2';
 
 /* ===================================== ДАННЫЕ ===================================== */
 type Line = {line: string; shot: number | string; start: number; end: number; missing: boolean; text: string; visemes: [number, string][]; words: number[]};
@@ -64,6 +68,12 @@ const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
 const LILY_BUNNY = hBunny(180, 420, 0.26);
 const RAISE: {la: [number, number, boolean]; ra: [number, number, boolean]} = {la: [158, 1, true], ra: [-162, 1, true]};
 const VEST = svgStr(<VestOn />);
+/** Карл без планшета-клипборда: свободная левая рука (как в Ep02) */
+const carlFree = (a: number | [number, number] = 0, item = ''): Partial<RigProps> => {
+  const r = RIGS.carl; const [ang, k] = Array.isArray(a) ? a : [a, 1];
+  const tf = `rotate(${ang} 134 184) translate(134 184) scale(1 ${k}) translate(-134 -184)`;
+  return {hide: ['left-arm', 'acc-clipboard', 'left-hand'], hold: `<g transform="${tf}"><g transform="translate(360 0) scale(-1 1)">${r.rarm}</g></g>` + item + `<g transform="${tf}"><g transform="translate(360 0) scale(-1 1)">${r.rh}</g></g>`};
+};
 
 const Words: React.FC<{ls: (L | undefined)[]; bubble?: {x?: number; y?: number; tail?: [number, number]}; subsY?: number}> = ({ls, bubble, subsY}) => (
   <>{ls.filter((l): l is L => !!l && !l.missing).map((l) => l.thought
@@ -128,7 +138,7 @@ const DanaFindsBow: React.FC<{d: number}> = ({d}) => {
   const ra: [number, number] = [-24, 0.95];
   return (<Camera dur={d} zoom={[1, 1.06]} origin="45% 70%">
     <KitchenNight dark={0.65} />
-    <R name="ray_shaved" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={11} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
+    <R name="ray_clean" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={11} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
     <TableFront y={1460} x0={-40} x1={760} />
     <TableGift x={430} y={1460} s={0.55} />
     <Lamp x={430} y={1250} a={0.18} />
@@ -228,13 +238,39 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <Sparkles x={540} y={820} r={420} n={10} />
     </Camera><Words ls={[l]} bubble={{y: 1480}} /></>);
   },
+  /* стирает футболку → чистая футболка */
+  '9b': ({d}) => {
+    const f = useCurrentFrame(); const c = Math.round(d * 0.5); const st = lin(f, 6, c - 6, 1, 0);
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1.05, 1.12]}>
+        <BG blur={6}><Bathroom /></BG>
+        <S>
+          <ellipse cx="540" cy="1240" rx="420" ry="150" fill="#cfd6d6" stroke={O} strokeWidth="9" />
+          <ellipse cx="540" cy="1240" rx="370" ry="118" fill="#a9c7d6" />
+          <g transform={`translate(540,1230) rotate(${Math.sin(f / 2) * 4})`}>
+            <path d="M-220 -60 L-120 -110 Q0 -70 120 -110 L220 -60 L180 20 L120 0 L120 110 L-120 110 L-120 0 L-180 20 Z" fill="#f5f4f0" stroke={O} strokeWidth="7" strokeLinejoin="round" />
+            <g opacity={st}><path d="M-50 -40 Q-20 -70 20 -45 Q40 -10 10 30 Q0 60 -10 80 Q-30 60 -30 30 Q-70 0 -50 -40Z" fill="#6d4734" opacity=".7" /><ellipse cx="80" cy="40" rx="30" ry="18" fill="#9e8747" opacity=".6" /><ellipse cx="-80" cy="60" rx="22" ry="14" fill="#78756e" opacity=".55" /></g>
+          </g>
+          {Array.from({length: 18}).map((_, i) => <circle key={i} cx={240 + rand(i) * 600} cy={1170 + rand(i + 3) * 120 - ((f * (1 + rand(i + 9))) % 60)} r={10 + rand(i + 5) * 16} fill="#fff" stroke="#cfe0ea" strokeWidth="3" opacity=".9" />)}
+          <BigHand x={170 + Math.sin(f / 1.5) * 25} y={1330} s={0.5} rot={70} skin="#e2b391" />
+          <BigHand x={910 - Math.sin(f / 1.5) * 25} y={1330} s={0.5} rot={-70} flip skin="#e2b391" />
+        </S>
+        <Sink y={1500} />
+      </Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]}>
+        <BG blur={6}><Bathroom /></BG>
+        <MirrorFrame><BG blur={8}><Bathroom /></BG><R name="ray_clean" {...at('ray', 540, 760, 2900)} emotion="raised" eyes="open" face="smile" seed={15} tilt={-3} /></MirrorFrame>
+        <Sparkles x={540} y={1250} r={380} n={10} />
+      </Camera></Seg>
+    </>);
+  },
   /* полночь: подарок на столе */
   10: ({d}) => {
     const f = useCurrentFrame();
     return (<Camera dur={d} zoom={[1, 1.05]} origin="50% 70%">
       <KitchenNight dark={0.5} />
       <S><WallClock x={870} y={260} s={0.9} h={0} m={40 + f / 30} /></S>
-      <R name="ray_shaved" x={250} y={2000} h={1650} emotion="raised" eyes="open" face="smile" seed={16} tilt={4} />
+      <R name="ray_clean" x={250} y={2000} h={1650} emotion="raised" eyes="open" face="smile" seed={16} tilt={4} />
       <TableFront y={1460} x0={-40} x1={1120} />
       <TableGift x={560} y={1460} s={0.6} />
       <Lamp x={560} y={1250} a={0.3} />
@@ -245,7 +281,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     <Camera dur={d} zoom={[1.04, 1.08]} origin="50% 70%">
       <KitchenNight dark={0.7} />
       <S><WallClock x={870} y={260} s={0.9} h={1} m={20} /></S>
-      <R name="ray_shaved" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={17} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
+      <R name="ray_clean" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={17} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
       <TableFront y={1460} />
       <TableGift x={560} y={1460} s={0.6} />
       <Lamp x={560} y={1250} a={0.12} />
@@ -279,13 +315,47 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   </>),
 };
 
+
+/** запись камеры: зернисто, но лицо бородача видно чётко. zoom 0..1 — наезд на лицо */
+const FACE_PT: [number, number] = [470, 840];
+const CCTVFace: React.FC<{zoom?: number; ring?: boolean}> = ({zoom = 0, ring}) => {
+  const f = useCurrentFrame(); const z = 1 + zoom * 2.4;
+  return (<AbsoluteFill style={{background: '#22262c'}}>
+    <S><rect x="60" y="560" width="960" height="760" rx="50" fill="#1b1c20" stroke={O} strokeWidth="10" /></S>
+    <div style={{position: 'absolute', left: 100, top: 600, width: 880, height: 620, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: -100, top: -600, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: `${FACE_PT[0]}px ${FACE_PT[1]}px`, filter: 'grayscale(0.55) contrast(1.15) brightness(0.95)'}}>
+        <BG blur={2}><Warehouse /></BG>
+        <Night a={0.35} />
+        <S><VanSide x={900} y={1230} s={0.75} open={1} /></S>
+        <R name="beardman" {...at('ray', FACE_PT[0], FACE_PT[1], 900)} emotion="neutral" eyes="half" seed={70} tilt={-3} idle={0.4} hold={VEST + hBox(...handPt('ray', 'r', -35, 0.85), 0.9)} la={[-35, 0.85]} ra={[35, 0.85]} over front />
+        <AbsoluteFill style={{background: 'rgba(70,140,90,.18)', mixBlendMode: 'multiply'}} />
+      </div>
+      <svg width={880} height={620} style={{position: 'absolute', left: 0, top: 0}}>
+        <g opacity=".18">{Array.from({length: 40}).map((_, i) => <rect key={i} x="0" y={(i * 16 + f * 3) % 620} width="880" height="3" fill="#fff" />)}</g>
+        {Array.from({length: 70}).map((_, i) => <rect key={i} x={rand(i + f * 3) * 880} y={rand(i * 7 + f) * 620} width="3" height="3" fill="#fff" opacity=".35" />)}
+        <circle cx="35" cy="35" r="12" fill="#ff3b30" opacity={Math.floor(f / 8) % 2 ? 1 : 0.2} />
+        <text x="55" y="47" fontFamily="Rubik" fontWeight="800" fontSize="32" fill="#fff">REC · CAM 4 · DOCK 9</text>
+        <text x="860" y="600" textAnchor="end" fontFamily="Rubik" fontWeight="800" fontSize="34" fill="#fff">12/19 02:14:{String(7 + (Math.floor(f / 30) % 50)).padStart(2, '0')}</text>
+        {ring ? <circle cx={FACE_PT[0] - 100} cy={FACE_PT[1] - 600 + 20} r={zoom > 0.5 ? 210 : 70} fill="none" stroke="#ff3b30" strokeWidth="9" opacity={Math.floor(f / 10) % 2 ? 1 : 0.5} /> : null}
+      </svg>
+    </div>
+  </AbsoluteFill>);
+};
+const Caption: React.FC<{text: string; sub?: string; from?: number}> = ({text, sub, from = 4}) => {
+  const f = useCurrentFrame(); const k = easeOut(f, from, from + 10, 0, 1);
+  return (<div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: k, transform: `translateY(${(1 - k) * -30}px)`}}>
+    <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: 'rgba(0,0,0,.6)', padding: '10px 34px', borderRadius: 18, letterSpacing: 3}}>{text}</div>
+    {sub ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 44, color: YELLOW, marginTop: 14, textShadow: '0 4px 0 #000'}}>{sub}</div> : null}
+  </div>);
+};
+
 /* ================================ ЧАСТЬ 2 ================================ */
 /** закрытый склад снаружи, ворота закрываются, Рэй уходит */
 const GateOut: React.FC<{d: number; f0?: number}> = ({d}) => {
   const f = useCurrentFrame(); const g = lin(f, 0, 40, 0, 1); const w = walkAt(f, 4, d, 560, 300, 900, 0.4);
   return (<Camera dur={d} zoom={[1, 1.05]}>
     <BG><WarehouseExt /></BG>
-    <R name="ray_shaved_coat" x={w.x} y={1780} h={900} walk={w.walk} flip emotion="sad" eyes="half" seed={60} />
+    <R name="ray_clean_coat" x={w.x} y={1780} h={900} walk={w.walk} flip emotion="sad" eyes="half" seed={60} />
     <S>{Array.from({length: 9}).map((_, i) => <rect key={i} x={1080 - g * 640 + i * 70} y="1080" width="14" height="720" fill="#9aa3ad" stroke={O} strokeWidth="4" />)}
       <rect x={1080 - g * 640} y="1100" width="640" height="16" fill="#9aa3ad" stroke={O} strokeWidth="4" /><rect x={1080 - g * 640} y="1500" width="640" height="16" fill="#9aa3ad" stroke={O} strokeWidth="4" /></S>
     <Flurry a={0.4} />
@@ -321,7 +391,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(18); const f = useCurrentFrame(); const up = easeOut(f, 4, 20, 24, 0);
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <KitchenNight blur={4} dark={0.3} /><Lamp x={420} y={1100} a={0.3} />
-      <R name="ray_shaved" x={280} y={2000} h={1700} emotion="raised" eyes={up > 10 ? 'closed' : 'open'} seed={21} tilt={up} la={[-40, 0.7]} ra={[40, 0.7]} over />
+      <R name="ray_clean" x={280} y={2000} h={1700} emotion="raised" eyes={up > 10 ? 'closed' : 'open'} seed={21} tilt={up} la={[-40, 0.7]} ra={[40, 0.7]} over />
       <TableFront y={1460} x0={-40} x1={640} />
       <TableGift x={360} y={1460} s={0.5} bow={0} />
       <R name="dana_coat" x={840} y={2040} h={1800} talk={talk(l)} emotion="raised" eyes="wide" face="shock" seed={22} tilt={-6} />
@@ -332,7 +402,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(19); const f = useCurrentFrame();
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.25} />
-      <R name="ray_shaved" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="open" seed={23} tilt={-6 + Math.sin(f / 10) * 2} ra={[148 + Math.sin(f / 4) * 5, 0.55]} over="r" front="r" />
+      <R name="ray_clean" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="open" seed={23} tilt={-6 + Math.sin(f / 10) * 2} ra={[148 + Math.sin(f / 4) * 5, 0.55]} over="r" front="r" />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* чемодан */
@@ -358,7 +428,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(22);
     return (<><Camera dur={d} zoom={[1, 1.08]}>
       <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.2} />
-      <R name="ray_shaved" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="sad" eyes="open" seed={26} tilt={3} />
+      <R name="ray_clean" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="sad" eyes="open" seed={26} tilt={3} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* «You shaved» / «Figured I'd stop scaring people» */
@@ -367,12 +437,31 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const la: [number, number] = [lin(f, 0, 14, 0, 30), 1];
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <KitchenNight blur={4} dark={0.25} /><Lamp x={540} y={1100} a={0.3} />
-      <R name="ray_shaved" x={230} y={2040} h={1800} talk={talk(lr)} emotion="raised" eyes="open" face={lr && f > lr.from ? 'smile' : 'rest'} seed={27} tilt={5} />
+      <R name="ray_clean" x={230} y={2040} h={1800} talk={talk(lr)} emotion="raised" eyes="open" face={lr && f > lr.from ? 'smile' : 'rest'} seed={27} tilt={5} />
       <R name="dana_coat" x={820} y={2040} h={1800} talk={talk(ld)} emotion="sad" eyes="open" face="smile" seed={28} tilt={-6} la={la} over="l" />
       <TableFront y={1560} x0={300} x1={760} />
       <S><Mixer x={540} y={1560} s={0.6} clean={1} /></S>
       <Tears x={740} y={860} f={f} gap={110} />
     </Camera><Words ls={[ld, lr]} subsY={1450} /></>);
+  },
+
+  /* крупно: Дана берёт Рэя за руку */
+  '23h': ({d}) => {
+    const f = useCurrentFrame(); const dx = easeOut(f, 4, 26, 520, -170);
+    return (<Camera dur={d} zoom={[1, 1.06]}>
+      <KitchenNight blur={10} dark={0.25} /><Lamp x={540} y={1100} a={0.35} />
+      <S>
+        <rect x="-40" y="1300" width="1160" height="700" fill="#a7825a" stroke={O} strokeWidth="8" />
+        <BigHand x={300} y={1520} s={0.95} rot={80} skin="#e2b391" />
+        <rect x="-60" y="1420" width="160" height="240" fill="#f5f4f0" stroke={O} strokeWidth="8" transform="rotate(-10 20 1540)" />
+        <g transform={`translate(${dx},0)`}>
+          <BigHand x={700} y={1470} s={0.85} rot={-95} flip skin="#f7d3ba" palm={false} />
+          <rect x="980" y="1330" width="200" height="260" fill="#7e3533" stroke={O} strokeWidth="8" transform="rotate(8 1080 1460)" />
+          <rect x="960" y="1330" width="40" height="260" fill="#efe4cf" stroke={O} strokeWidth="6" transform="rotate(8 1080 1460)" />
+        </g>
+      </S>
+      {f > 28 ? <Sparkles x={560} y={1450} r={260} n={6} /> : null}
+    </Camera>);
   },
   /* SMS маме */
   24: ({d}) => (
@@ -386,7 +475,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(25); const f = useCurrentFrame(); const w = walkAt(f, 0, d - 20, 640, 1250, 1800, 0.36);
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <KitchenNight blur={3} dark={0.3} />
-      <R name="ray_shaved" x={250} y={2040} h={1800} emotion="raised" eyes="half" face="smile" seed={29} tilt={6} />
+      <R name="ray_clean" x={250} y={2040} h={1800} emotion="raised" eyes="half" face="smile" seed={29} tilt={6} />
       <R name="dana_coat" x={w.x} y={2040} h={1800} walk={w.walk} emotion="neutral" eyes="half" face="smile" seed={30} />
       <S><Suitcase x={w.x + 280} y={2000} s={0.85} handle={1} /></S>
     </Camera><Words ls={[l]} /></>);
@@ -398,6 +487,26 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     return (<Camera dur={d} zoom={[1.15, 1.25]} origin="70% 55%">
       <BG blur={1}><Kitchen table={false} fridgeArt="crossed" /></BG><Dawn />
       <R name="lily_pj" x={700} y={1900} h={1300} emotion="worried" eyes="open" seed={31} tilt={-6} ra={ra} over="r" hold={up > 0.3 ? hPen(...handPt('lily', 'r', -150, 1), 160) : ''} />
+    </Camera>);
+  },
+  /* улица: Рэй выходит с мусором, Дана в дверях, Паттерсон смотрит из окна напротив */
+  '27a': ({d}) => {
+    const f = useCurrentFrame(); const w = walkAt(f, 6, d - 10, 420, 620, 1500, 0.4);
+    const bino = f > 30;
+    return (<Camera dur={d} zoom={[1, 1.08]} origin="80% 40%">
+      <BG blur={2}><StreetDay plowed={1} /></BG>
+      <S>
+        <rect x="-40" y="560" width="440" height="980" fill="#b9a07e" stroke={O} strokeWidth="9" />
+        <rect x="80" y="840" width="220" height="700" fill="#2a2018" stroke={O} strokeWidth="9" />
+        <rect x="800" y="470" width="240" height="280" fill="#ffe0a0" stroke={O} strokeWidth="10" />
+      </S>
+      <Clip c="inset(470px 40px 1170px 800px)">
+        <R name="patterson" {...at('patterson', 920, 580, 480)} emotion="raised" eyes="wide" seed={52} la={bino ? [-150, 0.8] : 0} ra={bino ? [150, 0.8] : 0} over={bino} />
+      </Clip>
+      <S><rect x="800" y="470" width="240" height="280" fill="none" stroke={O} strokeWidth="10" /></S>
+      <R name="dana" x={190} y={1900} h={1350} emotion="neutral" eyes="half" face="smile" seed={53} ra={[-162 + Math.sin(f / 3) * 10, 1, true]} over="r" front="r" />
+      <R name="ray_clean_coat" x={w.x} y={1990} h={1500} walk={w.walk} emotion="raised" face="smile" seed={54} ra={[-12, 1]} front="r" hold={svgStr(<g transform={`translate(${handPt('ray', 'r', -12, 1).join(',')})`}><path d="M-22 0 Q-30 50 -20 70 H20 Q30 50 22 0 Z" fill="#222" stroke={O} strokeWidth="2.5" /><path d="M-6 -2 q6 -12 12 0" fill="none" stroke="#222" strokeWidth="3" /></g>)} />
+      <Flurry a={0.25} />
     </Camera>);
   },
   /* Паттерсон в окне */
@@ -414,6 +523,23 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <Flurry a={0.3} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
+
+  /* утро: Рэй в чистой футболке заходит на кухню, видит окно */
+  '28a': ({d}) => {
+    const f = useCurrentFrame(); const w = walkAt(f, 0, 44, 1300, 720, 1800, 0.4); const look = f > 50;
+    return (<Camera dur={d} zoom={look ? [1, 1.18] : [1, 1.04]} origin="20% 40%">
+      <BG blur={1}><Kitchen table={false} fridgeArt="crossed" /></BG>
+      <S>
+        <rect x="40" y="560" width="380" height="460" fill="#5e4a3a" stroke={O} strokeWidth="10" />
+        <rect x="60" y="580" width="340" height="420" fill="#cfdbe8" />
+        <rect x="60" y="580" width="340" height="420" fill="#fff" opacity=".6" />
+        <text x="230" y="900" textAnchor="middle" fontFamily="PatrickHand" fontSize="300" fill="#0b1020" opacity=".5">3</text>
+        <rect x="224" y="580" width="12" height="420" fill="#5e4a3a" />
+      </S>
+      <Dawn />
+      <R name="ray_clean" x={w.x} y={2060} h={1800} walk={w.walk} flip={look} emotion={look ? 'raised' : 'neutral'} eyes={look ? 'wide' : 'half'} face={look ? 'rest' : 'smile'} seed={51} tilt={look ? -6 : 0} />
+    </Camera>);
+  },
   /* иней «3» */
   28: ({d}) => {
     const [l] = useLines(28); const f = useCurrentFrame();
@@ -421,10 +547,45 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <S><NightYardLeaving suvX={3000} /></S><Dawn />
       <S><FrostWindow wipe={1.25} cx={640} cy={1000} /></S>
       <S><FrostDigit text="3" x={640} y={1000} k={1} /></S>
-      <R name="ray_shaved_coat" {...at('ray', 220, 1200, 2200)} emotion="angry" eyes="half" seed={33} tilt={-4} />
+      <R name="ray_clean" {...at('ray', 220, 1200, 2200)} emotion="angry" eyes="half" seed={33} tilt={-4} />
     </Camera>
     <Badge text={DEBT('$5,112', 3)} from={10} top={250} />
     <Words ls={[l]} bubble={{y: 460}} /></>);
+  },
+
+  /* флешбэк: прошлой ночью Карл достаёт жилет из шкафчика Рэя */
+  f1: ({d}) => {
+    const f = useCurrentFrame(); const open = easeOut(f, 8, 24, 0, 1); const take = f > 34;
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG blur={1}><Lockers /></BG>
+      <S><rect x="232" y="480" width="200" height="34" fill="#fbfaf5" stroke={O} strokeWidth="4" /><text x="332" y="506" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="24" fill="#333">R. KOWALSKI</text>
+        <g style={{transformOrigin: '232px 300px', transform: `scaleX(${1 - open * 1.6})`}}><rect x="232" y="300" width="200" height="1100" fill="#6d7f93" stroke={O} strokeWidth="8" /></g>
+        {open > 0.5 && !take ? <g transform="translate(332,760)"><path d="M-60 0 Q0 -14 60 0 L74 220 Q0 236 -74 220 Z" fill="#d4ff3a" stroke={O} strokeWidth="6" /><text x="0" y="120" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="22" fill="#1d2a10">KOWALSKI</text></g> : null}
+      </S>
+      <Night a={0.45} />
+      <R name="carl" x={680} y={2040} h={1750} emotion="angry" eyes="half" face="smile" seed={60} tilt={-6} {...carlFree(take ? [-20, 0.9] : [lin(f, 10, 30, 0, -60), 1], take ? hVest(...handPt('carl', 'l', -20, 0.9)) : '')} />
+    </Camera><Sepia /><Caption text="LAST NIGHT · 2:14 AM" sub="Northstar warehouse" /></>);
+  },
+  /* флешбэк: бородач в жилете KOWALSKI грузит ТВ, Карл показывает на камеру */
+  f2: ({d}) => {
+    const f = useCurrentFrame(); const turn = f > 48;
+    return (<><Camera dur={d} zoom={[1, 1.1]} origin="40% 40%">
+      <BG blur={2}><Warehouse /></BG><Night a={0.5} />
+      <S><VanSide x={980} y={1800} s={0.9} open={1} />
+        <g transform="translate(120,330)"><rect x="-50" y="-30" width="100" height="60" rx="10" fill="#cfd3d8" stroke={O} strokeWidth="6" /><circle cx="40" cy="0" r="18" fill="#222" stroke={O} strokeWidth="4" /><circle cx="-30" cy="-12" r="7" fill="#ff3b30" opacity={Math.floor(f / 8) % 2 ? 1 : 0.3} /></g></S>
+      <R name="beardman" x={430} y={2040} h={1750} emotion="neutral" eyes={turn ? 'open' : 'half'} seed={61} tilt={turn ? -8 : 2} hold={VEST + hBox(...handPt('ray', 'r', 35, 0.85), 0.9)} la={[-35, 0.85]} ra={[35, 0.85]} over front />
+      <R name="carl" x={880} y={2040} h={1650} emotion="angry" eyes="half" face="smile" seed={62} tilt={-4} {...carlFree(turn ? [lin(f, 48, 50, 0, 172), 1] : 0)} />
+    </Camera><Sepia />
+    </>);
+  },
+  /* пятница, ночная смена: Рэй идёт к складу */
+  w0: ({d}) => {
+    const f = useCurrentFrame(); const w = walkAt(f, 0, d, 120, 560, 1100, 0.4);
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG><WarehouseExt /></BG>
+      <R name="ray_clean_coat" x={w.x} y={1880} h={1100} walk={w.walk} emotion="neutral" eyes="half" seed={63} />
+      <Flurry a={0.4} />
+    </Camera><Caption text="FRIDAY · 10 PM" sub="Night shift" /></>);
   },
   /* склад: Митч не узнаёт */
   29: ({d}) => {
@@ -432,7 +593,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const can = f > t0 ? lin(f, t0, t0 + 12, 0, 1) : 0;
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={3}><Warehouse /></BG>
-      <R name="ray_shaved" x={w.x} y={2040} h={1700} walk={w.walk} emotion="raised" eyes="half" face="smile" seed={34} hold={VEST} />
+      <R name="ray_clean" x={w.x} y={2040} h={1700} walk={w.walk} emotion="raised" eyes="half" face="smile" seed={34} hold={VEST} />
       <R name="mitch" x={820} y={2000} h={1600} talk={talk(l)} emotion="raised" eyes="wide" face={f < t0 + 30 ? 'shock' : 'smile'} seed={35} hide={['acc-can']} tilt={-6} />
       {can > 0 ? <S><g transform={`translate(${940 + can * 30},${1420 + can * can * 560}) rotate(${can * 260})`}><rect x="-22" y="-40" width="44" height="80" rx="8" fill="#2f9a46" stroke={O} strokeWidth="5" /><text y="8" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="18" fill="#fff">VOLT</text></g></S> : null}
     </Camera><Words ls={[l]} subsY={1400} /></>);
@@ -442,18 +603,18 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(30);
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <BG blur={4}><Warehouse /></BG>
-      <R name="ray_shaved" x={230} y={2060} h={1750} emotion="worried" eyes="open" seed={36} hold={VEST} />
-      <R name="carl" x={820} y={2040} h={1750} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={37} tilt={-4} hide={['acc-clipboard']} la={[-38, 0.9]} front="l" hold={hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1)} />
+      <R name="ray_clean" x={230} y={2060} h={1750} emotion="worried" eyes="open" seed={36} hold={VEST} />
+      <R name="carl" x={820} y={2040} h={1750} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={37} tilt={-4} {...carlFree([-38, 0.9], hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1))} />
     </Camera><Words ls={[l]} subsY={1400} /></>);
   },
   /* запись камеры + «You're done» */
   31: ({d}) => {
     const [l] = useLines(31); const f = useCurrentFrame(); const c = ww(l, /^Badge/);
     return (<>
-      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.04]}><AbsoluteFill style={{background: '#22262c'}} /><TabletCCTV zoom={0} /></Camera></Seg>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.04]}><CCTVFace zoom={0} /></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
         <BG blur={8}><Warehouse /></BG>
-        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={38} tilt={-5} hide={['acc-clipboard']} />
+        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={38} tilt={-5} {...carlFree(0)} />
       </Camera></Seg>
       <Words ls={[l]} subsY={1500} />
     </>);
@@ -468,7 +629,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}>
         <BG blur={8}><Warehouse /></BG>
-        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(lc ? {...lc, from: lc.from - c} : undefined)} emotion="neutral" eyes="half" face="smile" seed={40} tilt={8} hide={['acc-clipboard']} />
+        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(lc ? {...lc, from: lc.from - c} : undefined)} emotion="neutral" eyes="half" face="smile" seed={40} tilt={8} {...carlFree(0)} />
       </Camera></Seg>
       <Words ls={[lm]} subsY={1500} />{lc ? <Words ls={[lc]} subsY={1500} /> : null}
     </>);
@@ -485,12 +646,10 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   34: ({d}) => {
     const [l] = useLines(34); const f = useCurrentFrame(); const c = ww(l, /^(\.\.\.)?I$/); const z = easeOut(f, 6, Math.min(c - 10, 110), 0, 1);
     return (<>
-      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.03]}><AbsoluteFill style={{background: '#22262c'}} /><TabletCCTV zoom={z} />
-        {z > 0.85 ? <S><circle cx={540} cy={930} r={150} fill="none" stroke="#ff3b30" strokeWidth="10" opacity={Math.floor(f / 10) % 2 ? 1 : 0.5} /></S> : null}
-      </Camera></Seg>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.03]}><CCTVFace zoom={z} ring={z > 0.6} /></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
         <BG blur={8}><Warehouse /></BG>
-        <R name="ray_shaved" {...at('ray', 540, 860, 3000)} emotion={f < c + 90 ? 'raised' : 'angry'} eyes="half" face={f < c + 90 ? 'rest' : 'smile'} seed={42} tilt={-4} hold={VEST} ra={[154, 0.6]} over="r" front="r" />
+        <R name="ray_clean" {...at('ray', 540, 860, 3000)} emotion={f < c + 90 ? 'raised' : 'angry'} eyes="half" face={f < c + 90 ? 'rest' : 'smile'} seed={42} tilt={-4} hold={VEST} ra={[154, 0.6]} over="r" front="r" />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 340}} />
     </>);
@@ -500,9 +659,9 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const f = useCurrentFrame(); const ra: [number, number] = [lin(f, 0, 14, -10, -62), 1];
     return (<Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={4}><Warehouse /></BG>
-      <R name="ray_shaved" x={260} y={2060} h={1750} emotion="sad" eyes="half" seed={43} hold={VEST + (f < 30 ? hBadge(...handPt('ray', 'r', ra[0], ra[1]), 0) : '')} ra={ra} front="r" />
-      <R name="carl" x={820} y={2040} h={1750} emotion="neutral" eyes="half" face="smile" seed={44} tilt={-4} hide={['acc-clipboard']} la={[-38, 0.9]} front="l"
-        hold={hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1) + (f >= 30 ? hBadge(handPt('carl', 'l', -38, 0.9)[0], handPt('carl', 'l', -38, 0.9)[1] - 6, 10) : '')} />
+      <R name="ray_clean" x={260} y={2060} h={1750} emotion="sad" eyes="half" seed={43} hold={VEST + (f < 30 ? hBadge(...handPt('ray', 'r', ra[0], ra[1]), 0) : '')} ra={ra} front="r" />
+      <R name="carl" x={820} y={2040} h={1750} emotion="neutral" eyes="half" face="smile" seed={44} tilt={-4}
+        {...carlFree([-38, 0.9], hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1) + (f >= 30 ? hBadge(handPt('carl', 'l', -38, 0.9)[0], handPt('carl', 'l', -38, 0.9)[1] - 6, 10) : ''))} />
     </Camera>);
   },
   /* снаружи: ворота, SMS Винса */
@@ -575,7 +734,7 @@ const PauseScene: React.FC<{d: number}> = ({d}) => {
       <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: '#fff', background: 'rgba(0,0,0,.55)', border: '6px solid #fff', borderRadius: 24, padding: '10px 40px', letterSpacing: 6}}>⏸ PAUSED</div>
     </div>
     <AbsoluteFill style={{transform: `translateY(${rise * 1100}px)`}}>
-      <R name={part === 'a' ? 'ray_shaved' : 'ray_shaved_coat'} {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'worried' : 'raised'} eyes={f < tap ? 'wide' : 'open'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
+      <R name={part === 'a' ? 'ray_clean' : 'ray_clean_coat'} {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'worried' : 'raised'} eyes={f < tap ? 'wide' : 'open'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
         ra={ra as RigProps['ra']} front="r" />
     </AbsoluteFill>
     <TapFinger at={tap} x={760} y={1150} />
@@ -592,12 +751,13 @@ type Cue = [number, string, number?];
 const SFX_A: Record<string, Cue[]> = {
   1: [[0, 'engine', 0.6], [0, 'wind', 0.3]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 3: [[0, 'creak', 0.3], [10, 'paper', 0.4]],
   4: [[0, 'paper', 0.5], [8, 'clink', 0.4]], 5: [[0, 'clink', 0.4], [40, 'clink', 0.35], [90, 'paper', 0.3], [150, 'clink', 0.35]], 6: [[6, 'pop', 0.5]],
-  7: [[0, 'water', 0.3]], 8: [[0, 'water', 0.4], [10, 'paper', 0.3]], 9: [[0, 'pop', 0.4]], 10: [[0, 'tick', 0.5]], 11: [[0, 'tick', 0.4], [0, 'wind', 0.2]],
+  7: [[0, 'water', 0.3]], '9b': [[0, 'water', 0.5], [50, 'pop', 0.4]], 8: [[0, 'water', 0.4], [10, 'paper', 0.3]], 9: [[0, 'pop', 0.4]], 10: [[0, 'tick', 0.5]], 11: [[0, 'tick', 0.4], [0, 'wind', 0.2]],
   12: [[0, 'keys', 0.6], [6, 'creak', 0.5]], 13: [[0, 'paper', 0.4], [60, 'whoosh', 0.2]], 14: [[0, 'heart', 0.5]],
   pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 const SFX_B: Record<string, Cue[]> = {
-  c: [[0, 'heart', 0.5]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 16: [[0, 'click', 0.5], [14, 'paper', 0.6], [32, 'pop', 0.5]],
+  c: [[0, 'heart', 0.5]], '23h': [[0, 'heart', 0.4]], '28a': [[0, 'creak', 0.3], [50, 'heart', 0.5]], '27a': [[0, 'creak', 0.4], [0, 'wind', 0.2]],
+  f1: [[0, 'whoosh', 0.5], [8, 'creak', 0.5], [0, 'drone', 0.4]], f2: [[0, 'forklift', 0.3], [48, 'beep', 0.4]], w0: [[0, 'wind', 0.35], [0, 'whoosh', 0.4]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 16: [[0, 'click', 0.5], [14, 'paper', 0.6], [32, 'pop', 0.5]],
   18: [[0, 'creak', 0.3]], 20: [[0, 'heart', 0.4]], 24: [[0, 'buzz', 0.5], [26, 'click', 0.3], [76, 'whoosh', 0.5]], 25: [[0, 'creak', 0.3]],
   26: [[0, 'pop', 0.2]], 27: [[0, 'creak', 0.3]], 28: [[0, 'wind', 0.3], [0, 'drone', 0.4]], 29: [[0, 'forklift', 0.3]], 30: [[0, 'hum', 0.3]],
   31: [[0, 'beep', 0.4]], 33: [[0, 'hum', 0.3]], 34: [[0, 'beep', 0.4], [60, 'heart', 0.5]], 35: [[24, 'click', 0.7]],
@@ -614,7 +774,7 @@ const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
   const tense = part === 'a' ? fromOf('12') : fromOf('28');
   const pauseFrom = data.shots.find((s) => s.shot === 'pause')?.from ?? T;
   const titleId = '2';
-  const night = part === 'a' ? ['1', '3', '4', '5', '6', '10', '11', '12', '13', '14', 'pause', 'end'] : ['c', '16', '17', '18', '19', '20', '21', '22', '23', '25', '36', 'pause', 'end'];
+  const night = part === 'a' ? ['1', '3', '4', '5', '6', '10', '11', '12', '13', '14', 'pause', 'end'] : ['c', '16', '17', '18', '19', '20', '21', '22', '23', '23h', '25', 'f1', 'f2', 'w0', '36', 'pause', 'end'];
   return (
     <PartCtx.Provider value={part}>
       <AbsoluteFill style={{background: '#000'}}>
