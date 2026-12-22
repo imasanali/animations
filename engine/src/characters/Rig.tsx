@@ -132,13 +132,20 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
   else mouth = mouthShape(face === 'closed' ? 'X' : face, mx, my, mw, r.lip);
 
   const eyeState = eyes === 'closed' ? 'closed' : autoBlink(f, seed, eyes);
-  const skin = `url(#${pre}-${r.skin})`;
+  // веко: тот же градиент кожи, но в координатах лица (иначе на маленькой фигуре виден «прямоугольник» другого тона)
+  const lidDef = useMemo(() => {
+    const m = r.svg.match(new RegExp(`<linearGradient id="${r.skin}"[^>]*>([\\s\\S]*?)</linearGradient>`));
+    return m ? `<defs><linearGradient id="${pre}-lid" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="154">${m[1]}</linearGradient></defs>` : '';
+  }, [r, pre]);
+  const skin = lidDef ? `url(#${pre}-lid)` : `url(#${pre}-${r.skin})`;
+  const ly = eyeState === 'closed' ? 1 : eyeState === 'half' ? 0.5 : 0;
+  const lash = r.lashes ? (ly === 1 ? `<g transform="translate(0 ${2 * r.eyes[0][1] + 1}) scale(1 -1)">${r.lashes}</g>` : `<g transform="translate(0 ${ly * 2 * r.eyes[0][3] * (emotion === 'sad' ? 0.95 : 0.8)})">${r.lashes}</g>`) : '';
   const ey = r.eyes[0][1];
   const breathe = idle ? Math.sin((f + seed * 17) / 22) * 0.006 * idle : 0;
   const sway = idle ? Math.sin((f + seed * 31) / 41) * 1.2 * idle : 0;
   let svg = base
     .replace('__MOUTH__', mouth)
-    .replace('__LIDS__', lids(eyeState, r.eyes, skin, emotion === 'sad') + (tears ? tearDrops(r.eyes, f) : ''))
+    .replace('__LIDS__', lidDef + lids(eyeState, r.eyes, skin, emotion === 'sad') + lash + (tears ? tearDrops(r.eyes, f) : ''))
     .replace('__BL__', browTf(emotion, 'l', ey))
     .replace('__BR__', browTf(emotion, 'r', ey))
     .replace('__HEAD__', `rotate(${tilt + sway} ${PIVOT[bn]?.[0] ?? 180} ${PIVOT[bn]?.[1] ?? 172})`);

@@ -12,7 +12,18 @@ for (const n of ['dana', 'dana_work', 'dana_coat']) {
   const i = r.svg.indexOf('__LIDS__');
   const head = r.svg.slice(0, i).replace(LASH, '');
   const k = head.lastIndexOf('</g>');
-  RIGS[n] = {...r, _lashfix: true, svg: head.slice(0, k) + lashes + head.slice(k) + r.svg.slice(i)};
+  RIGS[n] = {...r, _lashfix: true, lashes, svg: head + r.svg.slice(i)};
+}
+
+/* Ресницы остальных — тоже поверх век (иначе веко срезает их в моргании) */
+const LASH2 = /<path d="(?:M[\d.]+ [\d.]+ Q[\d.]+ [\d.]+ [\d.]+ [\d.]+ ?){2,3}" stroke="#262421" stroke-width="1\.[4-6]" \/>\s*/g;
+for (const n of ['lily', 'lily_pj', 'patterson', 'tasha']) {
+  const r = RIGS[n]; if (!r || r.lashes) continue;
+  const i = r.svg.indexOf('__LIDS__'); const head = r.svg.slice(0, i);
+  const found = head.match(LASH) ?? []; const found2 = head.match(LASH2) ?? [];
+  const all = [...found, ...found2]; if (!all.length) continue;
+  let h = head; for (const m of all) h = h.replace(m, '');
+  RIGS[n] = {...r, lashes: all.join('').replace(/\/>/g, ' fill="none" stroke-linecap="round"/>'), svg: h + r.svg.slice(i)};
 }
 
 /* Миссис Паттерсон в зимнем пальто (сливовое, длинные рукава, шарф) */
