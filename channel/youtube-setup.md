@@ -384,3 +384,91 @@ Should Dana get on that bus? 🚌 Team Dana or Team Ray 👇 (Part 1 is here: [�
 **Настройки загрузки:** как у части 1. Related video — Ep. 4 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
 
 **Расписание:** часть 2 через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК). Если у части 1 быстро набираются лайки, выпускай раньше: Рэй в ролике сам обещает «more likes, faster Part 2».
+
+## 7з. Пятая серия, часть 1 («The Mixer»)
+
+Файл: `ep05a_final.mp4` (1:27). Обложки: `series/01-broke-dad/thumbs/ep05a-thumb-v.png` (1080×1920) и `ep05a-thumb-h.png` (1280×720).
+
+**Title:**
+```
+He Fixed Her Mixer All Night… She Packed a Suitcase 💔 | Other Life Ep. 5 Part 1 #shorts
+```
+Запасной вариант:
+```
+Ex-Billionaire Spends His LAST $48 on His Wife's Old Mixer 🎀 | Other Life Ep. 5 #shorts
+```
+
+**Description:**
+```
+Grant died a billionaire and woke up as Ray: a broke drunk dad who once pawned his wife's stand mixer.
+
+Forty-eight bucks bought it back. In his other life, that was a rounding error. Tonight it's everything.
+
+A new cord. A dent hammered out. A card from the "art department": WORLD'S BEST BAKER. And one more thing Ray has to change… his face.
+
+1:30 AM. Dana comes home from her night shift at the diner. And she's packing a suitcase.
+
+Will she open it? 👇
+👍 More likes = faster Part 2.
+Missed Episode 4? Watch it first: [ссылка на Ep. 4 Part 2]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 5, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, stand mixer, pawn shop, redemption, glow up, shaving, christmas gift, dad and daughter, family drama, second chance, cartoon story, animated shorts, storytime
+```
+
+**Pinned comment:**
+```
+If you were Dana — open the gift or keep walking? 🎀 Comment OPEN or LEAVE 👇 Part 2 drops soon, like if you want it faster 👍
+```
+
+**Настройки загрузки:** как у серии 4 (Film & Animation, «не для детей», синтетический контент — No, плейлист Other Life). Related video — Ep. 4 Part 2. Под Ep. 4 Part 2 обнови закреплённый комментарий: «Episode 5 is out 👉 [ссылка]».
+
+## 7и. Пятая серия, часть 2
+
+Файл: `ep05b_final.mp4` (2:14). Обложки: `series/01-broke-dad/thumbs/ep05b-thumb-v.png` и `ep05b-thumb-h.png`.
+
+**Title:**
+```
+He Finally Won Her Back… Then His Boss FRAMED Him 😡 | Other Life Ep. 5 Part 2 #shorts
+```
+Запасной вариант:
+```
+The Tape Shows a Beard. He Shaved at Midnight. 🧔❌ | Other Life Ep. 5 Part 2 #shorts
+```
+
+**Description:**
+```
+A bow. A redeemed pawn ticket. Her mixer — shining. Dana finally understands: he wasn't pawning anything. He was buying it BACK.
+
+"Don't come. Not yet." The suitcase goes back in the closet.
+
+But last night at 2:14 AM, someone in Ray's vest loaded a pallet of TVs into a van — right in front of the camera. Carl has the tape. Ray loses his badge in front of the whole shift.
+
+There's just one problem with the tape: the guy on it has a beard. Ray shaved at midnight.
+
+3 days left. No job. Can he prove it? 👇
+👍 More likes = faster Episode 6.
+Missed Part 1? Watch it first: [ссылка на Ep. 5 Part 1]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 5 part 2, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, framed, fired, toxic boss, security camera, cctv, mystery, alibi, she stayed, redemption, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+Who's the bearded guy on the tape? 🧔 Drop your theory 👇 (Part 1 is here: [ссылка])
+```
+
+**Настройки загрузки:** как у части 1. Related video — Ep. 5 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
+
+**Расписание:** часть 2 через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК).
