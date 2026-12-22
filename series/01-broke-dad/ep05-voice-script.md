@@ -8,10 +8,10 @@
 
 | Файл | Реплика | Как играть |
 |---|---|---|
-| `01_ray_thought.wav` | Forty-eight bucks. For Grant — a rounding error. For Ray... maybe the first good thing he's done in years. | Тепло, с лёгкой иронией; конец — тихо |
+| `01_ray_thought.wav` | Forty-eight bucks. In my other life — the billionaire one — that was a rounding error. For Ray... maybe the first good thing he's done in years. | Тепло, с лёгкой иронией; конец — тихо |
 | `03_ray.wav` | Top secret. Art department only. | Заговорщицки, шёпотом, подыгрывает Лили |
 | `04_ray_thought.wav` | Months on a shelf in a pawn shop. ...It looks like I feel. | Устало, с горькой усмешкой |
-| `05_ray_thought.wav` | Grant sent gifts through an assistant and a corporate card. He never wrapped a single one himself. ...Not once. | Задумчиво; «Not once» — с удивлением к себе |
+| `05_ray_thought.wav` | When I was a billionaire, I sent gifts through an assistant and a corporate card. I never wrapped a single one myself. ...Not once. | Задумчиво; «Not once» — с удивлением к себе |
 | `07_ray_thought.wav` | She flinches every time she sees this face. ...So let's change the face. | Сначала тяжело, после паузы — решительно |
 | `09_ray_thought.wav` | Huh. ...There you are, Ray. | Удивлённо, почти нежно |
 | `19_ray.wav` | The whisk was missing. Earl found one in the back. | Неловко, будто оправдывается за мелочь |
