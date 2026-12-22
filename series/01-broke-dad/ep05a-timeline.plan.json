@@ -1,0 +1,191 @@
+{
+ "episode": "ep05a",
+ "audio_dir": "audio/ep05a",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 1,
+   "items": [
+    {
+     "pause": 1.0
+    },
+    "01_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "заставка Part 1"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 3,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "03_lily",
+    {
+     "pause": 0.25
+    },
+    "03_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "04_lily",
+    {
+     "pause": 0.25
+    },
+    "04_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "05_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "items": [
+    {
+     "pause": 2.6,
+     "why": "миксер сияет, Рэй уносит Лили"
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 7,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "07_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "items": [
+    {
+     "pause": 2.6,
+     "why": "бритьё"
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 9,
+   "items": [
+    {
+     "pause": 0.9
+    },
+    "09_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "items": [
+    {
+     "pause": 2.6,
+     "why": "миксер на столе, 12:40"
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 11,
+   "items": [
+    {
+     "pause": 1.8,
+     "why": "1:20, Рэй уснул"
+    }
+   ],
+   "min": 1.8
+  },
+  {
+   "shot": 12,
+   "items": [
+    {
+     "pause": 2.4,
+     "why": "01:30 Дана входит"
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 13,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "13_dana_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "items": [
+    {
+     "pause": 2.4,
+     "why": "чемодан мимо кухни"
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": "pause",
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "90a_ray",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 3.6,
+     "why": "финальная карточка"
+    }
+   ],
+   "min": 3.6
+  }
+ ]
+}

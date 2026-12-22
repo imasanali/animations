@@ -1,0 +1,297 @@
+{
+ "episode": "ep05b",
+ "audio_dir": "audio/ep05b",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": "c",
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "повтор: Дана у кухни"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 2.2,
+     "why": "заставка Part 2"
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 16,
+   "items": [
+    {
+     "pause": 3.2,
+     "why": "бант, открытка, миксер"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 17,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "17_dana_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "items": [
+    {
+     "pause": 1.0
+    },
+    "18_dana",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "19_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "20_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "21_dana",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "22_ray",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "23_dana",
+    {
+     "pause": 0.25
+    },
+    "23_ray",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "items": [
+    {
+     "pause": 3.2,
+     "why": "SMS маме"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 25,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "25_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "items": [
+    {
+     "pause": 2.8,
+     "why": "Лили у рисунка"
+    }
+   ],
+   "min": 2.8
+  },
+  {
+   "shot": 27,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "27_patterson",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 28,
+   "items": [
+    {
+     "pause": 0.9
+    },
+    "28_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "29_mitch",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "30_carl",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "31_carl",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "32_mitch",
+    {
+     "pause": 0.25
+    },
+    "32_carl",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 33,
+   "items": [
+    {
+     "pause": 1.2,
+     "why": "Митч отступает"
+    }
+   ],
+   "min": 1.2
+  },
+  {
+   "shot": 34,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "34_ray_thought",
+    {
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "shot": 35,
+   "items": [
+    {
+     "pause": 1.6,
+     "why": "бейдж"
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "shot": 36,
+   "items": [
+    {
+     "pause": 3.0,
+     "why": "ворота, SMS Винса"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": "pause",
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "90_ray",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 3.6,
+     "why": "финальная карточка"
+    }
+   ],
+   "min": 3.6
+  }
+ ]
+}

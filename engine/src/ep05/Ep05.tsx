@@ -1,0 +1,646 @@
+import React, {createContext, useContext} from 'react';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, Easing, Freeze, spring} from 'remotion';
+import dataA from '../data/ep05a.json';
+import dataB from '../data/ep05b.json';
+import '../ep03/coat';
+import '../ep04/rigfix';
+import './rig5';
+import {Rig, Talk, RigProps} from '../characters/Rig';
+import {Camera, Grade, YELLOW, FONT} from '../lib/ui';
+import {tween, rand} from '../lib/anim';
+import {BG, Bathroom, MirrorFrame, Kitchen} from '../ep01/sets';
+import {Thought, Subs, TitleCard, EndCard, Sparkles} from '../ep01/overlays';
+import {S, Night, Dawn, Warehouse, VestOn} from '../ep02/sets';
+import {svgStr, handPt, hBunny, hPen, Hallway, OutsideNight, BedroomWall, Wardrobe, NeighborWall, NeighborWindowFrame, WIN, WarehouseExt} from '../ep02/props2';
+import {Seg, Clip, Badge} from '../ep02/Ep02';
+import {StreetDay, Flurry, FrostWindow, NightYard} from '../ep03/props3';
+import {Garage, Workbench, BusStop, Bus, MixerBox, hMixerBox, FrostDigit, NightYardLeaving} from '../ep04/props4';
+import {Mixer, LilyCard, TicketRedeemed, WallClock, Suitcase, PhoneChat, TabletCCTV, hTablet, hBadge, foam, hRazor} from './props5';
+
+/* ===================================== ДАННЫЕ ===================================== */
+type Line = {line: string; shot: number | string; start: number; end: number; missing: boolean; text: string; visemes: [number, string][]; words: number[]};
+type ShotD = {shot: number | string; start: number; end: number; from: number; frames: number};
+type Data = {duration: number; shots: ShotD[]; lines: Line[]};
+const FPS = 30;
+const PARTS: Record<'a' | 'b', {data: Data; pub: string}> = {
+  a: {data: dataA as unknown as Data, pub: 'ep05a'},
+  b: {data: dataB as unknown as Data, pub: 'ep05b'},
+};
+export const EP05A_FRAMES = Math.round(dataA.duration * FPS);
+export const EP05B_FRAMES = Math.round(dataB.duration * FPS);
+const PartCtx = createContext<'a' | 'b'>('a');
+
+type L = {name: string; from: number; to: number; text: string; words: number[]; visemes: [number, string][]; thought: boolean; missing: boolean};
+const useLines = (n: number | string): L[] => {
+  const {data} = PARTS[useContext(PartCtx)];
+  const s = data.shots.find((x) => String(x.shot) === String(n))!;
+  return data.lines.filter((l) => String(l.shot) === String(n)).map((l) => ({
+    name: l.line, from: Math.round(l.start * FPS) - s.from, to: Math.round(l.end * FPS) - s.from, text: l.text,
+    words: l.words, visemes: l.visemes, thought: l.line.endsWith('_thought'), missing: l.missing,
+  }));
+};
+const talk = (l?: L): Talk => (l && !l.thought && !l.missing ? {from: l.from, visemes: l.visemes} : null);
+const wf = (l: L | undefined, k: number) => (l ? Math.round(l.from + (l.words[Math.min(k, l.words.length - 1)] ?? 0) * FPS) : 0);
+const wordIdx = (l: L | undefined, re: RegExp, last = false) => {
+  if (!l) return 0; const t = l.text.split(/\s+/).filter((x) => x !== '—');
+  const ix = t.map((x, i) => (re.test(x) ? i : -1)).filter((i) => i >= 0);
+  return ix.length ? (last ? ix[ix.length - 1] : ix[0]) : 0;
+};
+const ww = (l: L | undefined, re: RegExp) => wf(l, wordIdx(l, re));
+
+/* ===================================== ХЕЛПЕРЫ ===================================== */
+const FACE_Y: Record<string, number> = {lily: 287};
+type P = {x: number; y: number; h: number};
+const at = (name: string, cx: number, cy: number, h: number): P => ({x: cx, y: cy + (h * (490 - (FACE_Y[name.split('_')[0]] ?? 110))) / 520, h});
+const lin = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+const easeOut = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+const walkAt = (f: number, f0: number, f1: number, x0: number, x1: number, h: number, stride = 0.42) => {
+  const x = lin(f, f0, f1, x0, x1);
+  return {x, walk: f > f0 && f < f1 ? Math.abs(x - x0) / (stride * h) : undefined};
+};
+const O = '#262421';
+const R: React.FC<RigProps> = (p) => <Rig {...p} />;
+const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
+const LILY_BUNNY = hBunny(180, 420, 0.26);
+const RAISE: {la: [number, number, boolean]; ra: [number, number, boolean]} = {la: [158, 1, true], ra: [-162, 1, true]};
+const VEST = svgStr(<VestOn />);
+
+const Words: React.FC<{ls: (L | undefined)[]; bubble?: {x?: number; y?: number; tail?: [number, number]}; subsY?: number}> = ({ls, bubble, subsY}) => (
+  <>{ls.filter((l): l is L => !!l && !l.missing).map((l) => l.thought
+    ? <ChainThought key={l.name} l={l} {...bubble} />
+    : <Subs key={l.name} text={l.text} from={l.from} to={l.to} words={l.words} y={subsY} />)}</>
+);
+const ChainThought: React.FC<{l: L; x?: number; y?: number; tail?: [number, number]}> = ({l, x, y = 340, tail}) => {
+  const toks = l.text.replace(/—/g, ' — ').split(/\s+/).filter(Boolean);
+  const parts: {text: string; i0: number}[] = []; let cur: number[] = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const n = cur.length; let m = Math.ceil(n / 2);
+    const commas = cur.map((ti, k) => (/[,—]$/.test(toks[ti]) || toks[ti] === '—' ? k + 1 : -1)).filter((k) => k > 2 && k < n - 2);
+    if (commas.length) m = commas.reduce((a, b) => (Math.abs(b - n / 2) < Math.abs(a - n / 2) ? b : a));
+    const halves = n > 9 ? [cur.slice(0, m), cur.slice(m)] : [cur];
+    halves.forEach((h) => parts.push({text: h.map((i) => toks[i]).join(' '), i0: h[0]}));
+    cur = [];
+  };
+  toks.forEach((t, i) => { cur.push(i); if (/[.?!]$/.test(t)) flush(); });
+  flush();
+  const wIdx = (ti: number) => toks.slice(0, ti).filter((t) => t !== '—').length;
+  const st = (ti: number) => Math.round(l.from + (l.words[wIdx(ti)] ?? l.words[l.words.length - 1] ?? 0) * FPS);
+  return (<>{parts.map((p, j) => {
+    const a = st(p.i0) - 2; const b = j + 1 < parts.length ? st(parts[j + 1].i0) - 9 : l.to + 6;
+    return <Thought key={j} text={p.text.replace(/^—\s*/, '')} from={a} to={b} x={x} y={y} tail={tail} />;
+  })}</>);
+};
+const Plaque: React.FC<{text: string}> = ({text}) => {
+  const f = useCurrentFrame(); const k = tween(f, 22, 32, 0, 1); const b = Math.sin(f / 4) * 8;
+  return (
+    <div style={{marginTop: 70, transform: `scale(${k})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{background: YELLOW, color: '#111', fontSize: 52, padding: '12px 34px', borderRadius: 20, border: '7px solid #000', boxShadow: '0 8px 0 rgba(0,0,0,.45)'}}>{text}</div>
+      <div style={{fontSize: 120, marginTop: 20, transform: `translateY(${b}px)`}}>⬇️</div>
+    </div>
+  );
+};
+const Tears: React.FC<{x: number; y: number; f: number; gap?: number}> = ({x, y, f, gap = 150}) => (
+  <S>{[0, 1].map((i) => { const t = ((f + i * 22) % 44) / 44; return <path key={i} transform={`translate(${x + i * gap},${y + t * 160})`} opacity={1 - t} d="M0 -22 Q16 0 0 16 Q-16 0 0 -22 Z" fill="#bfe6ff" stroke={O} strokeWidth="4" />; })}</S>
+);
+const DEBT = (n: string, days: number, extra?: string) => <>{n} · <span style={{color: '#c23b3b'}}>{days} DAYS LEFT</span>{extra ? <> · <span style={{color: '#c23b3b'}}>{extra}</span></> : null}</>;
+/** стол на переднем плане (кухня) */
+const TableFront: React.FC<{y?: number; x0?: number; x1?: number}> = ({y = 1500, x0 = -40, x1 = 1120}) => (
+  <S><rect x={x0} y={y} width={x1 - x0} height="60" fill="#a7825a" stroke={O} strokeWidth="8" /><rect x={x0} y={y + 60} width={x1 - x0} height="400" fill="#6f5a45" /></S>
+);
+const KitchenNight: React.FC<{blur?: number; dark?: number}> = ({blur = 3, dark = 0.55}) => (<><BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={dark} /></>);
+const Lamp: React.FC<{x: number; y: number; a?: number}> = ({x, y, a = 0.35}) => (
+  <AbsoluteFill style={{background: `radial-gradient(circle at ${x}px ${y}px, rgba(255,214,140,${a}) 0%, rgba(255,214,140,0) 45%)`, mixBlendMode: 'screen'}} />
+);
+
+/* ===================================== ОБЩИЕ СЦЕНЫ ===================================== */
+/** стол на кухне: миксер с бантом, открытка, квитанция */
+const TableGift: React.FC<{x?: number; y?: number; s?: number; bow?: number; card?: number}> = ({x = 420, y = 1500, s = 0.62, bow = 1, card = 1}) => (
+  <S>
+    <Mixer x={x} y={y} s={s} clean={1} bow={bow} />
+    {card ? <LilyCard x={x + 300 * s} y={y - 20 * s} s={0.45 * s * 1.6} rot={-10} /> : null}
+    <TicketRedeemed x={x - 330 * s} y={y - 20 * s} s={0.55 * s * 1.6} rot={8} />
+  </S>
+);
+/** Дана с чемоданом останавливается у кухни; Рэй спит за столом */
+const DanaFindsBow: React.FC<{d: number}> = ({d}) => {
+  const f = useCurrentFrame(); const w = walkAt(f, 0, Math.min(40, d - 10), 1180, 720, 1800, 0.36);
+  const ra: [number, number] = [-24, 0.95];
+  return (<Camera dur={d} zoom={[1, 1.06]} origin="45% 70%">
+    <KitchenNight dark={0.65} />
+    <R name="ray_shaved" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={11} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
+    <TableFront y={1460} x0={-40} x1={760} />
+    <TableGift x={430} y={1460} s={0.55} />
+    <Lamp x={430} y={1250} a={0.18} />
+    <R name="dana_coat" x={w.x} y={2040} h={1800} walk={w.walk} emotion="sad" eyes={f > 44 ? 'wide' : 'half'} face={f > 44 ? 'shock' : 'rest'} seed={12} tilt={f > 44 ? -6 : 0}
+      ra={ra} front="r" hold={''} />
+    <S><Suitcase x={w.x + 250} y={2000} s={0.75} handle={1} /></S>
+  </Camera>);
+};
+
+/* ================================ ЧАСТЬ 1 ================================ */
+type SP = {d: number};
+const SHOT_A: Record<string, React.FC<SP>> = {
+  /* автобус уезжает, Рэй идёт с коробкой */
+  1: ({d}) => {
+    const [l] = useLines(1); const f = useCurrentFrame();
+    const bx = lin(f, 0, 70, 760, -900); const w = walkAt(f, 30, d - 20, 1250, 560, 1500, 0.4);
+    return (<><Camera dur={d} zoom={[1, 1.08]} origin="50% 70%">
+      <BG><BusStop /></BG><Night a={0.45} />
+      <R name="ray_coat" x={w.x} y={2000} h={1500} walk={w.walk} emotion="raised" face="smile" eyes="half" seed={1} la={[-35, 0.85]} ra={[35, 0.85]} over front hold={hMixerBox(180, 300, 0.3)} />
+      <S><Bus x={bx} y={1960} s={1.3} /></S>
+      <Flurry a={0.3} />
+    </Camera><Words ls={[l]} /></>);
+  },
+  2: ({d}) => <TitleCard d={d} label="EPISODE 5 · PART 1"><Plaque text="Missed Episode 4? ▶ Watch it first" /></TitleCard>,
+  /* «What's in the box?» */
+  3: ({d}) => {
+    const [ll, lr] = useLines(3); const f = useCurrentFrame(); const peek = easeOut(f, 0, 14, 1200, 900);
+    return (<><Camera dur={d} zoom={[1, 1.05]}>
+      <KitchenNight dark={0.35} />
+      <R name="lily_pj" {...at('lily', peek, 1000, 1350)} talk={talk(ll)} emotion="raised" eyes="wide" seed={3} tilt={-10} {...LILY_HANDS} hold={LILY_BUNNY} />
+      <R name="ray_coat" x={300} y={2060} h={1800} talk={talk(lr)} emotion="raised" eyes="half" face={lr && f > lr.to ? 'smile' : 'rest'} seed={4} tilt={6} />
+      <TableFront y={1560} />
+      <S><MixerBox x={560} y={1570} s={0.85} /></S>
+      <Lamp x={560} y={1300} a={0.2} />
+    </Camera><Words ls={[ll, lr]} subsY={1450} /></>);
+  },
+  /* грязный миксер */
+  4: ({d}) => {
+    const [ll, lt] = useLines(4); const f = useCurrentFrame();
+    return (<><Camera dur={d} zoom={[1.02, 1.1]} origin="50% 70%">
+      <KitchenNight dark={0.35} />
+      <R name="ray_coat" x={220} y={2060} h={1800} emotion="sad" eyes="half" seed={5} tilt={8} />
+      <R name="lily_pj" x={910} y={1960} h={1150} talk={talk(ll)} emotion="worried" eyes="open" seed={6} tilt={8} {...LILY_HANDS} hold={LILY_BUNNY} />
+      <TableFront y={1560} x1={740} />
+      <S><Mixer x={440} y={1565} s={0.9} clean={0} whisk={false} /></S>
+      <Lamp x={520} y={1300} a={0.15} />
+    </Camera><Words ls={[ll, lt]} subsY={1450} /></>);
+  },
+  /* гараж ночью: ремонт, Лили рисует открытку */
+  5: ({d}) => {
+    const [l] = useLines(5); const f = useCurrentFrame(); const c = lin(f, 10, d - 30, 0, 1);
+    const ra: [number, number] = [-28 + Math.sin(f / 3) * 10, 0.95];
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG blur={3}><Garage evening /></BG>
+      <R name="ray" x={250} y={2000} h={1600} emotion="neutral" eyes="half" seed={7} tilt={6} ra={ra} front="r" />
+      <R name="lily_pj" x={900} y={1780} h={1050} emotion="raised" eyes="half" face="smile" seed={8} tilt={10} la={[-30, 0.8]} ra={[30 + Math.sin(f / 2) * 6, 0.8]} over front hold={hPen(...handPt('lily', 'r', 30, 0.8), 30)} />
+      <Workbench y={1560} />
+      <S><Mixer x={520} y={1560} s={0.7} clean={c} whisk={c > 0.5} /><LilyCard x={880} y={1530} s={0.42} rot={-6} /></S>
+    </Camera><Words ls={[l]} /></>);
+  },
+  /* миксер сияет, Лили уснула */
+  6: ({d}) => {
+    const f = useCurrentFrame();
+    return (<Camera dur={d} zoom={[1, 1.08]} origin="50% 75%">
+      <BG blur={3}><Garage evening /></BG>
+      <R name="lily_pj" x={880} y={1790} h={1050} emotion="neutral" eyes="closed" face="rest" seed={9} tilt={28} idle={0.3} {...LILY_HANDS} />
+      <Workbench y={1560} />
+      <S><Mixer x={480} y={1560} s={0.7} clean={1} bow={easeOut(f, 6, 18, 0, 1)} /><LilyCard x={850} y={1530} s={0.42} rot={-6} /></S>
+      <Sparkles x={480} y={1400} r={220} n={8} />
+    </Camera>);
+  },
+  /* зеркало: то самое лицо */
+  7: ({d}) => {
+    const [l] = useLines(7);
+    return (<><Camera dur={d} zoom={[1, 1.08]}>
+      <BG blur={6}><Bathroom /></BG>
+      <MirrorFrame><BG blur={8}><Bathroom /></BG><R name="ray" {...at('ray', 540, 760, 2900)} emotion="sad" eyes="half" seed={13} idle={0.3} /></MirrorFrame>
+    </Camera><Words ls={[l]} bubble={{y: 1480}} /></>);
+  },
+  /* бритьё */
+  8: ({d}) => {
+    const f = useCurrentFrame(); const p = lin(f, 6, d - 6, 0, 1);
+    const x0 = 143 + p * 76, y0 = 128 + Math.sin(p * Math.PI) * 18;
+    return (<Camera dur={d} zoom={[1.08, 1.12]}>
+      <BG blur={6}><Bathroom /></BG>
+      <MirrorFrame><BG blur={8}><Bathroom /></BG>
+        <R name="ray_shaved" {...at('ray', 540, 760, 2900)} emotion="neutral" eyes="half" seed={14} idle={0} tilt={0} hold={foam(p) + hRazor(x0, y0, -70)} />
+      </MirrorFrame>
+    </Camera>);
+  },
+  /* «There you are, Ray» */
+  9: ({d}) => {
+    const [l] = useLines(9);
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG blur={6}><Bathroom /></BG>
+      <MirrorFrame><BG blur={8}><Bathroom /></BG><R name="ray_shaved" {...at('ray', 540, 760, 2900)} emotion="raised" eyes="open" face="smile" seed={15} tilt={-4} /></MirrorFrame>
+      <Sparkles x={540} y={820} r={420} n={10} />
+    </Camera><Words ls={[l]} bubble={{y: 1480}} /></>);
+  },
+  /* полночь: подарок на столе */
+  10: ({d}) => {
+    const f = useCurrentFrame();
+    return (<Camera dur={d} zoom={[1, 1.05]} origin="50% 70%">
+      <KitchenNight dark={0.5} />
+      <S><WallClock x={870} y={260} s={0.9} h={0} m={40 + f / 30} /></S>
+      <R name="ray_shaved" x={250} y={2000} h={1650} emotion="raised" eyes="open" face="smile" seed={16} tilt={4} />
+      <TableFront y={1460} x0={-40} x1={1120} />
+      <TableGift x={560} y={1460} s={0.6} />
+      <Lamp x={560} y={1250} a={0.3} />
+    </Camera>);
+  },
+  /* 1:20 — уснул */
+  11: ({d}) => (
+    <Camera dur={d} zoom={[1.04, 1.08]} origin="50% 70%">
+      <KitchenNight dark={0.7} />
+      <S><WallClock x={870} y={260} s={0.9} h={1} m={20} /></S>
+      <R name="ray_shaved" x={250} y={2000} h={1650} emotion="neutral" eyes="closed" face="rest" seed={17} tilt={24} idle={0.4} la={[-40, 0.7]} ra={[40, 0.7]} over />
+      <TableFront y={1460} />
+      <TableGift x={560} y={1460} s={0.6} />
+      <Lamp x={560} y={1250} a={0.12} />
+    </Camera>
+  ),
+  /* 01:30 — Дана приходит */
+  12: ({d}) => {
+    const f = useCurrentFrame(); const w = walkAt(f, 16, d, 900, 560, 1900, 0.36);
+    return (<Camera dur={d} zoom={[1, 1.05]}>
+      <BG><Hallway /></BG>
+      <S><rect x="760" y="420" width="280" height="1060" fill="#0e1424" stroke={O} strokeWidth="10" /><g opacity={lin(f, 0, 14, 0, 1)}><rect x="770" y="430" width="260" height="1040" fill="#1a2440" /></g></S>
+      <Night a={0.6} />
+      <R name="dana_coat" x={w.x} y={2040} h={1900} walk={w.walk} emotion="sad" eyes="half" face="frown" seed={18} tilt={-4} />
+      <Tears x={w.x - 80} y={760} f={f} gap={120} />
+    </Camera>);
+  },
+  /* Дана пакует чемодан */
+  13: ({d}) => {
+    const [l] = useLines(13); const f = useCurrentFrame(); const ra: [number, number] = [-25 + Math.sin(f / 5) * 8, 1];
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG blur={2}><BedroomWall /><Wardrobe open={1} vest={false} x={600} /></BG><Night a={0.55} />
+      <R name="dana_coat" x={420} y={2040} h={1800} emotion="sad" eyes="half" face="frown" seed={19} tilt={8} ra={ra} front="r" />
+      <S><Suitcase x={760} y={1990} s={0.9} handle={0} /></S>
+    </Camera><Words ls={[l]} /></>);
+  },
+  14: ({d}) => <DanaFindsBow d={d} />,
+  pause: ({d}) => <PauseScene d={d} />,
+  end: ({d}) => (<>
+    <Freeze frame={60}><DanaFindsBow d={120} /></Freeze>
+    <EndCard from={0} next={5} like nextLabel="PART 2" question={<>Will she <span style={{color: YELLOW}}>open it?</span> 👇</>} />
+  </>),
+};
+
+/* ================================ ЧАСТЬ 2 ================================ */
+/** закрытый склад снаружи, ворота закрываются, Рэй уходит */
+const GateOut: React.FC<{d: number; f0?: number}> = ({d}) => {
+  const f = useCurrentFrame(); const g = lin(f, 0, 40, 0, 1); const w = walkAt(f, 4, d, 560, 300, 900, 0.4);
+  return (<Camera dur={d} zoom={[1, 1.05]}>
+    <BG><WarehouseExt /></BG>
+    <R name="ray_shaved_coat" x={w.x} y={1780} h={900} walk={w.walk} flip emotion="sad" eyes="half" seed={60} />
+    <S>{Array.from({length: 9}).map((_, i) => <rect key={i} x={1080 - g * 640 + i * 70} y="1080" width="14" height="720" fill="#9aa3ad" stroke={O} strokeWidth="4" />)}
+      <rect x={1080 - g * 640} y="1100" width="640" height="16" fill="#9aa3ad" stroke={O} strokeWidth="4" /><rect x={1080 - g * 640} y="1500" width="640" height="16" fill="#9aa3ad" stroke={O} strokeWidth="4" /></S>
+    <Flurry a={0.4} />
+  </Camera>);
+};
+const SHOT_B: Record<string, React.FC<SP>> = {
+  c: ({d}) => <Freeze frame={56}><DanaFindsBow d={120} /></Freeze>,
+  2: ({d}) => <TitleCard d={d} label="EPISODE 5 · PART 2"><Plaque text="Missed Part 1? ▶ Watch it first" /></TitleCard>,
+  /* бант, открытка, миксер */
+  16: ({d}) => {
+    const f = useCurrentFrame(); const bow = lin(f, 14, 34, 1, 0); const light = lin(f, 0, 6, 0, 1);
+    return (<Camera dur={d} zoom={[1, 1.12]} origin="50% 60%">
+      <KitchenNight blur={8} dark={0.6 - light * 0.3} />
+      <TableFront y={1500} />
+      <S><Mixer x={540} y={1500} s={1.25} clean={1} bow={bow} /><TicketRedeemed x={210} y={1640} s={0.7} rot={8} />
+        <LilyCard x={lin(f, 34, 50, 820, 860)} y={lin(f, 34, 50, 1600, 1560)} s={0.55} rot={lin(f, 34, 50, -6, 6)} /></S>
+      <Lamp x={540} y={1100} a={0.4 * light} />
+      {f > 30 ? <Sparkles x={540} y={1200} r={380} n={10} /> : null}
+    </Camera>);
+  },
+  /* Дана: «He was buying it BACK» */
+  17: ({d}) => {
+    const [l] = useLines(17); const f = useCurrentFrame(); const back = ww(l, /^BACK/i);
+    const ra: [number, number] = [152, 0.62];
+    return (<><Camera dur={d} zoom={[1, 1.1]}>
+      <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.3} />
+      <R name="dana_coat" {...at('dana', 540, 820, 3000)} emotion={f < back ? 'raised' : 'sad'} eyes={f < back ? 'wide' : 'open'} face={f < back ? 'shock' : 'frown'} seed={20} tilt={-4} ra={f > 20 ? ra : undefined} over={f > 20 ? 'r' : undefined} front={f > 20 ? 'r' : undefined} />
+      {f > back - 10 ? <Tears x={455} y={860} f={f} gap={170} /> : null}
+    </Camera><Words ls={[l]} bubble={{y: 1480}} /></>);
+  },
+  /* Рэй поднимает голову — бритый */
+  18: ({d}) => {
+    const [l] = useLines(18); const f = useCurrentFrame(); const up = easeOut(f, 4, 20, 24, 0);
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <KitchenNight blur={4} dark={0.3} /><Lamp x={420} y={1100} a={0.3} />
+      <R name="ray_shaved" x={280} y={2000} h={1700} emotion="raised" eyes={up > 10 ? 'closed' : 'open'} seed={21} tilt={up} la={[-40, 0.7]} ra={[40, 0.7]} over />
+      <TableFront y={1460} x0={-40} x1={640} />
+      <TableGift x={360} y={1460} s={0.5} bow={0} />
+      <R name="dana_coat" x={840} y={2040} h={1800} talk={talk(l)} emotion="raised" eyes="wide" face="shock" seed={22} tilt={-6} />
+    </Camera><Words ls={[l]} subsY={1400} /></>);
+  },
+  /* «The whisk was missing» */
+  19: ({d}) => {
+    const [l] = useLines(19); const f = useCurrentFrame();
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.25} />
+      <R name="ray_shaved" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="open" seed={23} tilt={-6 + Math.sin(f / 10) * 2} ra={[148 + Math.sin(f / 4) * 5, 0.55]} over="r" front="r" />
+    </Camera><Words ls={[l]} subsY={1500} /></>);
+  },
+  /* чемодан */
+  20: ({d}) => {
+    const [l] = useLines(20);
+    return (<><Camera dur={d} zoom={[1, 1.25]} origin="70% 80%">
+      <KitchenNight blur={3} dark={0.35} />
+      <R name="dana_coat" x={560} y={2060} h={1900} emotion="sad" eyes="half" seed={24} tilt={-4} />
+      <S><Suitcase x={880} y={2010} s={1} handle={1} /></S>
+    </Camera><Words ls={[l]} /></>);
+  },
+  /* «Why?» */
+  21: ({d}) => {
+    const [l] = useLines(21); const f = useCurrentFrame();
+    return (<><Camera dur={d} zoom={[1.04, 1.08]}>
+      <KitchenNight blur={8} dark={0.3} />
+      <R name="dana_coat" {...at('dana', 540, 820, 3000)} talk={talk(l)} emotion="sad" eyes="open" seed={25} tilt={4} />
+      <Tears x={455} y={860} f={f} gap={170} />
+    </Camera><Words ls={[l]} subsY={1500} /></>);
+  },
+  /* «Because you're a champion» */
+  22: ({d}) => {
+    const [l] = useLines(22);
+    return (<><Camera dur={d} zoom={[1, 1.08]}>
+      <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.2} />
+      <R name="ray_shaved" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="sad" eyes="open" seed={26} tilt={3} />
+    </Camera><Words ls={[l]} subsY={1500} /></>);
+  },
+  /* «You shaved» / «Figured I'd stop scaring people» */
+  23: ({d}) => {
+    const [ld, lr] = useLines(23); const f = useCurrentFrame();
+    const la: [number, number] = [lin(f, 0, 14, 0, 30), 1];
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <KitchenNight blur={4} dark={0.25} /><Lamp x={540} y={1100} a={0.3} />
+      <R name="ray_shaved" x={230} y={2040} h={1800} talk={talk(lr)} emotion="raised" eyes="open" face={lr && f > lr.from ? 'smile' : 'rest'} seed={27} tilt={5} />
+      <R name="dana_coat" x={820} y={2040} h={1800} talk={talk(ld)} emotion="sad" eyes="open" face="smile" seed={28} tilt={-6} la={la} over="l" />
+      <TableFront y={1560} x0={300} x1={760} />
+      <S><Mixer x={540} y={1560} s={0.6} clean={1} /></S>
+      <Tears x={740} y={860} f={f} gap={110} />
+    </Camera><Words ls={[ld, lr]} subsY={1450} /></>);
+  },
+  /* SMS маме */
+  24: ({d}) => (
+    <Camera dur={d} zoom={[1, 1.04]}>
+      <AbsoluteFill style={{background: '#2b241e'}} />
+      <PhoneChat title="Mom ❤️" msgs={[{text: 'Leaving at 6 to\nget you two 🚗❤️', at: 4}, {me: true, text: "Don't come. Not yet.", at: 76}]} typing={useCurrentFrame() < 76 ? "Don't come. Not yet." : undefined} typedFrom={26} />
+    </Camera>
+  ),
+  /* Дана катит чемодан обратно */
+  25: ({d}) => {
+    const [l] = useLines(25); const f = useCurrentFrame(); const w = walkAt(f, 0, d - 20, 640, 1250, 1800, 0.36);
+    return (<><Camera dur={d} zoom={[1, 1.05]}>
+      <KitchenNight blur={3} dark={0.3} />
+      <R name="ray_shaved" x={250} y={2040} h={1800} emotion="raised" eyes="half" face="smile" seed={29} tilt={6} />
+      <R name="dana_coat" x={w.x} y={2040} h={1800} walk={w.walk} emotion="neutral" eyes="half" face="smile" seed={30} />
+      <S><Suitcase x={w.x + 280} y={2000} s={0.85} handle={1} /></S>
+    </Camera><Words ls={[l]} /></>);
+  },
+  /* утро: Лили у рисунка «My Hero» */
+  26: ({d}) => {
+    const f = useCurrentFrame(); const up = lin(f, 6, 26, 0, 1) * lin(f, 54, 70, 1, 0);
+    const ra: [number, number, boolean] = [-150 * up - 20 * (1 - up), 1, up > 0.5];
+    return (<Camera dur={d} zoom={[1.15, 1.25]} origin="70% 55%">
+      <BG blur={1}><Kitchen table={false} fridgeArt="crossed" /></BG><Dawn />
+      <R name="lily_pj" x={700} y={1900} h={1300} emotion="worried" eyes="open" seed={31} tilt={-6} ra={ra} over="r" hold={up > 0.3 ? hPen(...handPt('lily', 'r', -150, 1), 160) : ''} />
+    </Camera>);
+  },
+  /* Паттерсон в окне */
+  27: ({d}) => {
+    const [l] = useLines(27); const f = useCurrentFrame(); const oh = ww(l, /^Oh/);
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG><NeighborWall /></BG>
+      <Clip c={`inset(${WIN.y}px ${1080 - WIN.x - WIN.w}px ${1920 - WIN.y - WIN.h}px ${WIN.x}px)`}>
+        <AbsoluteFill style={{background: '#ffe0a0'}} />
+        <R name="patterson" {...at('patterson', 540, 790, 900)} talk={talk(l)} emotion={f < oh ? 'raised' : 'neutral'} eyes={f < oh ? 'wide' : 'half'} face={f < oh ? 'smile' : 'frown'} seed={32} tilt={f < oh ? 6 : -4}
+          la={f < oh ? [-150, 0.8] : 0} ra={f < oh ? [150, 0.8] : 0} over={f < oh} />
+      </Clip>
+      <S><NeighborWindowFrame /></S>
+      <Flurry a={0.3} />
+    </Camera><Words ls={[l]} subsY={1500} /></>);
+  },
+  /* иней «3» */
+  28: ({d}) => {
+    const [l] = useLines(28); const f = useCurrentFrame();
+    return (<><Camera dur={d} zoom={[1, 1.08]}>
+      <S><NightYardLeaving suvX={3000} /></S><Dawn />
+      <S><FrostWindow wipe={1.25} cx={640} cy={1000} /></S>
+      <S><FrostDigit text="3" x={640} y={1000} k={1} /></S>
+      <R name="ray_shaved_coat" {...at('ray', 220, 1200, 2200)} emotion="angry" eyes="half" seed={33} tilt={-4} />
+    </Camera>
+    <Badge text={DEBT('$5,112', 3)} from={10} top={250} />
+    <Words ls={[l]} bubble={{y: 460}} /></>);
+  },
+  /* склад: Митч не узнаёт */
+  29: ({d}) => {
+    const [l] = useLines(29); const f = useCurrentFrame(); const w = walkAt(f, 0, 30, 0, 280, 1700, 0.4); const t0 = l ? l.from : 10;
+    const can = f > t0 ? lin(f, t0, t0 + 12, 0, 1) : 0;
+    return (<><Camera dur={d} zoom={[1, 1.05]}>
+      <BG blur={3}><Warehouse /></BG>
+      <R name="ray_shaved" x={w.x} y={2040} h={1700} walk={w.walk} emotion="raised" eyes="half" face="smile" seed={34} hold={VEST} />
+      <R name="mitch" x={820} y={2000} h={1600} talk={talk(l)} emotion="raised" eyes="wide" face={f < t0 + 30 ? 'shock' : 'smile'} seed={35} hide={['acc-can']} tilt={-6} />
+      {can > 0 ? <S><g transform={`translate(${940 + can * 30},${1420 + can * can * 560}) rotate(${can * 260})`}><rect x="-22" y="-40" width="44" height="80" rx="8" fill="#2f9a46" stroke={O} strokeWidth="5" /><text y="8" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="18" fill="#fff">VOLT</text></g></S> : null}
+    </Camera><Words ls={[l]} subsY={1400} /></>);
+  },
+  /* Карл: паллет четырнадцать */
+  30: ({d}) => {
+    const [l] = useLines(30);
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
+      <BG blur={4}><Warehouse /></BG>
+      <R name="ray_shaved" x={230} y={2060} h={1750} emotion="worried" eyes="open" seed={36} hold={VEST} />
+      <R name="carl" x={820} y={2040} h={1750} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={37} tilt={-4} hide={['acc-clipboard']} la={[-38, 0.9]} front="l" hold={hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1)} />
+    </Camera><Words ls={[l]} subsY={1400} /></>);
+  },
+  /* запись камеры + «You're done» */
+  31: ({d}) => {
+    const [l] = useLines(31); const f = useCurrentFrame(); const c = ww(l, /^Badge/);
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.04]}><AbsoluteFill style={{background: '#22262c'}} /><TabletCCTV zoom={0} /></Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
+        <BG blur={8}><Warehouse /></BG>
+        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={38} tilt={-5} hide={['acc-clipboard']} />
+      </Camera></Seg>
+      <Words ls={[l]} subsY={1500} />
+    </>);
+  },
+  /* Митч заступается — Карл обрывает */
+  32: ({d}) => {
+    const [lm, lc] = useLines(32); const c = lc ? lc.from - 3 : d;
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}>
+        <BG blur={8}><Warehouse /></BG>
+        <R name="mitch" {...at('mitch', 540, 860, 3000)} talk={talk(lm)} emotion="worried" eyes="open" seed={39} hide={['acc-can']} tilt={4} />
+      </Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}>
+        <BG blur={8}><Warehouse /></BG>
+        <R name="carl" {...at('carl', 540, 860, 3000)} talk={talk(lc ? {...lc, from: lc.from - c} : undefined)} emotion="neutral" eyes="half" face="smile" seed={40} tilt={8} hide={['acc-clipboard']} />
+      </Camera></Seg>
+      <Words ls={[lm]} subsY={1500} />{lc ? <Words ls={[lc]} subsY={1500} /> : null}
+    </>);
+  },
+  /* Митч отступает */
+  33: ({d}) => {
+    const f = useCurrentFrame();
+    return (<Camera dur={d} zoom={[1.06, 1]}>
+      <BG blur={6}><Warehouse /></BG>
+      <R name="mitch" {...at('mitch', 540, lin(f, 0, d, 860, 900), 2700)} emotion="sad" eyes="half" seed={41} hide={['acc-can']} tilt={-8} />
+    </Camera>);
+  },
+  /* наезд на запись: борода → Рэй трогает подбородок */
+  34: ({d}) => {
+    const [l] = useLines(34); const f = useCurrentFrame(); const c = ww(l, /^(\.\.\.)?I$/); const z = easeOut(f, 6, Math.min(c - 10, 110), 0, 1);
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.03]}><AbsoluteFill style={{background: '#22262c'}} /><TabletCCTV zoom={z} />
+        {z > 0.85 ? <S><circle cx={540} cy={930} r={150} fill="none" stroke="#ff3b30" strokeWidth="10" opacity={Math.floor(f / 10) % 2 ? 1 : 0.5} /></S> : null}
+      </Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
+        <BG blur={8}><Warehouse /></BG>
+        <R name="ray_shaved" {...at('ray', 540, 860, 3000)} emotion={f < c + 90 ? 'raised' : 'angry'} eyes="half" face={f < c + 90 ? 'rest' : 'smile'} seed={42} tilt={-4} hold={VEST} ra={[154, 0.6]} over="r" front="r" />
+      </Camera></Seg>
+      <Words ls={[l]} bubble={{y: 340}} />
+    </>);
+  },
+  /* бейдж */
+  35: ({d}) => {
+    const f = useCurrentFrame(); const ra: [number, number] = [lin(f, 0, 14, -10, -62), 1];
+    return (<Camera dur={d} zoom={[1, 1.05]}>
+      <BG blur={4}><Warehouse /></BG>
+      <R name="ray_shaved" x={260} y={2060} h={1750} emotion="sad" eyes="half" seed={43} hold={VEST + (f < 30 ? hBadge(...handPt('ray', 'r', ra[0], ra[1]), 0) : '')} ra={ra} front="r" />
+      <R name="carl" x={820} y={2040} h={1750} emotion="neutral" eyes="half" face="smile" seed={44} tilt={-4} hide={['acc-clipboard']} la={[-38, 0.9]} front="l"
+        hold={hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1) + (f >= 30 ? hBadge(handPt('carl', 'l', -38, 0.9)[0], handPt('carl', 'l', -38, 0.9)[1] - 6, 10) : '')} />
+    </Camera>);
+  },
+  /* снаружи: ворота, SMS Винса */
+  36: ({d}) => {
+    const c = 44; const f = useCurrentFrame();
+    return (<>
+      <Seg a={0} b={c}><GateOut d={c} /></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.04]} shake={f < c + 8 ? 4 : 0}><AbsoluteFill style={{background: '#10141f'}} />
+        <PhoneChat title="Unknown" dark msgs={[{text: '3 days, Ray.\nTick tock. 🕒', at: 6}]} /></Camera></Seg>
+      <Badge text={DEBT('$5,112', 3, 'NO JOB')} from={c + 16} top={250} />
+    </>);
+  },
+  pause: ({d}) => <PauseScene d={d} />,
+  end: ({d}) => (<>
+    <Freeze frame={40}><GateOut d={120} /></Freeze>
+    <EndCard from={0} next={6} like question={<>Can he <span style={{color: YELLOW}}>prove it?</span> 👇</>} />
+  </>),
+};
+
+/* ===================================== ПАУЗА ===================================== */
+const TapFinger: React.FC<{at: number; x: number; y: number}> = ({at: t0, x, y}) => {
+  const f = useCurrentFrame() - t0;
+  if (f < -6 || f > 40) return null;
+  const a = lin(f, -6, 0, 0, 1) * lin(f, 32, 40, 1, 0);
+  const press = (k: number) => Math.max(0, 1 - Math.abs(f - k) / 4);
+  const p = Math.max(press(4), press(14));
+  const ring = (k: number) => (f >= k && f < k + 16 ? <div style={{position: 'absolute', left: x - 90, top: y - 90, width: 180, height: 180, borderRadius: '50%', border: '10px solid #fff', opacity: 1 - (f - k) / 16, transform: `scale(${0.4 + (f - k) / 10})`}} /> : null);
+  const heart = f >= 14 ? spring({frame: f - 14, fps: FPS, config: {damping: 9, stiffness: 160}}) : 0;
+  return (
+    <AbsoluteFill style={{opacity: a}}>
+      {ring(4)}{ring(14)}
+      {heart > 0 ? <div style={{position: 'absolute', left: x - 160, top: y - 330 - (f - 14) * 3, width: 320, textAlign: 'center', fontSize: 260, transform: `scale(${heart})`}}>❤️</div> : null}
+      <div style={{position: 'absolute', left: x - 40, top: y - 20 + p * 22, fontSize: 280, transform: `scale(${1 - p * 0.12})`, filter: 'drop-shadow(0 10px 0 rgba(0,0,0,.35))'}}>👆</div>
+    </AbsoluteFill>
+  );
+};
+const LikeButton: React.FC<{at: number; y: number}> = ({at: t0, y}) => {
+  const f = useCurrentFrame() - t0;
+  if (f < 0) return null;
+  const s = spring({frame: f, fps: FPS, config: {damping: 10, stiffness: 170}});
+  const on = f > 10; const press = Math.max(0, 1 - Math.abs(f - 10) / 4);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: `scale(${s * (1 - press * 0.15)})`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 24, padding: '26px 60px', borderRadius: 100, background: on ? YELLOW : '#fff', border: `8px solid ${O}`, boxShadow: '0 14px 0 rgba(0,0,0,.35)', fontFamily: FONT, fontWeight: 900, fontSize: 90, color: O}}>
+        <span style={{fontSize: 110, transform: `rotate(${on ? -12 + Math.sin(f / 3) * 6 : 0}deg)`, display: 'inline-block'}}>👍</span>{on ? 'LIKED!' : 'LIKE'}
+      </div>
+    </div>
+  );
+};
+const LikeRain: React.FC<{from: number}> = ({from}) => {
+  const f = useCurrentFrame() - from;
+  if (f < 0) return null;
+  return (<AbsoluteFill>{Array.from({length: 22}).map((_, i) => {
+    const t = f - i * 2.2; if (t < 0) return null;
+    const x = 80 + rand(i + 31) * 920; const y = 1950 - t * (18 + rand(i + 7) * 14);
+    return <div key={i} style={{position: 'absolute', left: x - 60, top: y, fontSize: 90 + rand(i + 3) * 70, transform: `rotate(${Math.sin(t / 6 + i) * 18}deg)`, opacity: lin(t, 0, 4, 0, 1)}}>{i % 3 === 0 ? '❤️' : '👍'}</div>;
+  })}</AbsoluteFill>);
+};
+const PauseScene: React.FC<{d: number}> = ({d}) => {
+  const part = useContext(PartCtx); const [l] = useLines('pause'); const f = useCurrentFrame();
+  const dim = lin(f, 0, 8, 0, 1);
+  const tap = ww(l, /^(double|tap)/i); const like = part === 'a' ? wf(l, wordIdx(l, /^like[,.!]?$/i, true)) : tap + 20; const go = ww(l, /^Go/);
+  const rise = easeOut(f, 6, 20, 1, 0);
+  const ra: [number, number, boolean] | [number, number] = f < tap - 4 ? [-150 + Math.sin(f / 3) * 14, 1, true] : f < like + 20 ? [-58, 1.05] : [-20, 0.9];
+  return (<>
+    <AbsoluteFill style={{filter: `grayscale(${dim * 0.85}) brightness(${1 - dim * 0.45}) blur(${dim * 6}px)`}}>
+      {part === 'a' ? <Freeze frame={60}><DanaFindsBow d={120} /></Freeze> : <Freeze frame={40}><GateOut d={120} /></Freeze>}
+    </AbsoluteFill>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 270, display: 'flex', justifyContent: 'center', opacity: dim * (Math.floor(f / 15) % 2 === 0 || f > 30 ? 1 : 0.35)}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: '#fff', background: 'rgba(0,0,0,.55)', border: '6px solid #fff', borderRadius: 24, padding: '10px 40px', letterSpacing: 6}}>⏸ PAUSED</div>
+    </div>
+    <AbsoluteFill style={{transform: `translateY(${rise * 1100}px)`}}>
+      <R name={part === 'a' ? 'ray_shaved' : 'ray_shaved_coat'} {...at('ray', 540, 900, 2700)} talk={talk(l)} emotion={f < tap ? 'worried' : 'raised'} eyes={f < tap ? 'wide' : 'open'} face={f > like ? 'smile' : undefined} seed={95} tilt={Math.sin(f / 9) * 3}
+        ra={ra as RigProps['ra']} front="r" />
+    </AbsoluteFill>
+    <TapFinger at={tap} x={760} y={1150} />
+    <LikeButton at={like - 4} y={1380} />
+    <LikeRain from={go} />
+    {([[tap + 4, 'click', 0.8], [tap + 14, 'click', 0.8], [tap + 15, 'pop', 0.6], [like + 6, 'pop', 0.8], [like + 7, 'jackpot', 0.3], [go, 'jackpot', 0.35]] as [number, string, number][]).map(([t, n, v], i) => (
+      <Sequence key={i} from={Math.max(0, t)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>))}
+    <Subs text={l.text} from={l.from} to={l.to} words={l.words} y={1650} />
+  </>);
+};
+
+/* ===================================== ЗВУК ===================================== */
+type Cue = [number, string, number?];
+const SFX_A: Record<string, Cue[]> = {
+  1: [[0, 'engine', 0.6], [0, 'wind', 0.3]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 3: [[0, 'creak', 0.3], [10, 'paper', 0.4]],
+  4: [[0, 'paper', 0.5], [8, 'clink', 0.4]], 5: [[0, 'clink', 0.4], [40, 'clink', 0.35], [90, 'paper', 0.3], [150, 'clink', 0.35]], 6: [[6, 'pop', 0.5]],
+  7: [[0, 'water', 0.3]], 8: [[0, 'water', 0.4], [10, 'paper', 0.3]], 9: [[0, 'pop', 0.4]], 10: [[0, 'tick', 0.5]], 11: [[0, 'tick', 0.4], [0, 'wind', 0.2]],
+  12: [[0, 'keys', 0.6], [6, 'creak', 0.5]], 13: [[0, 'paper', 0.4], [60, 'whoosh', 0.2]], 14: [[0, 'heart', 0.5]],
+  pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+};
+const SFX_B: Record<string, Cue[]> = {
+  c: [[0, 'heart', 0.5]], 2: [[0, 'whoosh', 0.6], [10, 'pop', 0.6], [24, 'pop', 0.5]], 16: [[0, 'click', 0.5], [14, 'paper', 0.6], [32, 'pop', 0.5]],
+  18: [[0, 'creak', 0.3]], 20: [[0, 'heart', 0.4]], 24: [[0, 'buzz', 0.5], [26, 'click', 0.3], [76, 'whoosh', 0.5]], 25: [[0, 'creak', 0.3]],
+  26: [[0, 'pop', 0.2]], 27: [[0, 'creak', 0.3]], 28: [[0, 'wind', 0.3], [0, 'drone', 0.4]], 29: [[0, 'forklift', 0.3]], 30: [[0, 'hum', 0.3]],
+  31: [[0, 'beep', 0.4]], 33: [[0, 'hum', 0.3]], 34: [[0, 'beep', 0.4], [60, 'heart', 0.5]], 35: [[24, 'click', 0.7]],
+  36: [[0, 'slam', 0.6], [44, 'buzz', 0.6]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+};
+
+const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
+  const {data, pub} = PARTS[part];
+  const SHOT = part === 'a' ? SHOT_A : SHOT_B; const SFX = part === 'a' ? SFX_A : SFX_B;
+  const speaking = (fr: number) => data.lines.some((l) => !l.missing && fr >= l.start * FPS - 6 && fr <= l.end * FPS + 6);
+  const T = Math.round(data.duration * FPS);
+  const fromOf = (id: string) => data.shots.find((s) => String(s.shot) === id)!.from;
+  const m0 = part === 'a' ? fromOf('3') : fromOf('16');
+  const tense = part === 'a' ? fromOf('12') : fromOf('28');
+  const pauseFrom = data.shots.find((s) => s.shot === 'pause')?.from ?? T;
+  const titleId = '2';
+  const night = part === 'a' ? ['1', '3', '4', '5', '6', '10', '11', '12', '13', '14', 'pause', 'end'] : ['c', '16', '17', '18', '19', '20', '21', '22', '23', '25', '36', 'pause', 'end'];
+  return (
+    <PartCtx.Provider value={part}>
+      <AbsoluteFill style={{background: '#000'}}>
+        {data.shots.map((s) => {
+          const C = SHOT[String(s.shot)];
+          return C ? (
+            <Sequence key={String(s.shot)} from={s.from} durationInFrames={s.frames} name={`shot ${s.shot}`}>
+              <C d={s.frames} />
+              {String(s.shot) !== titleId ? <Grade vignette={night.includes(String(s.shot)) ? 0.6 : 0.4} /> : null}
+              {(SFX[String(s.shot)] ?? []).map(([t, name, vol = 0.7], i) => (
+                <Sequence key={i} from={t < 0 ? s.frames + t : t}><Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} /></Sequence>
+              ))}
+            </Sequence>
+          ) : null;
+        })}
+        {data.lines.filter((l) => !l.missing).map((l) => (
+          <Sequence key={l.line + l.start} from={Math.round(l.start * FPS)} name={l.line}><Audio src={staticFile(`${pub}/lines/${l.line}.wav`)} /></Sequence>
+        ))}
+        {m0 > 0 ? <Sequence from={0} durationInFrames={m0}><Audio src={staticFile('sfx/drone.wav')} volume={0.25} loop /></Sequence> : null}
+        <Sequence from={m0} durationInFrames={tense - m0 + 10}>
+          <Audio src={staticFile('music/theme.wav')} volume={(f) => (speaking(f + m0) ? 0.08 : 0.18) * interpolate(f, [0, 30, tense - m0 - 20, tense - m0], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+        </Sequence>
+        <Sequence from={tense} durationInFrames={pauseFrom - tense}><Audio src={staticFile('sfx/drone.wav')} volume={0.3} loop /></Sequence>
+      </AbsoluteFill>
+    </PartCtx.Provider>
+  );
+};
+export const Ep05A: React.FC = () => <Episode part="a" />;
+export const Ep05B: React.FC = () => <Episode part="b" />;

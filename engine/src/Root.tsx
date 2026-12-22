@@ -10,6 +10,7 @@ import {Ep01, EP01_FRAMES} from './ep01/Ep01';
 import {Ep01Proto, EP01_PROTO_FRAMES} from './scenes/Ep01Proto';
 import {Ep03A, Ep03B, EP03A_FRAMES, EP03B_FRAMES} from './ep03/Ep03';
 import {Ep04A, Ep04B, EP04A_FRAMES, EP04B_FRAMES} from './ep04/Ep04';
+import {Ep05A, Ep05B, EP05A_FRAMES, EP05B_FRAMES} from './ep05/Ep05';
 import {ThumbEp4aV, ThumbEp4aH, ThumbEp4bV, ThumbEp4bH} from './ThumbsEp4';
 import {ThumbEp3aV, ThumbEp3aH, ThumbEp3bV, ThumbEp3bH} from './ThumbsEp3';
 import {Appeal, APPEAL_FRAMES, ThumbAppealV, ThumbAppealH} from './Appeal';
@@ -19,6 +20,8 @@ export const Root: React.FC = () => (
     <Composition id="ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep03a" component={Ep03A} durationInFrames={EP03A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep03b" component={Ep03B} durationInFrames={EP03B_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ep05a" component={Ep05A} durationInFrames={EP05A_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ep05b" component={Ep05B} durationInFrames={EP05B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04a" component={Ep04A} durationInFrames={EP04A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04b" component={Ep04B} durationInFrames={EP04B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="thumb-ep4a-v" component={ThumbEp4aV} durationInFrames={1} fps={30} width={1080} height={1920} />
