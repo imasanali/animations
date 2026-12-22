@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 85.73,
- "frames": 2572,
+ "duration": 86.73,
+ "frames": 2602,
  "shots": [
   {
    "shot": 1,
@@ -90,36 +90,36 @@
   {
    "shot": 12,
    "start": 58.83,
-   "end": 61.23,
+   "end": 62.23,
    "from": 1765,
-   "frames": 72
+   "frames": 102
   },
   {
    "shot": 13,
-   "start": 61.23,
-   "end": 67.97,
-   "from": 1837,
+   "start": 62.23,
+   "end": 68.97,
+   "from": 1867,
    "frames": 202
   },
   {
    "shot": 14,
-   "start": 67.97,
-   "end": 70.37,
-   "from": 2039,
+   "start": 68.97,
+   "end": 71.37,
+   "from": 2069,
    "frames": 72
   },
   {
    "shot": "pause",
-   "start": 70.37,
-   "end": 82.13,
-   "from": 2111,
+   "start": 71.37,
+   "end": 83.13,
+   "from": 2141,
    "frames": 353
   },
   {
    "shot": "end",
-   "start": 82.13,
-   "end": 85.73,
-   "from": 2464,
+   "start": 83.13,
+   "end": 86.73,
+   "from": 2494,
    "frames": 108
   }
  ],
@@ -190,15 +190,15 @@
   {
    "line": "13_dana_thought",
    "shot": 13,
-   "start": 61.63,
-   "end": 67.72,
+   "start": 62.63,
+   "end": 68.72,
    "missing": false
   },
   {
    "line": "90a_ray",
    "shot": "pause",
-   "start": 70.87,
-   "end": 81.33,
+   "start": 71.87,
+   "end": 82.33,
    "missing": false
   }
  ],

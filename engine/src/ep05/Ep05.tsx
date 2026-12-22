@@ -15,7 +15,7 @@ import {S, Night, Dawn, Warehouse, VestOn} from '../ep02/sets';
 import {svgStr, handPt, hBunny, hPen, hBox, Hallway, OutsideNight, BedroomWall, Wardrobe, NeighborWall, NeighborWindowFrame, WIN, WarehouseExt} from '../ep02/props2';
 import {Seg, Clip, Badge} from '../ep02/Ep02';
 import {StreetDay, Flurry, FrostWindow, NightYard} from '../ep03/props3';
-import {Garage, Workbench, BusStop, Bus, MixerBox, hMixerBox, FrostDigit, NightYardLeaving} from '../ep04/props4';
+import {Garage, Workbench, BusStop, Bus, MixerBox, hMixerBox, FrostDigit, NightYardLeaving, hWrench} from '../ep04/props4';
 import {Mixer, LilyCard, TicketRedeemed, WallClock, Suitcase, PhoneChat, hTablet, hBadge, foam, hRazor} from './props5';
 import {BigHand} from '../ep01/props';
 import {Sepia, Lockers, Van as VanBack} from '../ep02/sets';
@@ -148,6 +148,51 @@ const DanaFindsBow: React.FC<{d: number}> = ({d}) => {
   </Camera>);
 };
 
+
+/** крупно: ремонт миксера в три шага — провод, вмятина, полировка */
+const Fist: React.FC<{x: number; y: number; rot?: number; children?: React.ReactNode}> = ({x, y, rot = 0, children}) => (
+  <g transform={`translate(${x},${y}) rotate(${rot})`} stroke={O} strokeLinejoin="round">
+    {children}
+    <path d="M-70 40 L-60 260 L80 260 L70 40 Z" fill="#f5f4f0" strokeWidth="8" />
+    <rect x="-75" y="-55" width="150" height="110" rx="45" fill="#e2b391" strokeWidth="8" />
+    <path d="M-40 -55 v30 M0 -55 v30 M40 -55 v30" stroke={O} strokeWidth="5" />
+    <path d="M-75 0 q-30 -10 -20 -45" fill="#e2b391" strokeWidth="7" />
+  </g>
+);
+const RepairInsert: React.FC<{d: number}> = ({d}) => {
+  const f = useCurrentFrame(); const n = d / 3; const step = Math.min(2, Math.floor(f / n)); const p = (f - step * n) / n;
+  const clean = step / 3 + p / 3;
+  const MX = 540, MY = 1520, MS = 1.45;
+  const pt = (x: number, y: number): [number, number] => [MX + x * MS, MY + y * MS];
+  const labels = ['1 · NEW CORD', '2 · FIX THE DENT', '3 · POLISH'];
+  let tool: React.ReactNode = null;
+  if (step === 0) { const [x, y] = pt(230, 0); tool = (
+    <g>
+      <path d={`M${x + 60} ${y + 10} Q${x + 200} ${y + 40} ${x + 260} ${y + 220}`} fill="none" stroke="#2b2b2b" strokeWidth="16" strokeLinecap="round" />
+      <Fist x={x + 10} y={y + 120} rot={-40 + Math.sin(f / 2) * 18}><rect x="-12" y="-190" width="24" height="140" fill="#9aa0a8" strokeWidth="5" /><rect x="-22" y="-80" width="44" height="40" rx="8" fill="#d6372f" strokeWidth="5" /></Fist>
+    </g>); }
+  if (step === 1) { const [x, y] = pt(-55, -330); const hit = Math.abs(Math.sin(f / 4)); tool = (
+    <Fist x={x - 230} y={y + 120 - hit * 60} rot={-30 - hit * 25}><rect x="-12" y="-260" width="24" height="200" fill="#a7825a" strokeWidth="5" /><rect x="-60" y="-320" width="120" height="70" rx="16" fill="#3a3a3a" strokeWidth="6" /></Fist>); }
+  if (step === 2) { const [x, y] = pt(-30, -180); const a = f / 5; tool = (
+    <g transform={`translate(${x + Math.cos(a) * 90},${y + Math.sin(a) * 60})`}>
+      <path d="M-90 -50 Q-20 -90 80 -50 Q100 20 60 60 Q-20 80 -90 50 Q-110 0 -90 -50Z" fill="#f2c94c" stroke={O} strokeWidth="7" />
+      <Fist x={10} y={60} rot={-10} />
+    </g>); }
+  return (<Camera dur={d} zoom={[1.02, 1.08]}>
+    <BG blur={8}><Garage evening /></BG>
+    <S>
+      <rect x="-40" y="1520" width="1160" height="420" fill="#8a6a4a" stroke={O} strokeWidth="9" />
+      <Mixer x={MX} y={MY} s={MS} clean={clean} whisk={step === 2} />
+      {step === 1 ? <g transform={`translate(${pt(-55, -330).join(',')})`} opacity={Math.abs(Math.sin(f / 4)) > 0.9 ? 1 : 0}><path d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8Z" fill="#fff" stroke={O} strokeWidth="4" /></g> : null}
+      {tool}
+    </S>
+    {step === 2 && p > 0.4 ? <Sparkles x={540} y={1150} r={320} n={8} /> : null}
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1660, display: 'flex', justifyContent: 'center'}}>
+      <div key={step} style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: '#111', background: YELLOW, border: '6px solid #000', borderRadius: 18, padding: '8px 30px', transform: `scale(${easeOut(f - step * n, 0, 8, 0.6, 1)})`}}>{labels[step]}</div>
+    </div>
+  </Camera>);
+};
+
 /* ================================ ЧАСТЬ 1 ================================ */
 type SP = {d: number};
 const SHOT_A: Record<string, React.FC<SP>> = {
@@ -189,15 +234,19 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   },
   /* гараж ночью: ремонт, Лили рисует открытку */
   5: ({d}) => {
-    const [l] = useLines(5); const f = useCurrentFrame(); const c = lin(f, 10, d - 30, 0, 1);
-    const ra: [number, number] = [-28 + Math.sin(f / 3) * 10, 0.95];
-    return (<><Camera dur={d} zoom={[1, 1.06]}>
-      <BG blur={3}><Garage evening /></BG>
-      <R name="ray" x={250} y={2000} h={1600} emotion="neutral" eyes="half" seed={7} tilt={6} ra={ra} front="r" />
-      <R name="lily_pj" x={900} y={1780} h={1050} emotion="raised" eyes="half" face="smile" seed={8} tilt={10} la={[-30, 0.8]} ra={[30 + Math.sin(f / 2) * 6, 0.8]} over front hold={hPen(...handPt('lily', 'r', 30, 0.8), 30)} />
-      <Workbench y={1560} />
-      <S><Mixer x={520} y={1560} s={0.7} clean={c} whisk={c > 0.5} /><LilyCard x={880} y={1530} s={0.42} rot={-6} /></S>
-    </Camera><Words ls={[l]} /></>);
+    const [l] = useLines(5); const f = useCurrentFrame(); const c0 = 70;
+    const ra: [number, number] = [-48 + Math.sin(f / 2.5) * 8, 1];
+    return (<>
+      <Seg a={0} b={c0}><Camera dur={c0} zoom={[1, 1.08]} origin="45% 75%">
+        <BG blur={3}><Garage evening /></BG>
+        <R name="ray" x={250} y={2000} h={1600} emotion="neutral" eyes="half" seed={7} tilt={10} ra={ra} over="r" front="r" hold={hWrench(...handPt('ray', 'r', ra[0], ra[1]), 60)} />
+        <R name="lily_pj" x={900} y={1780} h={1050} emotion="raised" eyes="half" face="smile" seed={8} tilt={10} la={[-30, 0.8]} ra={[30 + Math.sin(f / 2) * 6, 0.8]} over front hold={hPen(...handPt('lily', 'r', 30, 0.8), 30)} />
+        <Workbench y={1560} />
+        <S><Mixer x={560} y={1560} s={0.7} clean={0} whisk={false} /><LilyCard x={880} y={1530} s={0.42} rot={-6} /></S>
+      </Camera></Seg>
+      <Seg a={c0} b={d}><RepairInsert d={d - c0} /></Seg>
+      <Words ls={[l]} />
+    </>);
   },
   /* миксер сияет, Лили уснула */
   6: ({d}) => {
@@ -291,13 +340,13 @@ const SHOT_A: Record<string, React.FC<SP>> = {
   /* 01:30 — Дана приходит */
   12: ({d}) => {
     const f = useCurrentFrame(); const w = walkAt(f, 16, d, 900, 560, 1900, 0.36);
-    return (<Camera dur={d} zoom={[1, 1.05]}>
+    return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG><Hallway /></BG>
       <S><rect x="760" y="420" width="280" height="1060" fill="#0e1424" stroke={O} strokeWidth="10" /><g opacity={lin(f, 0, 14, 0, 1)}><rect x="770" y="430" width="260" height="1040" fill="#1a2440" /></g></S>
       <Night a={0.6} />
       <R name="dana_coat" x={w.x} y={2040} h={1900} walk={w.walk} emotion="sad" eyes="half" face="frown" seed={18} tilt={-4} />
       <Tears x={w.x - 80} y={760} f={f} gap={120} />
-    </Camera>);
+    </Camera><Caption text="1:30 AM" sub="Dana is home from her night shift at the diner" from={2} top={1480} /></>);
   },
   /* Дана пакует чемодан */
   13: ({d}) => {
@@ -342,11 +391,11 @@ const CCTVFace: React.FC<{zoom?: number; ring?: boolean}> = ({zoom = 0, ring}) =
     </div>
   </AbsoluteFill>);
 };
-const Caption: React.FC<{text: string; sub?: string; from?: number}> = ({text, sub, from = 4}) => {
+const Caption: React.FC<{text: string; sub?: string; from?: number; top?: number}> = ({text, sub, from = 4, top = 360}) => {
   const f = useCurrentFrame(); const k = easeOut(f, from, from + 10, 0, 1);
-  return (<div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: k, transform: `translateY(${(1 - k) * -30}px)`}}>
+  return (<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: k, transform: `translateY(${(1 - k) * -30}px)`}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: 'rgba(0,0,0,.6)', padding: '10px 34px', borderRadius: 18, letterSpacing: 3}}>{text}</div>
-    {sub ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 44, color: YELLOW, marginTop: 14, textShadow: '0 4px 0 #000'}}>{sub}</div> : null}
+    {sub ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 46, color: YELLOW, marginTop: 14, textShadow: '0 4px 0 #000', background: 'rgba(0,0,0,.6)', padding: '8px 24px', borderRadius: 16, maxWidth: 900, textAlign: 'center', lineHeight: 1.15}}>{sub}</div> : null}
   </div>);
 };
 
