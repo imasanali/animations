@@ -10,6 +10,7 @@ import {Ep01, EP01_FRAMES} from './ep01/Ep01';
 import {Ep01Proto, EP01_PROTO_FRAMES} from './scenes/Ep01Proto';
 import {Ep03A, Ep03B, EP03A_FRAMES, EP03B_FRAMES} from './ep03/Ep03';
 import {Ep04A, Ep04B, EP04A_FRAMES, EP04B_FRAMES} from './ep04/Ep04';
+import {LongCard, LongHookText, LongOutro} from './LongCards';
 import {ThumbEp5aV, ThumbEp5aH, ThumbEp5bV, ThumbEp5bH} from './ThumbsEp5';
 import {Ep05A, Ep05B, EP05A_FRAMES, EP05B_FRAMES} from './ep05/Ep05';
 import {ThumbEp4aV, ThumbEp4aH, ThumbEp4bV, ThumbEp4bH} from './ThumbsEp4';
@@ -25,6 +26,9 @@ export const Root: React.FC = () => (
     <Composition id="ep05b" component={Ep05B} durationInFrames={EP05B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04a" component={Ep04A} durationInFrames={EP04A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04b" component={Ep04B} durationInFrames={EP04B_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="long-card" component={LongCard} durationInFrames={66} fps={30} width={1080} height={1920} defaultProps={{label: 'EPISODE 1', sub: ''}} />
+    <Composition id="long-hook-text" component={LongHookText} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="long-outro" component={LongOutro} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="thumb-ep5a-v" component={ThumbEp5aV} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="thumb-ep5a-h" component={ThumbEp5aH} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="thumb-ep5b-v" component={ThumbEp5bV} durationInFrames={1} fps={30} width={1080} height={1920} />
