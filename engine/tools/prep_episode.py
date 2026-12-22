@@ -5,7 +5,7 @@ sd, ep, rh = sys.argv[1:4]
 eng = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 adir = os.path.join(sd, "audio", ep); tl = json.load(open(os.path.join(adir, "timeline.json")))
 script = open(os.path.join(sd, f"{ep}-voice-script.md")).read()
-texts = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| `([0-9]+[ab]?_[a-z_]+)\.wav` \| ([^|]+)\|", script, re.M)}
+texts = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| `([0-9a-z]+_[a-z_]+)\.wav` \| ([^|]+)\|", script, re.M)}
 pub = os.path.join(eng, "public", ep, "lines"); os.makedirs(pub, exist_ok=True)
 os.makedirs(os.path.join(eng, "src", "data"), exist_ok=True)
 for ln in tl["lines"]:

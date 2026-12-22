@@ -64,10 +64,10 @@
 
 ## Доозвучка v2 (связки)
 
-| Файл | Кто | Реплика | Как играть |
-|---|---|---|---|
-| `09b_ray_thought` | Рэй (мысль) | "New face. Clean shirt. ...Baby steps." | Тихо, себе под нос, с лёгкой усмешкой. Пауза перед «Baby steps», последние слова теплее. ~3 с |
-| `27a_dana` | Дана | "Night shift tonight?" | Утро, в дверях, сонно и мягко. Впервые без страха, почти заботливо. ~1,5 с |
-| `27a_ray` | Рэй | "Last one before payday." | Бодро, через плечо, с улыбкой. Уверенно, но не громко. ~1,5 с |
-| `f2_carl` | Карл | "Wear his vest. Face the camera." | Шёпотом, холодно и довольно. Нажим на «his» и «camera», без спешки. ~2,5 с |
-| `w0_ray_thought` | Рэй (мысль) | "One honest shift. That's all I need." | Устало, но решительно; выдох перед фразой, снег и мороз. ~2,5 с |
+| Файл | Реплика | Как играть |
+|---|---|---|
+| `09b_ray_thought.wav` | New face. Clean shirt. ...Baby steps. | Тихо, себе под нос, с лёгкой усмешкой; пауза перед «Baby steps» |
+| `27a_dana.wav` | Night shift tonight? | Сонно и мягко, впервые без страха |
+| `27a_ray.wav` | Ha-ha! Last one before payday. | Бодро, через плечо, с улыбкой |
+| `f2_carl.wav` | Wear his vest. Face the camera. | Шёпотом, холодно и довольно |
+| `w0_ray_thought.wav` | One honest shift. That's all I need. | Устало, но решительно; выдох перед фразой |
