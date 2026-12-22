@@ -80,7 +80,7 @@ Ray (до кадра 7 — как обычно, после — **бритый**)
 | 12 | 1:08–1:14 | **01:30.** Входная дверь. Дана в красном пальто с ночной смены, глаза заплаканные. Она не включает свет на кухне и тихо идёт в спальню. | SFX: ключ в замке, скрип двери |
 | 13 | 1:14–1:24 | Спальня. Дана вытаскивает чемодан, кладёт туда свитер Лили, зайца, свою форму. Облачками. | МЫСЛЬ (ДАНА): "Mom will be here by seven. Lily won't understand. ...I'll tell her it's a Christmas trip." · SFX: молния чемодана |
 | 14 | 1:24–1:30 | Дана с чемоданом идёт по коридору мимо кухни. Колёсико стучит. Она останавливается: на столе что-то под бантом. | SFX: стук колёс затихает, музыка обрывается |
-| 15 | 1:30–1:40 | **Пауза** (как в Ep 3–4): кадр замирает, ⏸ PAUSED. Бодрствующий Рэй выходит в камеру. | РЭЙ: "Whoa — pause. A SUITCASE? She's leaving TONIGHT? ...Okay, I need backup. Double-tap, hit like — more likes, faster Part 2. Go!" |
+| 15 | 1:30–1:40 | **Пауза** (как в Ep 3–4): кадр замирает, ⏸ PAUSED. Бодрствующий Рэй выходит в камеру. | РЭЙ: "Whoa — pause. A SUITCASE? She's leaving TONIGHT? ...Okay, I need backup. Double-tap, hit like — more likes, faster Part 2. Go, go, go!" |
 | end | 1:40–1:44 | Финальная карточка поверх замершей Даны у двери кухни. | ТЕКСТ: **Will she open it? 👇** · **PART 2 — TOMORROW ▶** · **👍 LIKE to unlock PART 2** · **OTHER LIFE** · SUBSCRIBE 🔔 |
 
 ---
@@ -134,7 +134,7 @@ Ray (до кадра 7 — как обычно, после — **бритый**)
 | # | Время | Кадр | Звук / текст |
 |---|---|---|---|
 | 36 | 2:04–2:10 | Снег. Ворота склада закрываются за спиной Рэя. Телефон вибрирует: SMS от неизвестного номера: **"3 days, Ray. Tick tock. 🕒"** Счётчик: **$5,112 · 3 DAYS · NO JOB**. | SFX: лязг ворот, вибрация, музыка обрывается |
-| 37 | 2:10–2:20 | **Пауза:** кадр замирает, ⏸ PAUSED, Рэй говорит в камеру. | РЭЙ: "Whoa — pause. FIRED? For Carl's TVs?! ...Okay. I've got a beard to find. Double-tap, hit like — more likes, faster Episode 6. Go!" |
+| 37 | 2:10–2:20 | **Пауза:** кадр замирает, ⏸ PAUSED, Рэй говорит в камеру. | РЭЙ: "Whoa, whoa, whoa! Why so few likes? Just double-tap — and I'll post the next part faster. Go, go, go!" |
 | end | 2:20–2:24 | Финальная карточка. | ТЕКСТ: **Can he prove it? 👇** · **EPISODE 6 — TOMORROW ▶** · **👍 LIKE to unlock EPISODE 6** · **OTHER LIFE** · SUBSCRIBE 🔔 |
 
 ---

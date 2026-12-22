@@ -21,8 +21,8 @@
 | `25_ray_thought.wav` | Forty-eight dollars. ...Best return on investment of my life. | Как миллиардер на отчёте, но с теплом |
 | `28_ray_thought.wav` | Three days. ...And he was here while we slept. | Холодно, сквозь зубы |
 | `34_ray_thought.wav` | A beard. Two-fourteen AM. ...I shaved at midnight. Carl made one mistake. But tonight, I can't prove it. | Считает улики; «one mistake» — с прищуром; конец — сдержанно |
-| `90a_ray.wav` | Whoa — pause. A SUITCASE? She's leaving TONIGHT? ...Okay, I need backup. Double-tap, hit like — more likes, faster Part 2. Go! | Прямо в камеру: сначала в панике, потом быстро и азартно |
-| `90_ray.wav` | Whoa — pause. FIRED? For Carl's TVs?! ...Okay. I've got a beard to find. Double-tap, hit like — more likes, faster Episode 6. Go! | Прямо в камеру: возмущённо, потом с азартом сыщика |
+| `90a_ray.wav` | Whoa — pause. A SUITCASE? She's leaving TONIGHT? ...Okay, I need backup. Double-tap, hit like — more likes, faster Part 2. Go, go, go! | Прямо в камеру: сначала в панике, потом быстро и азартно |
+| `90_ray.wav` | Whoa, whoa, whoa! Why so few likes? Just double-tap — and I'll post the next part faster. Go, go, go! | Прямо в камеру, с наездом на зрителя, потом азартно (записано в авторской версии) |
 
 ## DANA
 
