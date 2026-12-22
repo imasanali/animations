@@ -68,6 +68,15 @@ const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
 const LILY_BUNNY = hBunny(180, 420, 0.26);
 const RAISE: {la: [number, number, boolean]; ra: [number, number, boolean]} = {la: [158, 1, true], ra: [-162, 1, true]};
 const VEST = svgStr(<VestOn />);
+/** бинокль у глаз (координаты рига) + руки, которые его держат */
+const BINO = svgStr(<g stroke={O} strokeWidth="2.4" strokeLinejoin="round">
+  <rect x="166" y="98" width="28" height="10" rx="3" fill="#2b2b2e" />
+  <rect x="140" y="88" width="32" height="36" rx="8" fill="#3a3a3e" /><rect x="188" y="88" width="32" height="36" rx="8" fill="#3a3a3e" />
+  <ellipse cx="156" cy="88" rx="14" ry="5" fill="#8fb4d8" /><ellipse cx="204" cy="88" rx="14" ry="5" fill="#8fb4d8" />
+</g>);
+const BINO_ARMS = {la: [-179, 0.54] as [number, number], ra: [179, 0.54] as [number, number], over: true as const, front: true as const, hold: BINO};
+/** плавный переход позы руки */
+const armMix = (k: number, a: [number, number], b: [number, number]): [number, number] => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 /** Карл без планшета-клипборда: свободная левая рука (как в Ep02) */
 const carlFree = (a: number | [number, number] = 0, item = ''): Partial<RigProps> => {
   const r = RIGS.carl; const [ang, k] = Array.isArray(a) ? a : [a, 1];
@@ -429,10 +438,10 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   /* Дана: «He was buying it BACK» */
   17: ({d}) => {
     const [l] = useLines(17); const f = useCurrentFrame(); const back = ww(l, /^BACK/i);
-    const ra: [number, number] = [152, 0.62];
+    const up = lin(f, 4, 12, 0, 1) * lin(f, back + 10, back + 22, 1, 0); const ra = armMix(up, [0, 1], [151, 0.47]);
     return (<><Camera dur={d} zoom={[1, 1.1]}>
       <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.3} />
-      <R name="dana_coat" {...at('dana', 540, 820, 3000)} emotion={f < back ? 'raised' : 'sad'} eyes={f < back ? 'wide' : 'open'} face={f < back ? 'shock' : 'frown'} seed={20} tilt={-4} ra={f > 20 ? ra : undefined} over={f > 20 ? 'r' : undefined} front={f > 20 ? 'r' : undefined} />
+      <R name="dana_coat" {...at('dana', 540, 820, 3000)} emotion={f < back ? 'raised' : 'sad'} eyes={f < back ? 'wide' : 'open'} face={f < back ? 'shock' : 'frown'} seed={20} tilt={-4} ra={ra} over="r" front={up > 0.5 ? 'r' : undefined} />
       {f > back - 10 ? <Tears x={455} y={860} f={f} gap={170} /> : null}
     </Camera><Words ls={[l]} bubble={{y: 1480}} /></>);
   },
@@ -452,7 +461,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const [l] = useLines(19); const f = useCurrentFrame();
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <KitchenNight blur={8} dark={0.3} /><Lamp x={540} y={900} a={0.25} />
-      <R name="ray_clean" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="open" seed={23} tilt={-6 + Math.sin(f / 10) * 2} ra={[148 + Math.sin(f / 4) * 5, 0.55]} over="r" front="r" />
+      <R name="ray_clean" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="open" seed={23} tilt={-6 + Math.sin(f / 10) * 2} la={armMix(lin(f, 2, 10, 0, 1), [0, 1], [165.5 + Math.sin(f / 2.5) * 3, 0.78])} over="l" front="l" />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* чемодан */
@@ -551,7 +560,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
         <rect x="800" y="470" width="240" height="280" fill="#ffe0a0" stroke={O} strokeWidth="10" />
       </S>
       <Clip c="inset(470px 40px 1170px 800px)">
-        <R name="patterson" {...at('patterson', 920, 580, 480)} emotion="raised" eyes="wide" seed={52} la={bino ? [-150, 0.8] : 0} ra={bino ? [150, 0.8] : 0} over={bino} />
+        <R name="patterson" {...at('patterson', 920, 580, 480)} emotion="raised" eyes="wide" seed={52} {...(bino ? BINO_ARMS : {})} />
       </Clip>
       <S><rect x="800" y="470" width="240" height="280" fill="none" stroke={O} strokeWidth="10" /></S>
       <R name="dana" x={190} y={1900} h={1350} talk={talk(ld)} emotion="neutral" eyes="half" face="smile" seed={53} ra={[-162 + Math.sin(f / 3) * 10, 1, true]} over="r" front="r" />
@@ -561,13 +570,13 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   },
   /* Паттерсон в окне */
   27: ({d}) => {
-    const [l] = useLines(27); const f = useCurrentFrame(); const oh = ww(l, /^Oh/);
+    const [l] = useLines(27); const f = useCurrentFrame(); const oh = ww(l, /Oh\./);
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <BG><NeighborWall /></BG>
       <Clip c={`inset(${WIN.y}px ${1080 - WIN.x - WIN.w}px ${1920 - WIN.y - WIN.h}px ${WIN.x}px)`}>
         <AbsoluteFill style={{background: '#ffe0a0'}} />
-        <R name="patterson" {...at('patterson', 540, 790, 900)} talk={talk(l)} emotion={f < oh ? 'raised' : 'neutral'} eyes={f < oh ? 'wide' : 'half'} face={f < oh ? 'smile' : 'frown'} seed={32} tilt={f < oh ? 6 : -4}
-          la={f < oh ? [-150, 0.8] : 0} ra={f < oh ? [150, 0.8] : 0} over={f < oh} />
+        <R name="patterson" {...at('patterson', 540, 790, 900)} talk={talk(l)} emotion={f < oh ? 'raised' : 'neutral'} eyes={f < oh ? 'wide' : 'half'} face={f < oh ? 'smile' : 'frown'} seed={32} tilt={f < oh ? 0 : -4}
+          {...(f < oh - 4 ? BINO_ARMS : {})} />
       </Clip>
       <S><NeighborWindowFrame /></S>
       <Flurry a={0.3} />
@@ -614,7 +623,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       </S>
       <Night a={0.45} />
       <R name="carl" x={680} y={2040} h={1750} emotion="angry" eyes="half" face="smile" seed={60} tilt={-6} {...carlFree(take ? [-20, 0.9] : [lin(f, 10, 30, 0, -60), 1], take ? hVest(...handPt('carl', 'l', -20, 0.9)) : '')} />
-    </Camera><Sepia /><Caption text="LAST NIGHT · 2:14 AM" sub="Northstar warehouse" /></>);
+    </Camera><Sepia /><Caption text="LAST NIGHT · 2:14 AM" sub="Carl takes RAY'S vest from his locker" /></>);
   },
   /* флешбэк: бородач в жилете KOWALSKI грузит ТВ, Карл показывает на камеру */
   f2: ({d}) => {
@@ -626,6 +635,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <R name="beardman" x={430} y={2040} h={1750} emotion="neutral" eyes={turn ? 'open' : 'half'} seed={61} tilt={turn ? -8 : 2} hold={VEST + hBox(...handPt('ray', 'r', 35, 0.85), 0.9)} la={[-35, 0.85]} ra={[35, 0.85]} over front />
       <R name="carl" x={880} y={2040} h={1650} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={62} tilt={-4} {...carlFree(turn ? [lin(f, t0, t0 + 2, 0, 172), 1] : 0)} />
     </Camera><Sepia /><Words ls={[l]} subsY={1500} />
+      <Caption text="THE SETUP" sub="A fake “Ray” in Ray's vest — right in front of the camera" from={2} />
     </>);
   },
   /* пятница, ночная смена: Рэй идёт к складу */
@@ -689,7 +699,8 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const f = useCurrentFrame();
     return (<Camera dur={d} zoom={[1.06, 1]}>
       <BG blur={6}><Warehouse /></BG>
-      <R name="mitch" {...at('mitch', 540, lin(f, 0, d, 860, 900), 2700)} emotion="sad" eyes="half" seed={41} hide={['acc-can']} tilt={-8} />
+      <R name="mitch" {...at('mitch', 540, lin(f, 0, d, 860, 930), lin(f, 0, d, 2900, 2500))} emotion="worried" eyes={f > d * 0.5 ? 'half' : 'wide'} face={f > d * 0.5 ? 'frown' : 'shock'} seed={41} hide={['acc-can']} tilt={lin(f, 0, d, 0, -10)}
+        la={armMix(easeOut(f, 0, 8, 0, 1), [0, 1], [132, 0.72])} ra={armMix(easeOut(f, 0, 8, 0, 1), [0, 1], [-132, 0.72])} over front />
     </Camera>);
   },
   /* наезд на запись: борода → Рэй трогает подбородок */
@@ -699,26 +710,30 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.03]}><CCTVFace zoom={z} ring={z > 0.6} /></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.08]}>
         <BG blur={8}><Warehouse /></BG>
-        <R name="ray_clean" {...at('ray', 540, 860, 3000)} emotion={f < c + 90 ? 'raised' : 'angry'} eyes="half" face={f < c + 90 ? 'rest' : 'smile'} seed={42} tilt={-4} hold={VEST} ra={[154, 0.6]} over="r" front="r" />
+        <R name="ray_clean" {...at('ray', 540, 860, 3000)} emotion={f < c + 90 ? 'raised' : 'angry'} eyes="half" face={f < c + 90 ? 'rest' : 'smile'} seed={42} tilt={-4} hold={VEST} ra={armMix(lin(f, c + 2, c + 12, 0, 1), [0, 1], [144 + Math.sin(f / 3) * 5, 0.36])} over="r" front="r" />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 340}} />
+      {f > c ? <Sequence from={c}><Caption text="TAPE: BEARD · 2:14 AM" sub="But Ray shaved at midnight — it's NOT him" top={1500} /></Sequence> : null}
     </>);
   },
   /* бейдж */
   35: ({d}) => {
     const f = useCurrentFrame(); const ra: [number, number] = [lin(f, 0, 14, -10, -62), 1];
-    return (<Camera dur={d} zoom={[1, 1.05]}>
+    return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={4}><Warehouse /></BG>
       <R name="ray_clean" x={260} y={2060} h={1750} emotion="sad" eyes="half" seed={43} hold={VEST + (f < 30 ? hBadge(...handPt('ray', 'r', ra[0], ra[1]), 0) : '')} ra={ra} front="r" />
       <R name="carl" x={820} y={2040} h={1750} emotion="neutral" eyes="half" face="smile" seed={44} tilt={-4}
         {...carlFree([-38, 0.9], hTablet(...handPt('carl', 'l', -38, 0.9), -10, 1) + (f >= 30 ? hBadge(handPt('carl', 'l', -38, 0.9)[0], handPt('carl', 'l', -38, 0.9)[1] - 6, 10) : ''))} />
-    </Camera>);
+    </Camera>
+    {f > 26 ? <div style={{position: 'absolute', left: 0, right: 0, top: 620, display: 'flex', justifyContent: 'center'}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 170, color: '#e23b3b', border: '14px solid #e23b3b', borderRadius: 26, padding: '0 40px', transform: `rotate(-12deg) scale(${easeOut(f, 26, 32, 2.2, 1)})`, background: 'rgba(255,255,255,.85)', letterSpacing: 8}}>FIRED</div>
+    </div> : null}</>);
   },
   /* снаружи: ворота, SMS Винса */
   36: ({d}) => {
-    const c = 44; const f = useCurrentFrame();
+    const c = 76; const f = useCurrentFrame();
     return (<>
-      <Seg a={0} b={c}><GateOut d={c} /></Seg>
+      <Seg a={0} b={c}><GateOut d={c} /><Caption text="OUT OF A JOB" sub="Carl framed him. Ray walks out of Northstar" from={4} /></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.04]} shake={f < c + 8 ? 4 : 0}><AbsoluteFill style={{background: '#10141f'}} />
         <PhoneChat title="Unknown" dark msgs={[{text: '3 days, Ray.\nTick tock. 🕒', at: 6}]} /></Camera></Seg>
       <Badge text={DEBT('$5,112', 3, 'NO JOB')} from={c + 16} top={250} />
@@ -811,7 +826,7 @@ const SFX_B: Record<string, Cue[]> = {
   18: [[0, 'creak', 0.3]], 20: [[0, 'heart', 0.4]], 24: [[0, 'buzz', 0.5], [26, 'click', 0.3], [76, 'whoosh', 0.5]], 25: [[0, 'creak', 0.3]],
   26: [[0, 'pop', 0.2]], 27: [[0, 'creak', 0.3]], 28: [[0, 'wind', 0.3], [0, 'drone', 0.4]], 29: [[0, 'forklift', 0.3]], 30: [[0, 'hum', 0.3]],
   31: [[0, 'beep', 0.4]], 33: [[0, 'hum', 0.3]], 34: [[0, 'beep', 0.4], [60, 'heart', 0.5]], 35: [[24, 'click', 0.7]],
-  36: [[0, 'slam', 0.6], [44, 'buzz', 0.6]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+  36: [[0, 'slam', 0.6], [76, 'buzz', 0.6]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 
 const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {

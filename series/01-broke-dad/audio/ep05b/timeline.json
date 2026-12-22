@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration": 131.44,
- "frames": 3943,
+ "duration": 133.54,
+ "frames": 4006,
  "shots": [
   {
    "shot": "c",
@@ -181,43 +181,43 @@
   {
    "shot": 33,
    "start": 100.88,
-   "end": 102.08,
+   "end": 103.08,
    "from": 3026,
-   "frames": 36
+   "frames": 66
   },
   {
    "shot": 34,
-   "start": 102.08,
-   "end": 112.62,
-   "from": 3062,
+   "start": 103.08,
+   "end": 113.62,
+   "from": 3092,
    "frames": 317
   },
   {
    "shot": 35,
-   "start": 112.62,
-   "end": 114.22,
-   "from": 3379,
+   "start": 113.62,
+   "end": 115.22,
+   "from": 3409,
    "frames": 48
   },
   {
    "shot": 36,
-   "start": 114.22,
-   "end": 117.22,
-   "from": 3427,
-   "frames": 90
+   "start": 115.22,
+   "end": 119.32,
+   "from": 3457,
+   "frames": 123
   },
   {
    "shot": "pause",
-   "start": 117.22,
-   "end": 127.84,
-   "from": 3517,
+   "start": 119.32,
+   "end": 129.94,
+   "from": 3580,
    "frames": 318
   },
   {
    "shot": "end",
-   "start": 127.84,
-   "end": 131.44,
-   "from": 3835,
+   "start": 129.94,
+   "end": 133.54,
+   "from": 3898,
    "frames": 108
   }
  ],
@@ -365,15 +365,15 @@
   {
    "line": "34_ray_thought",
    "shot": 34,
-   "start": 102.58,
-   "end": 112.37,
+   "start": 103.58,
+   "end": 113.37,
    "missing": false
   },
   {
    "line": "90_ray",
    "shot": "pause",
-   "start": 117.72,
-   "end": 127.04,
+   "start": 119.82,
+   "end": 129.14,
    "missing": false
   }
  ],
