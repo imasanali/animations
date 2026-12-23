@@ -472,3 +472,42 @@ Who's the bearded guy on the tape? 🧔 Drop your theory 👇 (Part 1 is here: [
 **Настройки загрузки:** как у части 1. Related video — Ep. 5 Part 1. Под частью 1 закрепи: «Part 2 is out 👉 [ссылка]».
 
 **Расписание:** часть 2 через день после части 1, в то же время (12:00–14:00 ET, то есть 20:00–22:00 МСК).
+
+## 7к. Превью сериала («Other Life» trailer, ведущий Hale)
+
+Файл: `preview-otherlife_final.mp4` (0:13). Обложки: `series/01-broke-dad/thumbs/preview-thumb-v.png` (1080×1920) и `preview-thumb-h.png` (1280×720).
+
+**Title:**
+```
+He Died a Billionaire… and Woke Up as a Broke Drunk Dad 😳 | Other Life #shorts
+```
+Запасной вариант:
+```
+Imagine Dying Rich and Waking Up in THIS Body 💀 | Other Life #shorts
+```
+
+**Description:**
+```
+Imagine dying a billionaire… and waking up in the body of a drunk your own family won't even look at.
+
+That's Grant's new life. Now he's Ray: no money, a bookie at the door, a wife who's done and a 7-year-old who drew him crossed out.
+
+OTHER LIFE is an animated mini-series on this channel. New episodes every few days.
+▶ Watch the whole story from Episode 1: https://youtube.com/playlist?list=PLe4txjvywHBY
+
+Hit the playlist before you swipe — you'll like it 👍
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #billionaire #shorts
+```
+
+**Tags:**
+```
+other life, other life series, heywey series, animated story, animated series, animated drama, body swap, billionaire wakes up poor, billionaire reborn, second chance, broke dad, family drama, redemption, cartoon story, animated shorts, storytime, trailer
+```
+
+**Pinned comment:**
+```
+Start here 👉 Episode 1: [ссылка на Ep. 1] · Full playlist: https://youtube.com/playlist?list=PLe4txjvywHBY 🍿
+```
+
+**Настройки загрузки:** как у серий (Film & Animation, «не для детей», синтетический контент — No, плейлист Other Life — **первым** в плейлисте). Related video — Ep. 1. Превью удобно закрепить на главной канала: Customization → Layout → «Video spotlight» → трейлер для новых зрителей.

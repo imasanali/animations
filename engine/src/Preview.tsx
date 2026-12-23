@@ -171,3 +171,41 @@ export const PreviewOtherLife: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- Обложки превью ---------- */
+import {Rig} from './characters/Rig';
+import './ep04/rigfix';
+const atR = (name: string, cx: number, cy: number, h: number) => ({name, x: cx, y: cy + (h * (490 - 110)) / 520, h});
+const TTag: React.FC<{text: string; bg: string; color?: string; size: number; rot?: number; style?: React.CSSProperties}> = ({text, bg, color = '#111', size, rot = 0, style}) => (
+  <div style={{position: 'absolute', fontFamily: FONT, fontWeight: 800, fontSize: size, color, background: bg, padding: `${size * 0.08}px ${size * 0.35}px`, border: `${size * 0.09}px solid #000`, borderRadius: size * 0.22, transform: `rotate(${rot}deg)`, boxShadow: `0 ${size * 0.12}px 0 rgba(0,0,0,.45)`, whiteSpace: 'nowrap', ...style}}>{text}</div>
+);
+const StaticHost: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <div style={{position: 'absolute', left: x, top: y}} dangerouslySetInnerHTML={{__html: HOST_SVG.replace('__MOUTH__', '<path d="M 182 177 Q 202 196 222 173 Q 203 174 182 177 Z" fill="#5a1f1a" stroke="#8d5524" stroke-width="3" stroke-linejoin="round"/>').replace('width="400" height="760"', `width="${400 * s}" height="${760 * s}"`)}} />
+);
+const Split: React.FC<{w: number; h: number}> = ({w, h}) => (
+  <AbsoluteFill>
+    <div style={{position: 'absolute', left: 0, top: 0, width: w / 2, height: h, background: 'linear-gradient(160deg, #ffd23f 0%, #f59e0b 100%)'}} />
+    <div style={{position: 'absolute', left: w / 2, top: 0, width: w / 2, height: h, background: 'linear-gradient(160deg, #3b3f4a 0%, #14161c 100%)'}} />
+    <div style={{position: 'absolute', left: w / 2 - 8, top: 0, width: 16, height: h, background: '#000', transform: 'skewX(-6deg)'}} />
+  </AbsoluteFill>
+);
+export const ThumbPreviewV: React.FC = () => (
+  <AbsoluteFill style={{overflow: 'hidden'}}>
+    <Split w={1080} h={1920} />
+    <Rig {...atR('grant', 280, 1080, 2500)} emotion="happy" eyes="wide" face="smile" seed={2} idle={0} tilt={-5} />
+    <Rig {...atR('ray', 800, 1080, 2500)} emotion="sad" eyes="half" face="frown" seed={3} idle={0} tilt={5} />
+    <TTag text="BILLIONAIRE" bg="#fff" size={60} rot={-5} style={{left: 70, top: 1640}} />
+    <TTag text="BROKE DAD" bg="#ff4b3e" color="#fff" size={60} rot={5} style={{left: 620, top: 1640}} />
+    <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 150, lineHeight: 0.98, color: '#fff', ...st(24), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>HE DIED<br />RICH…<br /><span style={{color: '#ff4b3e'}}>WOKE UP<br />BROKE</span></div>
+    <TTag text="▶ OTHER LIFE" bg={YELLOW} size={70} rot={-3} style={{left: 290, top: 1790}} />
+  </AbsoluteFill>
+);
+export const ThumbPreviewH: React.FC = () => (
+  <AbsoluteFill style={{overflow: 'hidden'}}>
+    <Split w={1280} h={720} />
+    <Rig {...atR('grant', 250, 330, 900)} emotion="happy" eyes="wide" face="smile" seed={2} idle={0} tilt={-5} />
+    <Rig {...atR('ray', 1030, 330, 900)} emotion="sad" eyes="half" face="frown" seed={3} idle={0} tilt={5} />
+    <div style={{position: 'absolute', left: 380, right: 380, top: 120, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 96, lineHeight: 0.98, color: '#fff', ...st(17), textShadow: '0 9px 0 rgba(0,0,0,.55)'}}>HE DIED<br />RICH…<br /><span style={{color: '#ff4b3e'}}>WOKE UP BROKE</span></div>
+    <TTag text="▶ OTHER LIFE" bg={YELLOW} size={52} rot={-3} style={{left: 480, top: 560}} />
+  </AbsoluteFill>
+);
