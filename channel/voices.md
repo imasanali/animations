@@ -1,0 +1,18 @@
+# Голоса ElevenLabs
+
+API-ключ хранится в настройках облачного окружения «Animations» (секрет для api.elevenlabs.io, заголовок xi-api-key) — в коде и в репозитории его нет. Модель: `eleven_v4`.
+
+| Персонаж | Голос | voice_id |
+|---|---|---|
+| Ray / Grant | James Asher - Warm | `eAfWChXHgEDRml6UPX9A` |
+| Dana | Ivanna - Seductive & Intimate | `tQ4MEZFJOzsahSEEZtHK` |
+| Carl | Odom - Upbeat, Energetic, Playful | `7zoixx2reelPHqsL6WsW` |
+| Ведущий Hale (превью) | Hale - Expressive, Deep and Emotive | `wWWn96OtTHu1sn8SRGEr` |
+| Lily | Cherry Twinkle - Bubbly and Sweet | `XJ2fW4ybq7HouelYYGcL` |
+| Mitch | Wyatt - Wise Rustic Cowboy | `YXpFCvM1S3JbWEJhoskW` |
+| Mrs. Patterson | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` |
+
+Пример запроса:
+```bash
+curl -s https://api.elevenlabs.io/v1/text-to-speech/<voice_id>?output_format=mp3_44100_128 -H 'Content-Type: application/json' -d '{"text":"...","model_id":"eleven_v4"}' -o line.mp3
+```
