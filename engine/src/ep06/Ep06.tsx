@@ -256,7 +256,7 @@ const Lanyard: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =>
   <g transform={`translate(${x},${y}) scale(${s})`}><path d="M-120 0 Q-80 -60 0 -20 Q80 30 130 -10" fill="none" stroke="#2f6db5" strokeWidth="14" strokeLinecap="round" /><rect x="120" y="-24" width="26" height="30" rx="6" fill="#c9ced6" stroke={O} strokeWidth="5" /></g>
 );
 /** рисунок Лили «WANTED: BEARD MAN»; draw 0..1 — дорисовывается; caught — штамп */
-const Wanted: React.FC<{x: number; y: number; s?: number; rot?: number; draw?: number; caught?: number}> = ({x, y, s = 1, rot = 0, draw = 1, caught = 0}) => {
+export const Wanted: React.FC<{x: number; y: number; s?: number; rot?: number; draw?: number; caught?: number}> = ({x, y, s = 1, rot = 0, draw = 1, caught = 0}) => {
   const p = (k: number) => Math.max(0, Math.min(1, (draw - k) * 5));
   return (<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} strokeLinecap="round" strokeLinejoin="round">
     <rect x="-200" y="-260" width="400" height="520" fill="#fbfaf5" stroke={O} strokeWidth="8" />
@@ -290,7 +290,7 @@ const VanPhoto: React.FC<{k?: number}> = ({k = 1}) => {
   </AbsoluteFill>);
 };
 /** доска с уликами в гараже */
-const EvidenceBoard: React.FC<{n?: number}> = ({n = 4}) => (
+export const EvidenceBoard: React.FC<{n?: number}> = ({n = 4}) => (
   <S>
     <rect x="110" y="380" width="860" height="760" rx="14" fill="#b98a55" stroke={O} strokeWidth="12" />
     <rect x="130" y="400" width="820" height="720" fill="#c99d68" />
@@ -364,7 +364,7 @@ const Cam2: React.FC<{give?: number; ring?: boolean}> = ({give = 1, ring}) => {
   </AbsoluteFill>);
 };
 /** планшет Карла: ACCESS REVOKED */
-const Revoked: React.FC<{k?: number}> = ({k = 1}) => {
+export const Revoked: React.FC<{k?: number}> = ({k = 1}) => {
   const f = useCurrentFrame(); const blink = Math.floor(f / 6) % 2;
   return (<AbsoluteFill style={{background: '#120c0c'}}>
     <S>

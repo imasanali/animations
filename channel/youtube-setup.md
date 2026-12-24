@@ -511,3 +511,86 @@ Start here 👉 Episode 1: [ссылка на Ep. 1] · Full playlist: https://y
 ```
 
 **Настройки загрузки:** как у серий (Film & Animation, «не для детей», синтетический контент — No, плейлист Other Life — **первым** в плейлисте). Related video — Ep. 1. Превью удобно закрепить на главной канала: Customization → Layout → «Video spotlight» → трейлер для новых зрителей.
+
+## 7л. Шестая серия, часть 1 («Fired»)
+
+Файл: `ep06a_final.mp4` (1:37). Обложки: `series/01-broke-dad/thumbs/ep06a-thumb-v.png` и `ep06a-thumb-h.png`.
+Концовка без обращения к зрителю, только заставка «PART 2 — TOMORROW».
+
+**Title:**
+```
+They Framed the WRONG Dad… So He Started Investigating 🕵️ | Other Life Ep. 6 Part 1 #shorts
+```
+Запасной вариант:
+```
+His Boss Framed Him. His 7-Year-Old Drew the Real Thief 🧔 | Other Life Ep. 6 Part 1 #shorts
+```
+
+**Description:**
+```
+The tape shows a man with a beard in Ray's vest at 2:14 AM. Ray shaved at midnight. It's NOT him.
+
+Dana swears she saw him in the kitchen. Lily opens the "art department of the investigation" — WANTED: BEARD MAN. Mitch finally talks: the bearded guy is Duane, Carl's brother-in-law. And the van plate is on Ray's phone.
+
+Then the nosiest neighbor on the street opens her notebook: "Dec 19 · 2:14 AM · Kowalski in kitchen. Clean-shaven."
+
+But Carl already knows Mitch visited Ray… 😬
+
+2 days left. $5,112. No job.
+Part 2 tomorrow 👇
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 6, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, framed, fired, investigation, evidence, alibi, nosy neighbor, toxic boss, security camera, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+Mrs. Patterson finally useful? 📓😂 What's Carl going to do to Mitch? 👇
+```
+
+## 7м. Шестая серия, часть 2
+
+Файл: `ep06b_final.mp4` (1:37). Обложки: `series/01-broke-dad/thumbs/ep06b-thumb-v.png` и `ep06b-thumb-h.png`.
+Концовка без обращения к зрителю, только заставка «EPISODE 7 — TOMORROW».
+
+**Title:**
+```
+The Boss Framed Him… Then CAM 2 Caught the Boss 😳 | Other Life Ep. 6 Part 2 #shorts
+```
+Запасной вариант:
+```
+"Already Sent It, Carl." — ACCESS REVOKED 🔴 | Other Life Ep. 6 Part 2 #shorts
+```
+
+**Description:**
+```
+Saturday, 9:50 PM. Mitch goes back to the guard booth. Cam 2, 2:09 AM: Carl hands Ray's vest to Duane by the van.
+
+One email to security. Then Carl walks out to the parking lot: "Trespassing now, Kowalski?"
+"Check your tablet." — ACCESS REVOKED.
+
+Sunday: Ray's badge is back. Lily stamps CAUGHT on her drawing. Dana is baking pie for Monday.
+
+And then a black SUV pulls up outside. Vince: "Late fee — one grand." 
+$6,112. 2 days.
+
+Missed Part 1? Watch it first: [ссылка на Ep. 6 Part 1]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 6 part 2, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, busted, karma, toxic boss caught, security camera, cctv, justice, loan shark, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+"You have no idea whose TVs those were." — whose were they? 🤔 Theories 👇 (Part 1: [ссылка])
+```
