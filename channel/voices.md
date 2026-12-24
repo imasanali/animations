@@ -7,10 +7,13 @@ API-ключ хранится в настройках облачного окр�
 | Ray / Grant | James Asher - Warm | `eAfWChXHgEDRml6UPX9A` |
 | Dana | Ivanna - Seductive & Intimate | `tQ4MEZFJOzsahSEEZtHK` |
 | Carl | Odom - Upbeat, Energetic, Playful | `7zoixx2reelPHqsL6WsW` |
-| Ведущий Hale (превью) | Hale - Expressive, Deep and Emotive | `wWWn96OtTHu1sn8SRGEr` |
+| Mitch | Lucius P - Happy, Cheerful Character | `PbdeBaBBJTgZkIRcTU1J` |
 | Lily | Cherry Twinkle - Bubbly and Sweet | `XJ2fW4ybq7HouelYYGcL` |
-| Mitch | Wyatt - Wise Rustic Cowboy | `YXpFCvM1S3JbWEJhoskW` |
 | Mrs. Patterson | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` |
+| Earl (ломбард) | Spuds Oxley - Grandpa | `NOpBlnGInO9m6vDvFkFC` |
+| Vince | Wyatt - Wise Rustic Cowboy | `YXpFCvM1S3JbWEJhoskW` |
+| Tasha (кассир) | Sarah - Approachable and Informative | `Nhs7eitvQWFTQBsf0yiT` |
+| Ведущий Hale (превью) | Hale - Expressive, Deep and Emotive | `wWWn96OtTHu1sn8SRGEr` |
 
 Пример запроса:
 ```bash
