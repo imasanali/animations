@@ -1,0 +1,271 @@
+{
+ "episode": "ep06b",
+ "audio_dir": "audio/ep06b",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 27,
+   "items": [
+    {
+     "pause": 0.15
+    },
+    "27_mitch",
+    {
+     "pause": 0.3
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 28,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "28_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 30,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "30_mitch",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "31_ray",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "32_ray_thought",
+    {
+     "pause": 0.6
+    }
+   ],
+   "min": 4.2
+  },
+  {
+   "shot": 33,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 34,
+   "items": [
+    {
+     "pause": 5.2
+    }
+   ],
+   "min": 5.2
+  },
+  {
+   "shot": 35,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "35_mitch",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 36,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 37,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "37_carl",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 38,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "38_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 39,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "39_carl",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 40,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "40_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 41,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "41_mitch",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 42,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 43,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "43_carl",
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 44,
+   "items": [
+    {
+     "pause": 2.4
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 45,
+   "items": [
+    {
+     "pause": 3.8
+    }
+   ],
+   "min": 3.8
+  },
+  {
+   "shot": 46,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "46_dana",
+    {
+     "pause": 0.3
+    },
+    "46_ray",
+    {
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "shot": 47,
+   "items": [
+    {
+     "pause": 2.6
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 48,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "48_vince",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 49,
+   "items": [
+    {
+     "pause": 3.4
+    }
+   ],
+   "min": 3.4
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 4.0
+    }
+   ],
+   "min": 4.0
+  }
+ ]
+}

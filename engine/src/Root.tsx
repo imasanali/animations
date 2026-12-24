@@ -14,6 +14,7 @@ import {PreviewOtherLife, ThumbPreviewV, ThumbPreviewH} from './Preview';
 import {LongCard, LongHookText, LongOutro} from './LongCards';
 import {ThumbEp5aV, ThumbEp5aH, ThumbEp5bV, ThumbEp5bH} from './ThumbsEp5';
 import {Ep05A, Ep05B, EP05A_FRAMES, EP05B_FRAMES} from './ep05/Ep05';
+import {Ep06A, Ep06B, EP06A_FRAMES, EP06B_FRAMES} from './ep06/Ep06';
 import {ThumbEp4aV, ThumbEp4aH, ThumbEp4bV, ThumbEp4bH} from './ThumbsEp4';
 import {ThumbEp3aV, ThumbEp3aH, ThumbEp3bV, ThumbEp3bH} from './ThumbsEp3';
 import {Appeal, APPEAL_FRAMES, ThumbAppealV, ThumbAppealH} from './Appeal';
@@ -25,6 +26,8 @@ export const Root: React.FC = () => (
     <Composition id="ep03b" component={Ep03B} durationInFrames={EP03B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep05a" component={Ep05A} durationInFrames={EP05A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep05b" component={Ep05B} durationInFrames={EP05B_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ep06a" component={Ep06A} durationInFrames={EP06A_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ep06b" component={Ep06B} durationInFrames={EP06B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04a" component={Ep04A} durationInFrames={EP04A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04b" component={Ep04B} durationInFrames={EP04B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="preview-otherlife" component={PreviewOtherLife} durationInFrames={380} fps={30} width={1080} height={1920} />
