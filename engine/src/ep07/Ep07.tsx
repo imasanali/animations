@@ -6,6 +6,7 @@ import dataC from '../data/ep07.json';
 import '../ep03/coat';
 import '../ep04/rigfix';
 import '../ep05/rig5';
+import {CROWD} from './crowd';
 import {Rig, Talk, RigProps} from '../characters/Rig';
 import {RIGS} from '../characters/rigs';
 import {Camera, Grade, YELLOW, FONT} from '../lib/ui';
@@ -528,11 +529,14 @@ const BakeTable: React.FC<{n?: number; sign?: boolean; tag?: string; cubes?: boo
   </g>
 );
 /** очередь силуэтами */
-const Queue: React.FC<{n: number; x0?: number; y?: number; s?: number}> = ({n, x0 = 1150, y = 1640, s = 1}) => {
+const Queue: React.FC<{n: number; x0?: number; y?: number; s?: number; walk?: boolean}> = ({n, x0 = 1150, y = 1640, s = 1, walk}) => {
   const f = useCurrentFrame();
-  const cols = ['#5b6f8f', '#8f5b6f', '#6f8f5b', '#8f7a5b', '#5b8f8a', '#7a5b8f'];
-  return (<S>{Array.from({length: n}).map((_, i) => { const x = x0 - i * 110 * s; const b = Math.sin(f / 5 + i) * 4;
-    return <g key={i} transform={`translate(${x},${y + b}) scale(${s * (1 - i * 0.03)})`}><path d="M-55 0 V-200 Q-55 -250 0 -250 Q55 -250 55 -200 V0 Z" fill={cols[i % 6]} stroke={O} strokeWidth="6" /><circle cx="0" cy="-300" r="48" fill={['#e8b48f', '#a8724f', '#f2cfb0'][i % 3]} stroke={O} strokeWidth="6" />{i % 3 === 0 ? <path d="M-48 -310 Q0 -380 48 -310" fill="#c0c0c8" stroke={O} strokeWidth="5" /> : null}</g>; })}</S>);
+  const ppl = Array.from({length: n}).map((_, i) => ({i, back: i % 2 === 1}));
+  return (<>{[...ppl.filter((p) => p.back), ...ppl.filter((p) => !p.back)].map(({i, back}) => {
+    const name = CROWD[i % CROWD.length]; const kh = back ? 0.9 : 1;
+    return <R key={i} name={name} x={x0 - i * 175 * s} y={y - (back ? 70 * s : 0)} h={1000 * s * kh} walk={walk ? f / 14 + i * 0.3 : undefined}
+      emotion={i % 3 === 0 ? 'happy' : 'neutral'} eyes={i % 4 === 2 ? 'half' : 'open'} face="smile" seed={70 + i} tilt={Math.sin(f / 9 + i) * 3} />;
+  })}</>);
 };
 /** лист предзаказов */
 const PreOrders: React.FC<{n: number; cash: number}> = ({n, cash}) => (
@@ -837,9 +841,9 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     return (<Camera dur={d} zoom={[1.04, 1.1]}>
       <BG blur={1}><Gym /></BG>
       <S><WallClock x={160} y={300} s={0.9} h={11} m={f / 10} /></S>
+      <Queue n={3} x0={-200 + f * 11} y={1330} s={0.62} walk />
       <R name="dana_coat" x={300} y={1520} h={900} emotion="sad" eyes="half" face="frown" seed={23} tilt={8} />
       <R name="ray_clean_coat" x={800} y={1520} h={920} emotion="worried" eyes="half" seed={24} />
-      <Queue n={3} x0={-200 + f * 14} y={1340} s={0.5} />
       <S><BakeTable n={12} tag="0 SOLD" /></S>
     </Camera>);
   },
@@ -956,28 +960,23 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <S><BakeTable n={11} cubes tag="12 LEFT" /><g transform={`translate(${540 + Math.sin(f / 2) * 40},1300)`}><path d="M0 0 L20 -160" stroke="#c9ced6" strokeWidth="18" strokeLinecap="round" /><rect x="10" y="-260" width="30" height="110" rx="10" fill="#3a3a3e" stroke={O} strokeWidth="5" /></g></S>
     </Camera><Words ls={[l]} bubble={{y: 360}} /></>);
   },
-  /* мальчик и мама пробуют */
+  /* девочка и мама пробуют */
   30: ({d}) => {
     const f = useCurrentFrame(); const wow = f > d * 0.55;
+    const em = wow ? 'happy' : 'neutral'; const ey = wow ? 'wide' : 'open';
     return (<><Camera dur={d} zoom={[1, 1.08]}>
       <BG blur={4}><Gym /></BG>
-      <S>
-        <g transform="translate(380,1700)"><path d="M-110 0 V-420 Q-110 -520 0 -520 Q110 -520 110 -420 V0 Z" fill="#8f5b6f" stroke={O} strokeWidth="8" /><circle cx="0" cy="-620" r="110" fill="#e8b48f" stroke={O} strokeWidth="8" /><path d="M-110 -640 Q0 -800 110 -640 L120 -560 Q0 -700 -120 -560 Z" fill="#6b3f2a" stroke={O} strokeWidth="6" />
-          <circle cx="-38" cy="-630" r={wow ? 22 : 12} fill="#fff" stroke={O} strokeWidth="5" /><circle cx="38" cy="-630" r={wow ? 22 : 12} fill="#fff" stroke={O} strokeWidth="5" /><circle cx="-38" cy="-630" r="7" fill={O} /><circle cx="38" cy="-630" r="7" fill={O} />
-          {wow ? <ellipse cx="0" cy="-560" rx="24" ry="30" fill="#7a2a2a" stroke={O} strokeWidth="5" /> : <path d="M-25 -565 q25 12 50 0" stroke={O} strokeWidth="6" fill="none" />}</g>
-        <g transform="translate(720,1760)"><path d="M-80 0 V-260 Q-80 -330 0 -330 Q80 -330 80 -260 V0 Z" fill="#2f6db5" stroke={O} strokeWidth="8" /><circle cx="0" cy="-400" r="80" fill="#f2cfb0" stroke={O} strokeWidth="8" /><circle cx="-26" cy="-410" r="8" fill={O} /><circle cx="26" cy="-410" r="8" fill={O} /><path d="M-26 -370 q26 22 52 0" stroke={O} strokeWidth="6" fill="none" />
-          <path d="M60 -240 L-200 -560" stroke="#f2cfb0" strokeWidth="34" strokeLinecap="round" /><path d="M60 -240 L-200 -560" fill="none" stroke={O} strokeWidth="4" opacity=".3" /></g>
-      </S>
-      {wow ? <SfxWordLite text="MMMM!" /> : null}
-    </Camera></>);
+      <R name="dana_t1" x={360} y={1980} h={1750} emotion={em} eyes={ey} face="smile" seed={41} tilt={wow ? -4 : 2} />
+      <R name="lily_t1" x={760} y={1960} h={1300} emotion={em} eyes={ey} face="smile" seed={42} tilt={wow ? 6 : 0} />
+    </Camera>{wow ? <SfxWordLite text="MMMM!" /> : null}</>);
   },
   /* Паттерсон + пенсионерки */
   31: ({d}) => {
     const [l] = useLines(31); const f = useCurrentFrame(); const w = walkAt(f, 0, d, 1300, 560, 1500, 0.4);
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={2}><Gym /></BG>
-      <R name="patterson_coat" x={w.x + 330} y={1980} h={1250} walk={w.walk} emotion="neutral" eyes="half" face="smile" seed={43} />
-      <R name="patterson" x={w.x + 160} y={1990} h={1350} walk={w.walk} emotion="raised" eyes="open" face="smile" seed={44} />
+      <R name="grant_t1" x={w.x + 360} y={1900} h={1300} walk={w.walk} emotion="happy" eyes="open" face="smile" seed={43} />
+      <R name="dana_t1" x={w.x + 170} y={1950} h={1400} walk={w.walk} emotion="raised" eyes="open" face="smile" seed={44} />
       <R name="patterson_coat" x={w.x} y={2040} h={1650} walk={w.walk} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={45} tilt={-3} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
@@ -1013,8 +1012,8 @@ const SHOT_B: Record<string, React.FC<SP>> = {
     const sheet = svgStr(<g transform={`translate(${handPt('ray', 'r', -150, 0.9).join(',')}) rotate(-8)`}><rect x="-34" y="-46" width="68" height="92" fill={W} stroke={O} strokeWidth="2.5" /><text x="0" y="-28" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="9" fill="#c23b3b">PRE-ORDERS</text></g>);
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <BG blur={4}><Gym /></BG>
+      <Queue n={7} x0={1200} y={1900} s={1.2} />
       <R name="ray_clean_coat" x={540} y={2060} h={1850} talk={talk(l)} emotion="happy" eyes="open" face="smile" seed={47} tilt={-3} ra={[-150, 0.9, true]} hold={sheet} />
-      <Queue n={6} x0={1250} y={1960} s={1.4} />
     </Camera><Words ls={[l]} subsY={1460} />{f < 0 ? null : null}</>);
   },
   36: ({d}) => {
