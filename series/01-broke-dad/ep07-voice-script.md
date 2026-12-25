@@ -25,7 +25,7 @@ Part 1 — кадры 1–25 + пауза, Part 2 — кадры 26–49.
 | `35_ray.wav` | Sold out today. ...Christmas orders, though? Those I can take. | Громко на очередь, весело |
 | `41_ray.wav` | It is. | Тихо, глядя на неё, а не на деньги |
 | `46_ray.wav` | Lily— | Резко, испуганно, обрывается |
-| `90_ray.wav` | Whoa — pause. Zero pies. One hour. ...Double-tap if you think she sells out. Part 2 — faster with your likes. Go! | Прямо в камеру: сначала паника, потом азарт |
+| `90_ray.wav` | Whoa — pause. Zero pies. One hour. ...Double-tap if you think she sells out. More likes — faster Part 2. Go! | Прямо в камеру: сначала паника, потом азарт |
 
 ## DANA
 
