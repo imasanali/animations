@@ -1,0 +1,511 @@
+{
+ "episode": "ep07",
+ "audio_dir": "audio/ep07",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 1,
+   "items": [
+    {
+     "pause": 0.1
+    },
+    "01_patterson",
+    {
+     "pause": 0.3
+    }
+   ],
+   "min": 2.2
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "02_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 4,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "04_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "05_lily",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "items": [
+    {
+     "pause": 2.4
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 7,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "07_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "08_dana",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "09_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "10_dana",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "11_ray",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "items": [
+    {
+     "pause": 1.2
+    },
+    "12_dana",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 15,
+   "items": [
+    {
+     "pause": 3.4
+    }
+   ],
+   "min": 3.4
+  },
+  {
+   "shot": 16,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "16_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "17_lily",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "items": [
+    {
+     "pause": 2.0
+    }
+   ],
+   "min": 2.0
+  },
+  {
+   "shot": 20,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 21,
+   "items": [
+    {
+     "pause": 0.5
+    },
+    "21_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "items": [
+    {
+     "pause": 1.2
+    },
+    "22a_patterson",
+    {
+     "pause": 0.3
+    },
+    "22_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "items": [
+    {
+     "pause": 3.2
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 24,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 25,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "25_ray_thought",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 28,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "28_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "29_ray_thought",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "items": [
+    {
+     "pause": 2.8
+    }
+   ],
+   "min": 2.8
+  },
+  {
+   "shot": 31,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "31_patterson",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "items": [
+    {
+     "pause": 3.2
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 33,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "33_mitch",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 34,
+   "items": [
+    {
+     "pause": 2.6
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 35,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "35_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 36,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 37,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "37_patterson",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 38,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "38_dana",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "shot": 39,
+   "items": [
+    {
+     "pause": 1.0
+    },
+    "39_dana",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 40,
+   "items": [
+    {
+     "pause": 2.6
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": 41,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "41_dana",
+    {
+     "pause": 0.4
+    },
+    "41_ray",
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 42,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 43,
+   "items": [
+    {
+     "pause": 2.4
+    }
+   ],
+   "min": 2.4
+  },
+  {
+   "shot": 44,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "44_vince",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 45,
+   "items": [
+    {
+     "pause": 2.0
+    }
+   ],
+   "min": 2.0
+  },
+  {
+   "shot": 46,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "46_ray",
+    {
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "shot": 47,
+   "items": [
+    {
+     "pause": 2.8
+    }
+   ],
+   "min": 2.8
+  },
+  {
+   "shot": 48,
+   "items": [
+    {
+     "pause": 1.4
+    },
+    "48_lily_thought",
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 49,
+   "items": [
+    {
+     "pause": 2.6
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 4.0
+    }
+   ],
+   "min": 4.0
+  }
+ ]
+}

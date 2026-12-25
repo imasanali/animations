@@ -2,6 +2,7 @@ import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, Easing, Freeze, spring} from 'remotion';
 import dataA from '../data/ep07a.json';
 import dataB from '../data/ep07b.json';
+import dataC from '../data/ep07.json';
 import '../ep03/coat';
 import '../ep04/rigfix';
 import '../ep05/rig5';
@@ -29,13 +30,15 @@ type Line = {line: string; shot: number | string; start: number; end: number; mi
 type ShotD = {shot: number | string; start: number; end: number; from: number; frames: number};
 type Data = {duration: number; shots: ShotD[]; lines: Line[]};
 const FPS = 30;
-const PARTS: Record<'a' | 'b', {data: Data; pub: string}> = {
+const PARTS: Record<'a' | 'b' | 'c', {data: Data; pub: string}> = {
+  c: {data: dataC as unknown as Data, pub: 'ep07'},
   a: {data: dataA as unknown as Data, pub: 'ep07a'},
   b: {data: dataB as unknown as Data, pub: 'ep07b'},
 };
 export const EP07A_FRAMES = Math.round(dataA.duration * FPS);
 export const EP07B_FRAMES = Math.round(dataB.duration * FPS);
-const PartCtx = createContext<'a' | 'b'>('a');
+export const EP07_FRAMES = Math.round(dataC.duration * FPS);
+const PartCtx = createContext<'a' | 'b' | 'c'>('a');
 
 type L = {name: string; from: number; to: number; text: string; words: number[]; visemes: [number, string][]; thought: boolean; missing: boolean};
 const useLines = (n: number | string): L[] => {
@@ -619,7 +622,7 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       <Seg a={q * 2} b={d}><Camera dur={d - q * 2} zoom={[1, 1.06]}><KitchenMorning digit="2" blur={6} /><Night a={0.3} /></Camera><DebtJump at={6} days={2} /></Seg>
       <AbsoluteFill style={{background: 'rgba(120,90,40,.18)', mixBlendMode: 'multiply'}} />
       <Words ls={[l]} bubble={{y: 460}} />
-      <SeriesTag text="OTHER LIFE · EP 7 · PART 1" from={4} />{f < 0 ? null : null}
+      <SeriesTag text={useContext(PartCtx) === 'c' ? 'OTHER LIFE · EPISODE 7' : 'OTHER LIFE · EP 7 · PART 1'} from={4} />{f < 0 ? null : null}
     </>);
   },
   3: ({d}) => (<>
@@ -1160,17 +1163,18 @@ const SFX_B: Record<string, Cue[]> = {
   end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 
-const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
+const Episode: React.FC<{part: 'a' | 'b' | 'c'}> = ({part}) => {
   const {data, pub} = PARTS[part];
-  const SHOT = part === 'a' ? SHOT_A : SHOT_B; const SFX = part === 'a' ? SFX_A : SFX_B;
+  const SHOT = part === 'a' ? SHOT_A : part === 'b' ? SHOT_B : {...SHOT_A, ...SHOT_B}; const SFX = part === 'a' ? SFX_A : part === 'b' ? SFX_B : {...SFX_A, ...SFX_B};
   const speaking = (fr: number) => data.lines.some((l) => !l.missing && fr >= l.start * FPS - 6 && fr <= l.end * FPS + 6);
   const T = Math.round(data.duration * FPS);
   const fromOf = (id: string) => data.shots.find((s) => String(s.shot) === id)!.from;
-  const m0 = part === 'a' ? fromOf('3') : fromOf('28');
+  const m0 = part === 'b' ? fromOf('28') : fromOf('3');
   const tense = part === 'a' ? fromOf('24') : fromOf('42');
   const stop = part === 'a' ? fromOf('pause') : fromOf('48');
+  const lull = part === 'c' ? [fromOf('24'), fromOf('28')] : null;
   const endFrom = fromOf('end');
-  const night = part === 'a' ? ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '14', '15', '16', '17', '18', '19'] : ['48', '49'];
+  const night = part === 'c' ? ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '14', '15', '16', '17', '18', '48', '49'] : part === 'a' ? ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '14', '15', '16', '17', '18', '19'] : ['48', '49'];
   return (
     <PartCtx.Provider value={part}>
       <AbsoluteFill style={{background: '#000'}}>
@@ -1191,10 +1195,10 @@ const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
         ))}
         <Sequence from={0} durationInFrames={m0}><Audio src={staticFile('sfx/drone.wav')} volume={0.25} loop /></Sequence>
         <Sequence from={m0} durationInFrames={tense - m0 + 10}>
-          <Audio src={staticFile('music/theme.wav')} volume={(f) => (speaking(f + m0) ? 0.08 : 0.18) * interpolate(f, [0, 30, tense - m0 - 20, tense - m0], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+          <Audio src={staticFile('music/theme.wav')} loop volume={(f) => (speaking(f + m0) ? 0.08 : 0.18) * interpolate(f, [0, 30, tense - m0 - 20, tense - m0], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (lull ? interpolate(f + m0, [lull[0] - 20, lull[0], lull[1] - 10, lull[1] + 20], [1, 0.25, 0.25, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1)} />
         </Sequence>
         <Sequence from={tense} durationInFrames={stop - tense}><Audio src={staticFile('sfx/drone.wav')} volume={0.3} loop /></Sequence>
-        {part === 'b' ? <Sequence from={stop} durationInFrames={endFrom - stop}><Audio src={staticFile('music/theme.wav')} volume={(f) => 0.06 * interpolate(f, [0, 30], [0, 1], {extrapolateRight: 'clamp'})} /></Sequence> : null}
+        {part !== 'a' ? <Sequence from={stop} durationInFrames={endFrom - stop}><Audio src={staticFile('music/theme.wav')} volume={(f) => 0.06 * interpolate(f, [0, 30], [0, 1], {extrapolateRight: 'clamp'})} /></Sequence> : null}
         <Sequence from={endFrom} durationInFrames={T - endFrom}><Audio src={staticFile('music/theme.wav')} volume={(f) => 0.2 * interpolate(f, [0, 10, T - endFrom - 20, T - endFrom], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
       </AbsoluteFill>
     </PartCtx.Provider>
@@ -1202,3 +1206,4 @@ const Episode: React.FC<{part: 'a' | 'b'}> = ({part}) => {
 };
 export const Ep07A: React.FC = () => <Episode part="a" />;
 export const Ep07B: React.FC = () => <Episode part="b" />;
+export const Ep07C: React.FC = () => <Episode part="c" />;
