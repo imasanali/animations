@@ -431,7 +431,7 @@ const EvidenceIcons: React.FC<{ats: number[]}> = ({ats}) => {
 /* ===================================== EP 7: НОВЫЕ ПРОПСЫ ===================================== */
 const W = '#fbfaf5';
 /** пирог с решёткой; cut — вырезан кусок */
-const Pie: React.FC<{x: number; y: number; s?: number; cut?: boolean; steam?: boolean}> = ({x, y, s = 1, cut, steam}) => {
+export const Pie: React.FC<{x: number; y: number; s?: number; cut?: boolean; steam?: boolean}> = ({x, y, s = 1, cut, steam}) => {
   const f = useCurrentFrame();
   return (<g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeLinejoin="round">
     <ellipse cx="0" cy="22" rx="150" ry="40" fill="#c9ced6" strokeWidth="6" />
@@ -496,7 +496,7 @@ const PriceSheet: React.FC<{k: number}> = ({k}) => (
   </g>
 );
 /** спортзал школы с ярмаркой */
-const Gym: React.FC = () => (<>
+export const Gym: React.FC = () => (<>
   <rect width="1080" height="1920" fill="#e8dcc0" />
   {Array.from({length: 10}).map((_, i) => <rect key={i} x="0" y={i * 120} width="1080" height="60" fill="#e0d2b4" />)}
   <rect x="0" y="380" width="1080" height="40" fill="#2f6db5" />
@@ -638,7 +638,7 @@ const Pillar: React.FC<{x1?: number}> = ({x1 = 430}) => (<g>
   <rect x={x1 - 26} y="0" width="26" height="1920" fill="#000" opacity=".18" />
 </g>);
 /** окно внедорожника крупно: тонированное стекло, силуэт водителя, стекло уходит в дверь */
-const VinceWindow: React.FC<{open: number; talkK?: number}> = ({open, talkK = 0}) => {
+export const VinceWindow: React.FC<{open: number; talkK?: number}> = ({open, talkK = 0}) => {
   const f = useCurrentFrame(); const gTop = 470 + open * 700;
   const OPEN = 'M120 1170 L250 520 Q270 470 330 470 H1080 V1170 Z';
   return (<S>

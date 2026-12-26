@@ -594,3 +594,46 @@ other life, other life episode 6 part 2, heywey series, animated story, animated
 ```
 "You have no idea whose TVs those were." — whose were they? 🤔 Theories 👇 (Part 1: [ссылка])
 ```
+
+## 7н. Седьмая серия (одно видео)
+
+Файл: `ep07_final.mp4` (2:58). Обложки: `series/01-broke-dad/thumbs/ep07-thumb-v.png` и `ep07-thumb-h.png`.
+Первая серия одним видео (до 3:00). Концовка без обращения к зрителю, только заставка «EPISODE 8 — TOMORROW».
+
+**Title:**
+```
+She Hasn't Baked in 7 Years… Then She SOLD OUT 🥧 | Other Life Ep. 7 #shorts
+```
+Запасной вариант:
+```
+Pie Money? Cute. — He Pulled Up at the School 😳 | Other Life Ep. 7 #shorts
+```
+
+**Description:**
+```
+$6,112. One day left. The math doesn't work.
+
+Lily's school has a winter fair on Sunday. Dana was the 2014 State Champion — and she hasn't baked in seven years.
+"I was a different person." — "So was I."
+
+One night, twelve apple pies, $35 each. Free samples, Mrs. Patterson's phone network… and a line across the whole gym. SOLD OUT. $1,240.
+
+Then a black SUV pulls up in the school parking lot. The window goes down halfway.
+"Monday — all of it. Or I start asking your wife."
+And Lily heard everything.
+
+Missed Episode 6? Watch it first: [ссылка на Ep. 6 Part 2]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 7, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, bake sale, apple pie, sold out, family comeback, loan shark, school fair, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+Lily heard everything. What will she do in Episode 8? 👀 Theories 👇
+```
