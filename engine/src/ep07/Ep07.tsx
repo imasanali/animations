@@ -6,7 +6,7 @@ import dataC from '../data/ep07.json';
 import '../ep03/coat';
 import '../ep04/rigfix';
 import '../ep05/rig5';
-import {CROWD} from './crowd';
+import {CROWD} from './townsfolk';
 import {Rig, Talk, RigProps} from '../characters/Rig';
 import {RIGS} from '../characters/rigs';
 import {Camera, Grade, YELLOW, FONT} from '../lib/ui';
@@ -515,29 +515,183 @@ const Gym: React.FC = () => (<>
   {/* трибуны */}
   {[0, 1, 2].map((i) => <rect key={i} x="-20" y={980 + i * 90} width="1120" height="24" fill="#b07b4a" stroke={O} strokeWidth="5" />)}
 </>);
-/** стол ярмарки; n — сколько пирогов осталось */
-const BakeTable: React.FC<{n?: number; sign?: boolean; tag?: string; cubes?: boolean; x?: number}> = ({n = 12, sign = true, tag, cubes, x = 540}) => (
-  <g transform={`translate(${x - 540},0)`}>
-    {sign ? <ChampSign x={540} y={1180} s={0.6} rot={-3} /> : null}
-    {Array.from({length: Math.min(n, 6)}).map((_, i) => <Pie key={'t' + i} x={260 + (i % 3) * 280} y={1430 - 60} s={0.62} />)}
-    {Array.from({length: Math.max(0, Math.min(n, 12) - 6)}).map((_, i) => <Pie key={'b' + i} x={260 + (i % 3) * 280} y={1430 - 14} s={0.62} />)}
-    {cubes ? <g>{Array.from({length: 10}).map((_, i) => <g key={i} transform={`translate(${380 + i * 34},${1470})`}><rect x="-12" y="-12" width="24" height="24" fill="#d99a4a" stroke={O} strokeWidth="3" /><line x1="0" y1="-12" x2="0" y2="-40" stroke="#c9a46a" strokeWidth="4" /></g>)}<rect x="360" y="1500" width="360" height="40" fill={W} stroke={O} strokeWidth="4" /><text x="540" y="1530" textAnchor="middle" fontFamily="PatrickHand" fontSize="34">FREE TASTE</text></g> : null}
-    <rect x="80" y="1440" width="920" height="60" fill="#f3f3f0" stroke={O} strokeWidth="8" />
-    <path d="M80 1500 L120 1760 M1000 1500 L960 1760" stroke={O} strokeWidth="14" />
-    <rect x="80" y="1500" width="920" height="120" fill="#c23b3b" opacity=".85" stroke={O} strokeWidth="6" />
+const SNOW = '#f4f7fa';
+/* ===== EP7 FIX: helpers ===== */
+/** угол и укорочение руки (la/ra), чтобы кисть попала в точку экрана (X, Y) */
+const armTo = (name: string, x: number, y: number, h: number, side: 'l' | 'r', X: number, Y: number): [number, number] => {
+  const kid = name.startsWith('lily');
+  const [sx0, sy, hx0, hy] = kid ? [152, 346, 138, 428] : [134, 184, 119, 308];
+  const sc = h / 520; const rx = 180 + (X - x) / sc; const ry = 490 - (y - Y) / sc;
+  const sx = side === 'l' ? sx0 : 360 - sx0; const bx = side === 'l' ? hx0 - sx0 : sx0 - hx0; const by = hy - sy;
+  const dx = rx - sx, dy = ry - sy; const L = Math.hypot(dx, dy);
+  const k = Math.max(0.35, Math.min(1, Math.sqrt(Math.max(0, L * L - bx * bx)) / by));
+  return [((Math.atan2(dy, dx) - Math.atan2(by * k, bx)) * 180) / Math.PI, k];
+};
+const mixArm = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const PIEBOX = (cx: number, cy: number, s = 1) => svgStr(<g transform={`translate(${cx},${cy}) scale(${s})`} stroke={O} strokeWidth="2.2" strokeLinejoin="round">
+  <path d="M-34 -10 L-28 -22 H28 L34 -10 Z" fill="#efe6d6" /><rect x="-34" y="-10" width="68" height="30" rx="3" fill="#fbfaf5" />
+  <ellipse cx="0" cy="-16" rx="18" ry="4" fill="#d99a4a" strokeWidth="1.4" /><path d="M-34 4 H34" stroke="#c23b3b" strokeWidth="3" />
+</g>);
+const CASH = (cx: number, cy: number, rot = 0) => svgStr(<g transform={`translate(${cx},${cy}) rotate(${rot})`} stroke={O} strokeWidth="1.8"><rect x="-22" y="-11" width="44" height="22" rx="2" fill="#8fc38f" /><rect x="-18" y="-7" width="44" height="22" rx="2" fill="#a8d8a0" /><circle cx="4" cy="4" r="4.5" fill="none" strokeWidth="1.4" /></g>);
+const CUBE = (cx: number, cy: number, s = 1) => svgStr(<g transform={`translate(${cx},${cy}) scale(${s})`}><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#e0a85a" stroke={O} strokeWidth="1.8" /><rect x="-7" y="-7" width="14" height="5" fill="#b8642e" /><line x1="0" y1="-7" x2="2" y2="-22" stroke="#c9a46a" strokeWidth="2" /></g>);
+const TRAY = (cx: number, cy: number, n: number) => svgStr(<g transform={`translate(${cx},${cy})`} stroke={O} strokeWidth="2"><ellipse cx="0" cy="0" rx="40" ry="10" fill="#e8ebee" />{Array.from({length: n}).map((_, i) => <rect key={i} x={-30 + (i % 5) * 13} y={-12 - Math.floor(i / 5) * 7} width="10" height="9" rx="1.5" fill="#e0a85a" strokeWidth="1.4" />)}</g>);
+const KNIFE = (cx: number, cy: number, rot: number) => svgStr(<g transform={`translate(${cx},${cy}) rotate(${rot})`} stroke={O} strokeWidth="1.8"><rect x="-4" y="-4" width="8" height="18" rx="2" fill="#3a2a20" /><path d="M-4 14 L4 14 L3 46 Q0 50 -4 44 Z" fill="#dfe4ea" /></g>);
+/** ускоренная перемотка */
+const FastFwd: React.FC = () => {
+  const f = useCurrentFrame();
+  return <div style={{position: 'absolute', right: 60, top: 240, fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', background: 'rgba(0,0,0,.55)', borderRadius: 16, padding: '6px 22px', opacity: Math.floor(f / 8) % 2 ? 1 : 0.75}}>▶▶ ×4</div>;
+};
+
+/** стол ярмарки: столешница в перспективе, пироги стоят на ней; n — сколько пирогов осталось */
+const BakeTable: React.FC<{n?: number; sign?: boolean; tag?: string; cubes?: boolean; x?: number}> = ({n = 12, sign = true, tag, cubes, x = 540}) => {
+  const back = Array.from({length: 6}).map((_, i) => ({x: 190 + i * 140, y: 1366}));
+  const front = Array.from({length: 6}).map((_, i) => ({x: 260 + i * 140, y: 1412}));
+  const slots = [...back, ...front]; const shown = slots.slice(0, Math.max(0, Math.min(12, n)));
+  return (<g transform={`translate(${x - 540},0)`}>
+    <path d="M120 1330 H960 L1000 1440 H80 Z" fill="#f6f4ee" stroke={O} strokeWidth="8" strokeLinejoin="round" />
+    <path d="M140 1345 H940" stroke="#e2ddd0" strokeWidth="4" />
+    {sign ? <ChampSign x={540} y={1190} s={0.56} rot={-3} /> : null}
+    {cubes ? <g transform="translate(540,1300)"><ellipse cx="0" cy="0" rx="120" ry="26" fill="#e8ebee" stroke={O} strokeWidth="5" />{Array.from({length: 10}).map((_, i) => <rect key={i} x={-90 + (i % 5) * 38} y={-18 - Math.floor(i / 5) * 16} width="28" height="22" rx="4" fill="#e0a85a" stroke={O} strokeWidth="3" />)}</g> : null}
+    {shown.filter((p) => p.y < 1400).map((p, i) => <Pie key={'b' + i} x={p.x} y={p.y} s={0.5} />)}
+    {shown.filter((p) => p.y > 1400).map((p, i) => <Pie key={'f' + i} x={p.x} y={p.y} s={0.5} />)}
+    <rect x="80" y="1440" width="920" height="26" fill="#f3f3f0" stroke={O} strokeWidth="7" />
+    <path d="M80 1466 H1000 L990 1640 H90 Z" fill="#c23b3b" stroke={O} strokeWidth="7" strokeLinejoin="round" />
+    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${170 + i * 150} 1470 Q${160 + i * 150} 1560 ${172 + i * 150} 1636`} fill="none" stroke="#9a2a2a" strokeWidth="5" />)}
+    <path d="M110 1640 L118 1790 M970 1640 L962 1790" stroke={O} strokeWidth="14" strokeLinecap="round" />
+    {cubes ? <g transform="translate(540,1560)"><rect x="-170" y="-34" width="340" height="68" rx="10" fill={W} stroke={O} strokeWidth="5" /><text x="0" y="16" textAnchor="middle" fontFamily="PatrickHand" fontSize="48">FREE TASTE</text></g> : null}
     {tag ? <g transform="translate(860,1560) rotate(-6)"><rect x="-120" y="-50" width="240" height="100" rx="12" fill={W} stroke={O} strokeWidth="6" /><text x="0" y="22" textAnchor="middle" fontFamily="Rubik" fontWeight="900" fontSize={tag.length > 8 ? 40 : 54} fill={tag.includes('SOLD OUT') ? '#c23b3b' : '#111'}>{tag}</text></g> : null}
-  </g>
-);
-/** очередь силуэтами */
-const Queue: React.FC<{n: number; x0?: number; y?: number; s?: number; walk?: boolean}> = ({n, x0 = 1150, y = 1640, s = 1, walk}) => {
+  </g>);
+};
+/** люди в зале на заднем плане (дальше стола — меньше) */
+const Queue: React.FC<{n: number; x0?: number; y?: number; s?: number; walk?: boolean; skip?: number}> = ({n, x0 = 1150, y = 1640, s = 1, walk, skip = 0}) => {
   const f = useCurrentFrame();
   const ppl = Array.from({length: n}).map((_, i) => ({i, back: i % 2 === 1}));
   return (<>{[...ppl.filter((p) => p.back), ...ppl.filter((p) => !p.back)].map(({i, back}) => {
-    const name = CROWD[i % CROWD.length]; const kh = back ? 0.9 : 1;
+    const name = CROWD[(i + skip) % CROWD.length]; const kh = (back ? 0.9 : 1) * (0.94 + ((i * 37) % 10) / 100);
     return <R key={i} name={name} x={x0 - i * 175 * s} y={y - (back ? 70 * s : 0)} h={1000 * s * kh} walk={walk ? f / 14 + i * 0.3 : undefined}
-      emotion={i % 3 === 0 ? 'happy' : 'neutral'} eyes={i % 4 === 2 ? 'half' : 'open'} face="smile" seed={70 + i} tilt={Math.sin(f / 9 + i) * 3} />;
+      emotion={i % 3 === 0 ? 'happy' : 'neutral'} eyes={i % 4 === 2 ? 'half' : 'open'} face="smile" seed={70 + i} tilt={Math.sin(f / 9 + i) * 3}
+      la={walk ? undefined : [Math.sin(f / 14 + i) * 6 - 4, 1]} ra={walk ? undefined : [Math.sin(f / 12 + i * 2) * 6 + 4, 1]} />;
   })}</>);
 };
+/** продажи у стола: покупатель подходит, отдаёт деньги, берёт пирог, уходит */
+const Sales: React.FC<{who: string[]; n0: number; per?: number; sales: number; t0?: number; T?: number; bg?: boolean}> = ({who, n0, per = 1, sales, t0 = 6, T = 18, bg = true}) => {
+  const f = useCurrentFrame();
+  const RX = 760, RY = 1700, RH = 1250; const CY = 1880, CH = 1250; const CX = 1060, GAP = 170; const MX = 935, MY = 1240;
+  const raw = f < t0 ? -1 : Math.floor((f - t0) / T); const cur = Math.min(raw, sales); const u = f < t0 ? T : (f - t0) - raw * T;
+  const active = raw >= 0 && raw < sales;
+  const reach = active ? Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 3) / (T - 5)))) : 0; const swapped = u >= T * 0.5;
+  const sold = Math.max(0, Math.min(sales, raw + (active && swapped ? 1 : 0)));
+  const left = Math.max(0, n0 - sold * per);
+  const raRest: [number, number] = [6, 1]; const ra = mixArm(raRest, armTo('ray', RX, RY, RH, 'r', MX, MY), reach);
+  const rh = handPt('ray', 'r', ra[0], ra[1]);
+  const rayHold = active && reach > 0.2 ? (swapped ? CASH(rh[0], rh[1], -12) : PIEBOX(rh[0], rh[1] - 6, per > 1 ? 1.1 : 0.9)) : undefined;
+  const people = who.map((name, k) => {
+    const j = k - cur; let x = CX + GAP * j; let walk: number | undefined; let la: [number, number] | undefined; let ra2: [number, number] | undefined; let hold: string | undefined; let flip = false; let y = CY;
+    if (j >= 0) {
+      const step = raw >= 0 ? easeOut(u, 0, 6, 1, 0) : 0; x = CX + GAP * (j + step); if (raw >= 0 && u < 6) walk = u / 6;
+      if (j === 0 && active) {
+        la = mixArm([-6, 1], armTo(name, x, CY, CH, 'l', MX + 20, MY), reach);
+        const lh = handPt(name, 'l', la[0], la[1]);
+        if (reach > 0.2) hold = swapped ? PIEBOX(lh[0], lh[1] - 6, per > 1 ? 1.1 : 0.9) : CASH(lh[0], lh[1], 12);
+      } else if (j > 0) { la = [Math.sin(f / 11 + k) * 5 - 4, 1]; ra2 = [Math.sin(f / 13 + k) * 5 + 4, 1]; }
+    } else {
+      const g = f - (t0 + k * T + T - 2); if (g < 0) { x = CX; } else { x = CX - g * 34; walk = g / 7; flip = true; y = CY + 30; }
+      la = [-28, 0.72]; ra2 = [28, 0.72]; hold = PIEBOX(180, 262, per > 1 ? 1.1 : 0.95);
+      if (x < -300) return null;
+    }
+    return {k, name, x, y, walk, la, ra: ra2, hold, flip, j};
+  }).filter(Boolean) as {k: number; name: string; x: number; y: number; walk?: number; la?: [number, number]; ra?: [number, number]; hold?: string; flip: boolean; j: number}[];
+  return (<>
+    {bg ? <Queue n={6} x0={700} y={1300} s={0.55} skip={5} /> : null}
+    <R name="dana_coat" x={300} y={RY} h={1230} emotion="happy" eyes="open" face="smile" seed={81} tilt={Math.sin(f / 10) * 3} la={[Math.sin(f / 9) * 8 + 4, 1]} ra={active && swapped ? [-30, 0.8] : [-6, 1]} />
+    <R name="ray_clean_coat" x={RX} y={RY} h={RH} emotion="happy" eyes="open" face="smile" seed={82} tilt={-reach * 6} ra={ra} hold={rayHold} front={reach > 0.1 ? 'r' : undefined} />
+    <S><BakeTable n={left} tag={left > 0 ? `${left} LEFT` : 'SOLD OUT'} /></S>
+    {people.filter((p) => p.j > 0).sort((a, b) => b.j - a.j).map((p) => <R key={p.k} name={p.name} x={p.x} y={p.y} h={CH} walk={p.walk} la={p.la} ra={p.ra} emotion="happy" eyes="open" face="smile" seed={90 + p.k} />)}
+    {people.filter((p) => p.j <= 0).map((p) => <R key={p.k} name={p.name} x={p.x} y={p.y} h={CH} walk={p.walk} flip={p.flip} la={p.la} ra={p.ra} hold={p.hold} front={p.hold ? true : undefined} emotion="happy" eyes={p.j < 0 ? 'closed' : 'open'} face="smile" seed={90 + p.k} />)}
+  </>);
+};
+
+/** внедорожник Винса: правильный масштаб (рост человека ≈ высота машины), водитель виден силуэтом */
+const SUV2: React.FC<{x: number; y: number; s?: number; open?: number; driver?: boolean}> = ({x, y, s = 1, open = 0, driver = true}) => (
+  <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="6" strokeLinejoin="round">
+    <path d="M-300 0 V-150 Q-300 -170 -280 -175 L-200 -190 L-150 -300 Q-140 -320 -110 -320 H200 Q230 -320 240 -300 L280 -200 Q300 -190 300 -170 V0 Z" fill="#14161b" />
+    <path d="M-130 -300 H40 V-200 H-175 Z" fill="#0a0c10" />
+    {driver ? <g opacity={0.55 + open * 0.45} stroke="none"><ellipse cx="-40" cy="-250" rx="30" ry="34" fill="#2a2d36" /><path d="M-78 -268 Q-40 -300 -2 -268 L4 -262 H-84 Z" fill="#050608" /><path d="M-90 -200 Q-40 -232 10 -200 Z" fill="#22252d" /></g> : null}
+    <rect x="-130" y={-300 + 100 * open} width="170" height={100 * (1 - open)} fill="#2b3a4c" opacity=".72" strokeWidth="0" />
+    <path d="M-130 -300 H40 V-200 H-175 Z" fill="none" />
+    <path d="M-110 -290 L-60 -210 M-40 -290 L10 -210" stroke="#fff" strokeWidth="3" opacity={0.18 * (1 - open)} />
+    <path d="M60 -300 H200 L240 -200 H60 Z" fill="#2b3a4c" opacity=".85" />
+    <path d="M-195 -205 L-225 -215 L-232 -190 L-200 -186 Z" fill="#14161b" />
+    <rect x="-300" y="-110" width="600" height="18" fill="#2a2d33" />
+    <path d="M50 -170 H90" stroke="#888" strokeWidth="6" strokeLinecap="round" />
+    <path d="M-290 -150 H-262 V-128 H-290 Z" fill="#f4f1e0" strokeWidth="4" /><path d="M268 -150 H296 V-128 H268 Z" fill="#c23b3b" strokeWidth="4" />
+    <circle cx="-180" cy="0" r="60" fill="#1a1a1a" /><circle cx="180" cy="0" r="60" fill="#1a1a1a" />
+    <circle cx="-180" cy="0" r="24" fill="#666" /><circle cx="180" cy="0" r="24" fill="#666" />
+    <path d="M-300 -180 q140 -30 300 -10" stroke={SNOW} strokeWidth="5" fill="none" opacity=".6" />
+    <ellipse cx="0" cy="62" rx="320" ry="16" fill="#000" opacity=".25" stroke="none" />
+  </g>
+);
+/** кирпичная колонна у входа в школу (передний план) */
+const Pillar: React.FC<{x1?: number}> = ({x1 = 430}) => (<g>
+  <rect x="-20" y="0" width={x1 + 20} height="1920" fill="#a8553c" stroke={O} strokeWidth="10" />
+  {Array.from({length: 26}).map((_, i) => <g key={i}><line x1="-20" y1={i * 76} x2={x1} y2={i * 76} stroke="#8f4530" strokeWidth="5" />{[0, 1, 2].map((k) => <line key={k} x1={(i % 2 ? 70 : 0) + k * 150} y1={i * 76} x2={(i % 2 ? 70 : 0) + k * 150} y2={i * 76 + 76} stroke="#8f4530" strokeWidth="5" />)}</g>)}
+  <rect x={x1 - 26} y="0" width="26" height="1920" fill="#000" opacity=".18" />
+</g>);
+/** окно внедорожника крупно: тонированное стекло, силуэт водителя, стекло уходит в дверь */
+const VinceWindow: React.FC<{open: number; talkK?: number}> = ({open, talkK = 0}) => {
+  const f = useCurrentFrame(); const gTop = 470 + open * 700;
+  const OPEN = 'M120 1170 L250 520 Q270 470 330 470 H1080 V1170 Z';
+  return (<S>
+    <defs><clipPath id="vw-open"><path d={OPEN} /></clipPath></defs>
+    <rect width="1080" height="1920" fill="#6f7a86" />
+    <rect y="0" width="1080" height="380" fill="#cfd9e6" opacity=".5" />
+    {/* крыша и стойки */}
+    <path d="M-40 300 Q540 250 1120 290 V470 H330 Q260 470 240 520 L100 1170 H-40 Z" fill="#14161b" stroke={O} strokeWidth="10" />
+    <g clipPath="url(#vw-open)">
+      <rect width="1080" height="1920" fill="#0b0c10" />
+      {/* салон: подголовник, руль */}
+      <path d="M840 520 Q960 500 1000 600 L1010 900 H830 Z" fill="#17191f" />
+      <ellipse cx="300" cy="1100" rx="210" ry="60" fill="none" stroke="#22252d" strokeWidth="26" />
+      {/* Винс */}
+      <g>
+        <path d="M300 1180 Q330 900 560 880 Q790 900 820 1180 Z" fill="#1d1f26" />
+        <path d="M500 880 L560 960 L620 880" fill="#d9d4c8" stroke="#000" strokeWidth="5" />
+        <path d="M440 1010 Q560 1100 680 1010" fill="none" stroke="#e6b83a" strokeWidth="16" strokeDasharray="22 10" />
+        <path d="M440 1010 Q560 1100 680 1010" fill="none" stroke="#a37a00" strokeWidth="4" />
+        <rect x="518" y="790" width="84" height="100" fill="#b98a66" stroke="#000" strokeWidth="5" />
+        <ellipse cx="560" cy="700" rx="128" ry="150" fill="#c99a78" stroke="#000" strokeWidth="6" />
+        <path d="M432 690 Q560 600 688 690 V560 H432 Z" fill="#000" opacity=".55" />
+        <path d="M455 690 H545 Q548 730 510 734 Q470 734 458 708 Z M575 690 H665 Q662 730 625 734 Q585 734 577 708 Z" fill="#0d0d0f" stroke="#000" strokeWidth="4" />
+        <path d="M545 696 H575" stroke="#000" strokeWidth="6" /><path d="M480 700 L500 690" stroke="#fff" strokeWidth="5" opacity=".7" />
+        <path d={`M505 ${790 + talkK * 3} Q560 ${822 + talkK * 18} 615 ${790 + talkK * 3}`} fill="#f4f0e6" stroke="#000" strokeWidth="6" />
+        <path d="M400 600 Q560 470 720 600 Z" fill="#111" stroke="#000" strokeWidth="5" />
+        <path d="M330 610 Q560 560 790 610 Q800 630 780 636 Q560 600 340 636 Q320 630 330 610 Z" fill="#111" stroke="#000" strokeWidth="5" />
+        <rect x="430" y="585" width="260" height="18" fill="#3a2a20" />
+      </g>
+    </g>
+    {/* стекло: тонировка поверх салона, уходит вниз */}
+    <g clipPath="url(#vw-open)">
+      <rect x="0" y={gTop} width="1080" height={1170 - gTop} fill="#1d2838" opacity=".82" />
+      <path d={`M300 ${gTop + 60} L460 ${gTop + 380} M520 ${gTop + 40} L700 ${gTop + 420}`} stroke="#fff" strokeWidth="10" opacity=".12" />
+      <rect x="0" y={gTop - 8} width="1080" height="16" fill="#3a4250" stroke={O} strokeWidth="4" />
+    </g>
+    {/* рука с перстнями на кромке стекла */}
+    {open > 0.3 ? <g transform={`translate(${760 + Math.sin(f / 20) * 4},${gTop - 4})`}>
+      {[0, 1, 2, 3].map((i) => <path key={i} d={`M${i * 40} 0 q-4 -46 18 -50 q22 4 18 50`} fill="#c99a78" stroke={O} strokeWidth="6" />)}
+      <rect x="40" y="-34" width="38" height="24" rx="8" fill="#e6b83a" stroke={O} strokeWidth="5" /><circle cx="59" cy="-22" r="7" fill="#c23b3b" />
+      <rect x="120" y="-30" width="34" height="20" rx="7" fill="#e6b83a" stroke={O} strokeWidth="5" />
+    </g> : null}
+    {/* дверь */}
+    <path d="M-40 1170 H1120 V1920 H-40 Z" fill="#14161b" stroke={O} strokeWidth="10" />
+    <path d="M-40 1250 Q540 1230 1120 1250" fill="none" stroke="#fff" strokeWidth="6" opacity=".14" />
+    <rect x="800" y="1330" width="180" height="44" rx="14" fill="#2a2d33" stroke={O} strokeWidth="6" />
+    <path d="M-40 1600 H1120" stroke="#000" strokeWidth="6" opacity=".5" />
+    {/* зеркало */}
+    <path d="M110 1090 L20 1060 Q-20 1060 -20 1110 V1230 Q-20 1260 20 1255 L130 1200 Z" fill="#14161b" stroke={O} strokeWidth="8" />
+    <path d="M10 1100 V1220" stroke="#5b7fa8" strokeWidth="14" opacity=".6" />
+  </S>);
+};
+
 /** лист предзаказов */
 const PreOrders: React.FC<{n: number; cash: number}> = ({n, cash}) => (
   <Desk c="#f3f3f0">
@@ -562,35 +716,6 @@ const SchoolLot: React.FC = () => (<>
   <path d="M-20 1160 H1100 V1210 Q540 1240 -20 1210 Z" fill="#f4f7fa" />
   {[0, 1, 2, 3].map((i) => <line key={i} x1={i * 330 + 60} y1="1400" x2={i * 330 - 40} y2="1920" stroke="#fff" strokeWidth="10" opacity=".7" />)}
 </>);
-/** окно внедорожника: Винс частично */
-const VinceWindow: React.FC<{open: number; talkK?: number}> = ({open, talkK = 0}) => {
-  const f = useCurrentFrame(); const glass = 1 - open;
-  return (<S>
-    <rect width="1080" height="1920" fill="#0f1116" />
-    <path d="M-40 420 Q540 360 1120 420 V1500 H-40 Z" fill="#15171c" stroke={O} strokeWidth="10" />
-    <path d="M60 520 H1020 L960 1180 H120 Z" fill="#06070a" stroke={O} strokeWidth="10" />
-    {/* внутри: улыбка в полутени, цепь, рука */}
-    <g opacity={Math.min(1, open * 1.6)}>
-      <path d="M240 1000 Q540 900 840 1000 L880 1180 H200 Z" fill="#1d1f26" />
-      <ellipse cx="540" cy="800" rx="150" ry="175" fill="#24262d" />
-      <path d="M360 700 Q540 560 720 700 L760 720 H320 Z" fill="#111" /><rect x="300" y="700" width="480" height="26" rx="12" fill="#111" />
-      <path d={`M460 ${860 + talkK * 4} Q540 ${900 + talkK * 16} 620 ${860 + talkK * 4}`} fill="#f4f0e6" stroke="#000" strokeWidth="6" />
-      <path d="M380 1040 Q540 1140 700 1040" fill="none" stroke="#e6b83a" strokeWidth="16" strokeDasharray="22 10" />
-      <path d="M380 1040 Q540 1140 700 1040" fill="none" stroke="#a37a00" strokeWidth="4" />
-      <g transform={`translate(${700 + Math.sin(f / 20) * 6},1170) rotate(-8)`}>
-        <path d="M-120 20 Q-120 -40 -60 -50 H110 Q150 -50 150 -10 V40 H-120 Z" fill="#c99a78" stroke={O} strokeWidth="7" />
-        {[-70, -10, 50, 100].map((x, i) => <line key={i} x1={x} y1="-50" x2={x} y2="0" stroke={O} strokeWidth="5" />)}
-        <rect x="-26" y="-64" width="40" height="30" rx="8" fill="#e6b83a" stroke={O} strokeWidth="5" /><circle cx="-6" cy="-50" r="8" fill="#c23b3b" />
-        <rect x="60" y="-64" width="34" height="26" rx="7" fill="#e6b83a" stroke={O} strokeWidth="5" />
-        <path d="M-120 20 L-300 40 V120 L-120 60 Z" fill="#2a2420" stroke={O} strokeWidth="6" />
-      </g>
-    </g>
-    <rect x="120" y={520} width="840" height={660 * glass} fill="#2a3442" opacity=".92" />
-    <rect x="60" y={500 + 660 * glass} width="960" height="24" fill="#2a2d33" />
-    <rect x="-40" y="1180" width="1120" height="740" fill="#111317" stroke={O} strokeWidth="10" />
-    <rect x="780" y="1240" width="160" height="40" rx="10" fill="#2a2d33" stroke={O} strokeWidth="5" />
-  </S>);
-};
 const Tins: React.FC<{x: number; y: number; fall?: number}> = ({x, y, fall = 0}) => (
   <g>{Array.from({length: 5}).map((_, i) => { const t = fall; const dx = t * (i - 2) * 120; const dy = t * (300 + i * 20); const r = t * (i * 70 - 140);
     return <g key={i} transform={`translate(${x + dx},${y - i * 18 * (1 - t) + dy}) rotate(${r})`}><ellipse cx="0" cy="0" rx="110" ry="24" fill="#c9ced6" stroke={O} strokeWidth="6" /><ellipse cx="0" cy="-6" rx="86" ry="16" fill="#e8ebee" /></g>; })}</g>
@@ -617,16 +742,21 @@ const SHOT_A: Record<string, React.FC<SP>> = {
     <HookText lines={['SHE HASN\'T BAKED', <span key="y" style={{color: YELLOW}}>IN 7 YEARS.</span>]} top={680} size={120} />
     <Words ls={[l]} subsY={1760} /></>);
   },
-  /* previously: ACCESS REVOKED → внедорожник → счётчик */
+  /* ХУК: сразу после звонка Винса из Ep6 — Рэй опускает телефон, долг прыгает */
   2: ({d}) => {
-    const [l] = useLines(2); const q = Math.round(d / 3); const f = useCurrentFrame();
+    const [l] = useLines(2); const f = useCurrentFrame();
+    const a = easeOut(f, 6, 26, -158, -40); const k = lin(f, 6, 26, 0.5, 0.62);
     return (<>
-      <Seg a={0} b={q}><Camera dur={q} zoom={[1.1, 1.0]}><Revoked k={1} /></Camera></Seg>
-      <Seg a={q} b={q * 2}><Camera dur={q} zoom={[1, 1.08]}><BG blur={1}><StreetDay plowed={1} /></BG><Night a={0.3} /><S><SUV x={640} y={1640} s={1.1} /></S></Camera></Seg>
-      <Seg a={q * 2} b={d}><Camera dur={d - q * 2} zoom={[1, 1.06]}><KitchenMorning digit="2" blur={6} /><Night a={0.3} /></Camera><DebtJump at={6} days={2} /></Seg>
-      <AbsoluteFill style={{background: 'rgba(120,90,40,.18)', mixBlendMode: 'multiply'}} />
-      <Words ls={[l]} bubble={{y: 460}} />
-      <SeriesTag text={useContext(PartCtx) === 'c' ? 'OTHER LIFE · EPISODE 7' : 'OTHER LIFE · EP 7 · PART 1'} from={4} />{f < 0 ? null : null}
+      <Camera dur={d} zoom={[1.18, 1.04]} origin="50% 40%" shake={f < 10 ? 6 : 0}>
+        <KitchenMorning digit="2" /><Night a={0.45} /><Lamp x={600} y={1150} a={0.35} />
+        <R name="ray_clean" x={600} y={2000} h={1650} emotion={f < 20 ? 'worried' : 'angry'} eyes={f < 20 ? 'wide' : 'half'} face="frown" seed={1} tilt={f < 20 ? -4 : 5}
+          ra={[a, k]} front="r" hold={hPhone(...handPt('ray', 'r', a, k), 0, 1.3)} la={[-40, 0.7]} over="l" />
+        <TableFront y={1460} />
+      </Camera>
+      <DebtJump at={3} days={2} />
+      {f < 60 ? <HookText lines={['+$1,000 FEE.', <span key="m" style={{color: YELLOW}}>BY MONDAY.</span>]} top={1240} size={124} /> : null}
+      {f >= 50 ? <Words ls={[l]} bubble={{y: 460}} /> : null}
+      <SeriesTag text={useContext(PartCtx) === 'c' ? 'OTHER LIFE · EPISODE 7' : 'OTHER LIFE · EP 7 · PART 1'} from={4} />
     </>);
   },
   3: ({d}) => (<>
@@ -827,27 +957,30 @@ const SHOT_A: Record<string, React.FC<SP>> = {
       {f < call ? <Sparkles x={540} y={700} r={300} n={8} /> : null}
     </Camera><Words ls={[lp]} subsY={1500} />{lr ? <Words ls={[lr]} bubble={{y: 360}} /> : null}</>);
   },
-  /* спортзал */
-  23: ({d}) => (<>
-    <Camera dur={d} zoom={[1, 1.06]}>
+  /* спортзал: стоят за столом */
+  23: ({d}) => {
+    const f = useCurrentFrame();
+    return (<><Camera dur={d} zoom={[1, 1.06]}>
       <BG blur={1}><Gym /></BG>
+      <Queue n={5} x0={-200 + f * 6} y={1290} s={0.5} walk skip={2} />
+      <R name="dana_coat" x={300} y={1700} h={1230} emotion="worried" eyes="open" face="smile" seed={21} la={[Math.sin(f / 9) * 6, 1]} ra={[-30 + Math.sin(f / 7) * 8, 0.75]} />
+      <R name="ray_clean_coat" x={780} y={1700} h={1250} emotion="neutral" eyes="open" seed={22} ra={[6, 1]} la={[-4, 1]} />
       <S><BakeTable n={12} tag="12 LEFT" /></S>
-      <R name="dana_coat" x={300} y={1520} h={900} emotion="worried" eyes="open" face="smile" seed={21} />
-      <R name="ray_clean_coat" x={800} y={1520} h={920} emotion="neutral" eyes="open" seed={22} />
-    </Camera><Caption text="SUNDAY · 10:00 AM" sub="Millbrook Elementary Winter Fair" from={4} /></>),
-  /* час — 0 SOLD */
+    </Camera><Caption text="SUNDAY · 10:00 AM" sub="Millbrook Elementary Winter Fair" from={4} /></>);
+  },
+  /* час — 0 SOLD: все проходят мимо */
   24: ({d}) => {
     const f = useCurrentFrame();
     return (<Camera dur={d} zoom={[1.04, 1.1]}>
       <BG blur={1}><Gym /></BG>
       <S><WallClock x={160} y={300} s={0.9} h={11} m={f / 10} /></S>
-      <Queue n={3} x0={-200 + f * 11} y={1330} s={0.62} walk />
-      <R name="dana_coat" x={300} y={1520} h={900} emotion="sad" eyes="half" face="frown" seed={23} tilt={8} />
-      <R name="ray_clean_coat" x={800} y={1520} h={920} emotion="worried" eyes="half" seed={24} />
+      <Queue n={4} x0={1300 - f * 9} y={1290} s={0.5} walk skip={6} />
+      <R name="dana_coat" x={300} y={1700} h={1230} emotion="sad" eyes="half" face="frown" seed={23} tilt={8} la={[-20, 0.7]} ra={[20, 0.7]} />
+      <R name="ray_clean_coat" x={780} y={1700} h={1250} emotion="worried" eyes="half" seed={24} />
       <S><BakeTable n={12} tag="0 SOLD" /></S>
+      <R name="tf_walt" x={-200 + f * 13} y={1900} h={1300} walk={f / 8} emotion="neutral" eyes="half" seed={83} />
     </Camera>);
   },
-  /* Рэй щурится */
   25: ({d}) => {
     const [l] = useLines(25); const f = useCurrentFrame();
     return (<><Camera dur={d} zoom={[1, 1.12]}>
@@ -944,52 +1077,70 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   },
   /* 12 LEFT */
   28: ({d}) => {
-    const [l] = useLines(28); const f = useCurrentFrame();
+    const [l] = useLines(28); const f = useCurrentFrame(); const sp = !!l && f > l.from && f < l.to;
+    const g = sp ? Math.sin(f / 5) : 0;
     return (<><Camera dur={d} zoom={[1, 1.06]}>
       <BG blur={2}><Gym /></BG>
-      <R name="dana_coat" x={260} y={1700} h={1250} emotion="raised" eyes="open" seed={41} tilt={4} />
-      <R name="ray_clean_coat" x={800} y={1700} h={1300} talk={talk(l)} emotion="raised" eyes="open" face="smile" seed={42} tilt={-4} />
+      <R name="dana_coat" x={300} y={1700} h={1230} emotion="raised" eyes="open" seed={41} tilt={4} />
+      <R name="ray_clean_coat" x={780} y={1700} h={1250} talk={talk(l)} emotion="raised" eyes="open" face="smile" seed={42} tilt={-4} ra={[-40 + g * 14, 0.7]} la={[30 - g * 10, 0.75]} />
       <S><BakeTable n={12} tag={f > 20 ? '12 LEFT' : '0 SOLD'} /></S>
     </Camera><Words ls={[l]} subsY={1300} /></>);
   },
-  /* FREE TASTE кубики */
+  /* пробники: Дана режет, Рэй протягивает поднос, прохожая пробует */
   29: ({d}) => {
     const [l] = useLines(29); const f = useCurrentFrame();
-    return (<><Camera dur={d} zoom={[1, 1.1]} origin="50% 75%">
+    const RX = 760, RY = 1700, RH = 1250; const TX = 930, TY = 1250;
+    const ra = armTo('ray', RX, RY, RH, 'r', TX, TY); const rh = handPt('ray', 'r', ra[0], ra[1]);
+    const w = walkAt(f, 10, 50, 1400, 1060, 1250, 0.4);
+    const take = easeOut(f, 56, 70, 0, 1); const toMouth = easeOut(f, 78, 96, 0, 1); const eat = f > 98;
+    const laT = armTo('tf_kate', w.x, 1880, 1250, 'l', TX + 10, TY - 10);
+    const laM = armTo('tf_kate', w.x, 1880, 1250, 'l', w.x - 20, 1880 - 1250 * (490 - 133) / 520);
+    const la = toMouth > 0 ? mixArm(laT, laM, toMouth) : mixArm([-6, 1], laT, take * (f < 76 ? 1 : 1));
+    const lh = handPt('tf_kate', 'l', la[0], la[1]);
+    const chop = Math.max(0, Math.sin(f / 3.2));
+    const dra: [number, number] = armTo('dana', 300, 1700, 1230, 'r', 470, 1300 - chop * 40);
+    const dh = handPt('dana', 'r', dra[0], dra[1]);
+    return (<><Camera dur={d} zoom={[1, 1.08]} origin="60% 70%">
       <BG blur={4}><Gym /></BG>
-      <S><BakeTable n={11} cubes tag="12 LEFT" /><g transform={`translate(${540 + Math.sin(f / 2) * 40},1300)`}><path d="M0 0 L20 -160" stroke="#c9ced6" strokeWidth="18" strokeLinecap="round" /><rect x="10" y="-260" width="30" height="110" rx="10" fill="#3a3a3e" stroke={O} strokeWidth="5" /></g></S>
+      <R name="dana_coat" x={300} y={1700} h={1230} emotion="happy" eyes="half" face="smile" seed={84} ra={dra} front="r" hold={KNIFE(dh[0], dh[1], -20 - chop * 30)} />
+      <R name="ray_clean_coat" x={RX} y={RY} h={RH} emotion="happy" eyes="open" face="smile" seed={85} ra={ra} front="r" hold={TRAY(rh[0], rh[1] - 4, take > 0.5 ? 9 : 10)} />
+      <S><BakeTable n={11} cubes tag="11 LEFT" /></S>
+      <R name="tf_kate" x={w.x} y={1880} h={1250} walk={w.walk} la={la} front="l" hold={take > 0.5 && !eat ? CUBE(lh[0], lh[1] - 4) : undefined}
+        emotion={eat ? 'happy' : 'neutral'} eyes={eat ? 'closed' : 'open'} face="smile" seed={86} tilt={eat ? -6 : 0} />
+      {eat ? <Sparkles x={1000} y={900} r={160} n={6} /> : null}
     </Camera><Words ls={[l]} bubble={{y: 360}} /></>);
   },
-  /* девочка и мама пробуют */
+  /* мама с дочкой пробуют */
   30: ({d}) => {
-    const f = useCurrentFrame(); const wow = f > d * 0.55;
-    const em = wow ? 'happy' : 'neutral'; const ey = wow ? 'wide' : 'open';
+    const f = useCurrentFrame(); const up = easeOut(f, 6, 22, 0, 1); const wow = f > d * 0.55;
+    const em = wow ? 'happy' : 'neutral'; const ey = wow ? 'closed' : 'open';
+    const mx = 380, my = 1980, mh = 1750; const kx = 780, ky = 1960, kh = 1300;
+    const mMouth = armTo('tf_nia', mx, my, mh, 'r', mx + 20, my - mh * (490 - 136) / 520);
+    const mra = mixArm([-6, 1], mMouth, up); const mhd = handPt('tf_nia', 'r', mra[0], mra[1]);
+    const kMouth = armTo('lily_kid', kx, ky, kh, 'l', kx - 10, ky - kh * (490 - 312) / 520);
+    const kla = mixArm([-4, 1], kMouth, easeOut(f, 12, 28, 0, 1)); const khd = handPt('lily_kid', 'l', kla[0], kla[1]);
     return (<><Camera dur={d} zoom={[1, 1.08]}>
       <BG blur={4}><Gym /></BG>
-      <R name="dana_t1" x={360} y={1980} h={1750} emotion={em} eyes={ey} face="smile" seed={41} tilt={wow ? -4 : 2} />
-      <R name="lily_t1" x={760} y={1960} h={1300} emotion={em} eyes={ey} face="smile" seed={42} tilt={wow ? 6 : 0} />
+      <R name="tf_nia" x={mx} y={my} h={mh} emotion={em} eyes={ey} face="smile" seed={41} tilt={wow ? -5 : 2} ra={mra} front="r" hold={f < d * 0.5 ? CUBE(mhd[0], mhd[1] - 6, 1.2) : undefined} />
+      <R name="lily_kid" x={kx} y={ky} h={kh} emotion={em} eyes={wow ? 'wide' : 'open'} face="smile" seed={42} tilt={wow ? 8 : 0} la={kla} front="l" hold={f < d * 0.5 ? CUBE(khd[0], khd[1] - 6, 1.2) : undefined} />
     </Camera>{wow ? <SfxWordLite text="MMMM!" /> : null}</>);
   },
-  /* Паттерсон + пенсионерки */
+  /* Паттерсон ведёт подруг-пенсионеров */
   31: ({d}) => {
-    const [l] = useLines(31); const f = useCurrentFrame(); const w = walkAt(f, 0, d, 1300, 560, 1500, 0.4);
+    const [l] = useLines(31); const f = useCurrentFrame(); const w = walkAt(f, 0, d * 0.8, 1300, 560, 1500, 0.4);
+    const pt = !!l && f > l.from && f < l.to;
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={2}><Gym /></BG>
-      <R name="grant_t1" x={w.x + 360} y={1900} h={1300} walk={w.walk} emotion="happy" eyes="open" face="smile" seed={43} />
-      <R name="dana_t1" x={w.x + 170} y={1950} h={1400} walk={w.walk} emotion="raised" eyes="open" face="smile" seed={44} />
-      <R name="patterson_coat" x={w.x} y={2040} h={1650} walk={w.walk} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={45} tilt={-3} />
+      <R name="tf_walt" x={w.x + 380} y={1880} h={1300} walk={w.walk} emotion="happy" eyes="open" face="smile" seed={43} />
+      <R name="tf_june" x={w.x + 190} y={1930} h={1380} walk={w.walk} emotion="raised" eyes="open" face="smile" seed={44} />
+      <R name="patterson_coat" x={w.x} y={2040} h={1650} walk={w.walk} talk={talk(l)} emotion="angry" eyes="half" face="smile" seed={45} tilt={-3} la={pt ? [60, 0.7] : undefined} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
-  /* очередь растёт */
-  32: ({d}) => {
-    const f = useCurrentFrame(); const n = f < d / 3 ? 12 : f < (2 * d) / 3 ? 7 : 3;
-    return (<Camera dur={d} zoom={[1, 1.05]}>
+  /* продажи: подходят, платят, берут пирог, уходят (ускорено) */
+  32: ({d}) => (<><Camera dur={d} zoom={[1, 1.04]}>
       <BG blur={1}><Gym /></BG>
-      <Queue n={Math.min(10, 3 + Math.floor(f / 8))} x0={1150} y={1560} />
-      <S><BakeTable n={n} tag={`${n} LEFT`} /></S>
-    </Camera>);
-  },
-  /* Митч в очереди */
+      <Sales who={['tf_gus', 'tf_kate', 'tf_dre', 'tf_june', 'tf_lou', 'tf_mei', 'tf_otto', 'tf_rosa', 'tf_zack', 'mitch', 'tf_bea']} n0={11} sales={9} t0={6} T={18} />
+    </Camera><FastFwd /></>),
   33: ({d}) => {
     const [l] = useLines(33);
     return (<><Camera dur={d} zoom={[1, 1.06]}>
@@ -997,16 +1148,14 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <R name="mitch" {...at('mitch', 540, 860, 3000)} talk={talk(l)} emotion="raised" eyes="open" face="smile" seed={46} tilt={-6} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
-  /* SOLD OUT */
+  /* Митч берёт последние два — SOLD OUT */
   34: ({d}) => {
     const f = useCurrentFrame();
-    return (<><Camera dur={d} zoom={[1, 1.06]} shake={f > 16 && f < 24 ? 5 : 0}>
+    return (<><Camera dur={d} zoom={[1, 1.06]} shake={f > 30 && f < 38 ? 5 : 0}>
       <BG blur={1}><Gym /></BG>
-      <Queue n={9} x0={1150} y={1560} />
-      <S><BakeTable n={f < 16 ? 1 : 0} tag={f < 16 ? '1 LEFT' : 'SOLD OUT'} /></S>
-    </Camera>{f > 16 ? <Stamp text="SOLD OUT" at={16} top={420} size={140} /> : null}</>);
+      <Sales who={['mitch', 'tf_bea', 'tf_walt']} n0={2} per={2} sales={1} t0={2} T={26} />
+    </Camera>{f > 30 ? <Stamp text="SOLD OUT" at={30} top={420} size={140} /> : null}</>);
   },
-  /* Рэй: предзаказы */
   35: ({d}) => {
     const [l] = useLines(35); const f = useCurrentFrame();
     const sheet = svgStr(<g transform={`translate(${handPt('ray', 'r', -150, 0.9).join(',')}) rotate(-8)`}><rect x="-34" y="-46" width="68" height="92" fill={W} stroke={O} strokeWidth="2.5" /><text x="0" y="-28" textAnchor="middle" fontFamily="Rubik" fontWeight="800" fontSize="9" fill="#c23b3b">PRE-ORDERS</text></g>);
@@ -1061,28 +1210,28 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <R name="dana_coat" x={820} y={2040} h={1800} talk={talk(ld)} emotion="happy" eyes="open" face="smile" seed={53} tilt={-6} />
     </Camera><Words ls={[ld, lr]} subsY={1450} /></>);
   },
-  /* парковка: Лили с формами, внедорожник, Рэй у окна */
+  /* парковка: внедорожник подъезжает к Рэю; Лили выходит из школы вдали */
   42: ({d}) => {
-    const f = useCurrentFrame(); const w = walkAt(f, 0, d, -100, 300, 900, 0.36);
+    const f = useCurrentFrame(); const cx = easeOut(f, 0, 48, 1800, 640); const lw = walkAt(f, 20, d, 60, 300, 420, 0.3);
     return (<Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={1}><SchoolLot /></BG>
-      <S><SUV x={760} y={1560} s={1.0} /></S>
-      <R name="ray_clean_coat" x={560} y={1640} h={800} flip emotion="neutral" eyes="half" seed={54} />
-      <R name="lily" x={w.x} y={1820} h={700} walk={w.walk} emotion="neutral" eyes="open" seed={55} {...LILY_HANDS} hold={LILY_TINS(180, 400)} />
+      <R name="lily" x={lw.x} y={1250} h={420} walk={lw.walk} emotion="neutral" eyes="open" seed={55} {...LILY_HANDS} hold={LILY_TINS(180, 400)} />
+      <S><SUV2 x={cx} y={1640} s={1.9} open={easeOut(f, 60, 85, 0, 0.3)} /></S>
+      <R name="ray_clean_coat" x={230} y={1790} h={780} emotion={f > 40 ? 'worried' : 'neutral'} eyes={f > 40 ? 'wide' : 'half'} seed={54} la={[-30, 0.75]} ra={[30, 0.75]} front hold={svgStr(<g transform="translate(180,262)"><rect x="-34" y="-20" width="68" height="40" rx="5" fill="#2f6db5" stroke={O} strokeWidth="2.4" /></g>)} />
       <Flurry a={0.35} />
     </Camera>);
   },
-  /* Лили прячется за пикапом */
+  /* Лили прячется за колонной у входа и слушает */
   43: ({d}) => {
-    const f = useCurrentFrame(); const peek = easeOut(f, 20, 34, 0, 1);
+    const f = useCurrentFrame(); const peek = easeOut(f, 14, 30, 0, 1);
     return (<Camera dur={d} zoom={[1, 1.08]}>
-      <BG blur={3}><SchoolLot /></BG>
-      <R name="lily" {...at('lily', 640, 1300 - peek * 220, 1500)} emotion="worried" eyes="wide" seed={56} tilt={-8} />
-      <S><PickupSide x={560} y={1960} s={1.2} glass={1} lights={false} /></S>
+      <BG blur={4}><SchoolLot /><SUV2 x={400} y={1500} s={1.0} open={0.3} /></BG>
+      <R name="ray_clean_coat" x={130} y={1570} h={410} emotion="worried" eyes="half" seed={99} style={{filter: 'blur(3px)'}} />
+      <R name="lily" x={860 - peek * 260} y={1880} h={1700} flip emotion="worried" eyes="wide" seed={56} tilt={6 + peek * 6} {...LILY_HANDS} hold={LILY_TINS(180, 400)} />
+      <S><g transform="translate(1080,0) scale(-1,1)"><Pillar x1={400} /></g></S>
       <Flurry a={0.3} />
     </Camera>);
   },
-  /* Винс в окне */
   44: ({d}) => {
     const [l] = useLines(44); const f = useCurrentFrame(); const t = talk(l); const spk = l && f > l.from && f < l.to;
     return (<><Camera dur={d} zoom={[1, 1.12]}><VinceWindow open={easeOut(f, 0, 24, 0, 0.55)} talkK={spk ? Math.abs(Math.sin(f / 2.2)) : 0} /></Camera>
@@ -1105,18 +1254,18 @@ const SHOT_B: Record<string, React.FC<SP>> = {
       <R name="ray_clean_coat" {...at('ray', 540, 860, 3000)} talk={talk(l)} emotion="worried" eyes="wide" face="shock" seed={58} tilt={lin(f, 0, 8, 10, -4)} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
-  /* Лили убегает, Рэй один */
+  /* Лили убегает в школу, внедорожник уезжает, Рэй один */
   47: ({d}) => {
-    const f = useCurrentFrame(); const w = walkAt(f, 0, d * 0.7, 640, 480, 500, 0.3);
+    const f = useCurrentFrame(); const w = walkAt(f, 0, d * 0.7, 640, 520, 500, 0.3); const cx = lin(f, 0, 50, 700, -1400);
     return (<Camera dur={d} zoom={[1.06, 1.0]}>
       <BG><SchoolLot /></BG>
-      <R name="lily" x={w.x} y={1180 + lin(f, 0, d * 0.7, 120, 0)} h={lin(f, 0, d * 0.7, 520, 360)} walk={w.walk} flip emotion="sad" eyes="half" seed={59} />
-      <R name="ray_clean_coat" x={300} y={1900} h={1100} emotion="sad" eyes="half" seed={60} tilt={6} />
-      <S>{[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={520 + i * 90} cy={1780 + (i % 2) * 40} rx="70" ry="16" fill="#c9ced6" stroke={O} strokeWidth="5" />)}</S>
+      <R name="lily" x={w.x} y={1180 + lin(f, 0, d * 0.7, 80, 0)} h={lin(f, 0, d * 0.7, 460, 360)} walk={w.walk * 1.6} flip emotion="sad" eyes="half" seed={59} />
+      <S><SUV2 x={cx} y={1640} s={1.9} open={0} /></S>
+      <R name="ray_clean_coat" x={300} y={1900} h={1100} emotion="sad" eyes="half" seed={60} tilt={6} la={[-10, 1]} ra={[10, 1]} />
+      <S>{[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={560 + i * 90} cy={1840 + (i % 2) * 30} rx="70" ry="16" fill="#c9ced6" stroke={O} strokeWidth="5" />)}</S>
       <Flurry a={0.4} />
     </Camera>);
   },
-  /* Лили у холодильника */
   48: ({d}) => {
     const [l] = useLines(48); const f = useCurrentFrame(); const up = lin(f, 20, 40, 0, 1) * lin(f, d - 50, d - 30, 1, 0);
     return (<><Camera dur={d} zoom={[1, 1.1]} origin="60% 40%">
@@ -1147,16 +1296,16 @@ const DebtJump: React.FC<{at: number; from?: string; to?: string; days: number; 
 /* ===================================== ЗВУК ===================================== */
 type Cue = [number, string, number?];
 const SFX_A: Record<string, Cue[]> = {
-  1: [[0, 'hit', 0.9], [0, 'roar', 0.25]], 2: [[0, 'buzz', 0.5], [46, 'engine', 0.5], [98, 'hit', 0.7]], 3: [[0, 'tick', 0.5]], 4: [[0, 'paper', 0.5]],
+  1: [[0, 'hit', 0.9], [0, 'roar', 0.25]], 2: [[0, 'hit', 0.9], [3, 'buzz', 0.4]], 3: [[0, 'tick', 0.5]], 4: [[0, 'paper', 0.5]],
   5: [[0, 'paper', 0.5]], 6: [[0, 'paper', 0.4], [38, 'jackpot', 0.35]], 12: [[60, 'clink', 0.4]], 13: [[0, 'beep', 0.4], [20, 'beep', 0.4], [40, 'beep', 0.4]],
   14: [[4, 'fridge', 0.7], [0, 'roar', 0.25]], 15: [[0, 'tick', 0.4], [34, 'clink', 0.4], [68, 'slam', 0.35]], 16: [[0, 'paper', 0.4]], 17: [[0, 'paper', 0.4]],
   19: [[0, 'tick', 0.4]], 20: [[0, 'wind', 0.2]], 21: [[0, 'creak', 0.3]], 22: [[0, 'pop', 0.4]], 23: [[0, 'hum', 0.3], [0, 'roar', 0.15]],
   24: [[0, 'tick', 0.5], [0, 'hum', 0.25]], 25: [[0, 'hum', 0.25]], pause: [[0, 'shutter', 0.7], [6, 'whoosh', 0.5]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
 };
 const SFX_B: Record<string, Cue[]> = {
-  26: [[0, 'engine', 0.4], [33, 'crash', 0.5], [33, 'hit', 0.7]], 27: [[0, 'whoosh', 0.5]], 28: [[0, 'hum', 0.25], [20, 'paper', 0.5]], 29: [[0, 'hum', 0.25]],
-  30: [[46, 'pop', 0.5]], 31: [[0, 'slam', 0.5], [0, 'roar', 0.2]], 32: [[0, 'roar', 0.25], [30, 'jackpot', 0.3], [62, 'jackpot', 0.3]], 33: [[0, 'roar', 0.15]],
-  34: [[16, 'hit', 0.7], [16, 'roar', 0.3]], 35: [[0, 'roar', 0.15]], 36: [[0, 'paper', 0.5], [40, 'paper', 0.4]], 38: [[0, 'heart', 0.3]],
+  26: [[0, 'engine', 0.4], [33, 'crash', 0.5], [33, 'hit', 0.7]], 27: [[0, 'whoosh', 0.5]], 28: [[0, 'hum', 0.25], [20, 'paper', 0.5]], 29: [[0, 'hum', 0.25], [0, 'tick', 0.2]],
+  30: [[46, 'pop', 0.5]], 31: [[0, 'slam', 0.5], [0, 'roar', 0.2]], 32: [[0, 'roar', 0.25], ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k): Cue => [6 + k * 18 + 9, 'clink', 0.3])], 33: [[0, 'roar', 0.15]],
+  34: [[15, 'clink', 0.35], [30, 'hit', 0.7], [30, 'roar', 0.3]], 35: [[0, 'roar', 0.15]], 36: [[0, 'paper', 0.5], [40, 'paper', 0.4]], 38: [[0, 'heart', 0.3]],
   39: [[0, 'paper', 0.5]], 40: [[18, 'jackpot', 0.5]], 42: [[0, 'wind', 0.3], [0, 'engine', 0.35]], 43: [[0, 'heart', 0.5]], 44: [[0, 'engine', 0.3]],
   45: [[8, 'crash', 0.6], [8, 'hit', 0.6]], 46: [[0, 'whoosh', 0.4]], 47: [[0, 'engine', 0.5], [0, 'wind', 0.3]], 48: [[0, 'tick', 0.3]], 49: [[0, 'wind', 0.25], [50, 'water', 0.4]],
   end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],

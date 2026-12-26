@@ -4,19 +4,6 @@
  "line_gap": 0.25,
  "shots": [
   {
-   "shot": 1,
-   "items": [
-    {
-     "pause": 0.1
-    },
-    "01_patterson",
-    {
-     "pause": 0.3
-    }
-   ],
-   "min": 2.2
-  },
-  {
    "shot": 2,
    "items": [
     {
@@ -309,10 +296,10 @@
    "shot": 32,
    "items": [
     {
-     "pause": 3.2
+     "pause": 6.0
     }
    ],
-   "min": 3.2
+   "min": 6.0
   },
   {
    "shot": 33,
@@ -421,10 +408,10 @@
    "shot": 42,
    "items": [
     {
-     "pause": 3.0
+     "pause": 3.6
     }
    ],
-   "min": 3.0
+   "min": 3.6
   },
   {
    "shot": 43,

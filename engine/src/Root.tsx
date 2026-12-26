@@ -15,6 +15,7 @@ import {LongCard, LongHookText, LongOutro} from './LongCards';
 import {ThumbEp5aV, ThumbEp5aH, ThumbEp5bV, ThumbEp5bH} from './ThumbsEp5';
 import {Ep05A, Ep05B, EP05A_FRAMES, EP05B_FRAMES} from './ep05/Ep05';
 import {ThumbEp6aV, ThumbEp6aH, ThumbEp6bV, ThumbEp6bH} from './ThumbsEp6';
+import {TownsfolkLineup} from './ep07/Lineup';
 import {Ep07A, Ep07B, Ep07C, EP07A_FRAMES, EP07B_FRAMES, EP07_FRAMES} from './ep07/Ep07';
 import {Ep06A, Ep06B, EP06A_FRAMES, EP06B_FRAMES} from './ep06/Ep06';
 import {ThumbEp4aV, ThumbEp4aH, ThumbEp4bV, ThumbEp4bH} from './ThumbsEp4';
@@ -32,6 +33,7 @@ export const Root: React.FC = () => (
     <Composition id="ep06b" component={Ep06B} durationInFrames={EP06B_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep07a" component={Ep07A} durationInFrames={EP07A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep07b" component={Ep07B} durationInFrames={EP07B_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="tf-lineup" component={TownsfolkLineup} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="ep07" component={Ep07C} durationInFrames={EP07_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04a" component={Ep04A} durationInFrames={EP04A_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ep04b" component={Ep04B} durationInFrames={EP04B_FRAMES} fps={30} width={1080} height={1920} />
