@@ -46,9 +46,9 @@ export const ThumbV: React.FC = () => (
       <path d="M-10 1000 L180 975 L230 1010 L390 948 L450 985 L620 918 L700 950 L860 880 L930 905 L1090 845" fill="none" stroke="#000" strokeWidth="30" strokeLinejoin="round" />
       <path d="M-10 1000 L180 975 L230 1010 L390 948 L450 985 L620 918 L700 950 L860 880 L930 905 L1090 845" fill="none" stroke="#fff" strokeWidth="12" strokeLinejoin="round" />
     </svg>
-    <Tag text="BILLIONAIRE" bg={YELLOW} size={80} rot={-5} style={{left: 60, top: 110}} />
+    <Tag text="BILLIONAIRE" bg={YELLOW} size={80} rot={-5} style={{left: 60, top: 195}} />
     {/* главный текст по центру */}
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 70}}>
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
       <Tag text="BROKE DAD" bg="#e23b3b" color="#fff" size={64} rot={3} style={{position: 'relative', marginBottom: 26}} />
       <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 104, lineHeight: 1.0, textAlign: 'center', color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.5)'}}>
         WOKE UP<br />IN <span style={{color: YELLOW}}>HIS BODY</span> 😳
@@ -139,11 +139,11 @@ export const ThumbV2: React.FC = () => (
       <path d="M540 470 Q760 470 740 760" fill="none" stroke="#e23b3b" strokeWidth="20" strokeLinecap="round" />
       <path d="M690 750 L740 815 L790 750 Z" fill="#e23b3b" stroke="#000" strokeWidth="8" strokeLinejoin="round" />
     </svg>
-    <Tag text="DAY 1 SOBER" bg="#2fd3c0" size={70} rot={-4} style={{left: 50, top: 90}} />
-    <div style={{position: 'absolute', left: 50, top: 250, fontFamily: FONT, fontWeight: 800, fontSize: 118, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
+    <Tag text="DAY 1 SOBER" bg="#2fd3c0" size={70} rot={-4} style={{left: 50, top: 185}} />
+    <div style={{position: 'absolute', left: 50, top: 340, fontFamily: FONT, fontWeight: 800, fontSize: 118, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
       IT'S A<br /><span style={{color: '#ff4b3e'}}>TRAP</span> 😨
     </div>
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
       <Tag text="OTHER LIFE · EP 2" bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
     </AbsoluteFill>
   </AbsoluteFill>

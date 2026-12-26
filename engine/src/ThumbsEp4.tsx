@@ -32,7 +32,7 @@ const Head: React.FC<{size: number; top: number; left?: number; right?: number; 
   <div style={{position: 'absolute', left, right, top, fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 0.98, color: '#fff', ...st(size / 6), textShadow: `0 ${size / 11}px 0 rgba(0,0,0,.55)`}}>{children}</div>
 );
 const Series: React.FC<{text: string}> = ({text}) => (
-  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
     <Tag text={text} bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
   </AbsoluteFill>
 );
@@ -53,8 +53,8 @@ export const ThumbEp4aV: React.FC = () => (
     <S><Dollhouse x={880} y={1880} s={0.85} fixed={1} /></S>
     <DanaMad cx={790} cy={1010} h={2000} />
     <RayCash cx={360} cy={1150} h={1900} />
-    <Tag text="4 DAYS LEFT" bg="#ff4b3e" color="#fff" size={70} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={124} top={230}><span style={{color: '#4ade80'}}>$600</span> FROM<br />THE <span style={{color: YELLOW}}>TRASH?</span></Head>
+    <Tag text="4 DAYS LEFT" bg="#ff4b3e" color="#fff" size={70} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={124} top={330}><span style={{color: '#4ade80'}}>$600</span> FROM<br />THE <span style={{color: YELLOW}}>TRASH?</span></Head>
     <Series text="OTHER LIFE · EP 4 · PART 1" />
   </AbsoluteFill>
 );
@@ -84,8 +84,8 @@ export const ThumbEp4bV: React.FC = () => (
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 30%, rgba(0,0,0,.65) 80%)'}} />
     <RayBox cx={830} cy={1130} h={1150} />
     <DanaCry cx={360} cy={1000} h={2300} />
-    <Tag text="PAWN SHOP · 9 PM" bg="#ff4fa3" color="#fff" size={64} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={130} top={230}>IS SHE<br /><span style={{color: '#ff4b3e'}}>LEAVING?</span> 💔</Head>
+    <Tag text="PAWN SHOP · 9 PM" bg="#ff4fa3" color="#fff" size={64} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={130} top={330}>IS SHE<br /><span style={{color: '#ff4b3e'}}>LEAVING?</span> 💔</Head>
     <Series text="OTHER LIFE · EP 4 · PART 2" />
   </AbsoluteFill>
 );

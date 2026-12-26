@@ -23,7 +23,7 @@ const Head: React.FC<{size: number; top: number; left?: number; right?: number; 
   <div style={{position: 'absolute', left, right, top, fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 0.98, color: '#fff', ...st(size / 6), textShadow: `0 ${size / 11}px 0 rgba(0,0,0,.55)`}}>{children}</div>
 );
 const Series: React.FC<{text: string}> = ({text}) => (
-  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
     <Tag text={text} bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
   </AbsoluteFill>
 );
@@ -45,8 +45,8 @@ export const ThumbEp5aV: React.FC = () => (
     <S><Suitcase x={980} y={1960} s={1.05} handle={1} />
       <rect x="-40" y="1560" width="760" height="70" fill="#a7825a" stroke="#000" strokeWidth="9" /><rect x="-40" y="1630" width="760" height="400" fill="#6f5a45" />
       <Mixer x={330} y={1565} s={1.15} clean={1} bow={1} /><TicketRedeemed x={570} y={1660} s={0.55} rot={10} /></S>
-    <Tag text="1:30 AM" bg="#ff4b3e" color="#fff" size={72} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={128} top={230}>HE <span style={{color: YELLOW}}>FIXED</span> IT.<br />SHE <span style={{color: '#ff4b3e'}}>PACKED.</span></Head>
+    <Tag text="1:30 AM" bg="#ff4b3e" color="#fff" size={72} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={128} top={330}>HE <span style={{color: YELLOW}}>FIXED</span> IT.<br />SHE <span style={{color: '#ff4b3e'}}>PACKED.</span></Head>
     <Series text="OTHER LIFE · EP 5 · PART 1" />
   </AbsoluteFill>
 );
@@ -96,8 +96,8 @@ export const ThumbEp5bV: React.FC = () => (
     <RayShock cx={380} cy={1180} h={2300} />
     <Tape x={540} y={1150} w={500} />
     <Fired x={560} y={880} size={130} />
-    <Tag text="NO JOB · 3 DAYS LEFT" bg="#ff4b3e" color="#fff" size={62} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={132} top={230}><span style={{color: YELLOW}}>FRAMED</span><br />BY HIS BOSS?</Head>
+    <Tag text="NO JOB · 3 DAYS LEFT" bg="#ff4b3e" color="#fff" size={62} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={132} top={330}><span style={{color: YELLOW}}>FRAMED</span><br />BY HIS BOSS?</Head>
     <Series text="OTHER LIFE · EP 5 · PART 2" />
   </AbsoluteFill>
 );

@@ -47,11 +47,11 @@ export const ThumbEp3aV: React.FC = () => (
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,20,40,.55) 0%, rgba(10,20,40,0) 35%, rgba(10,20,40,0) 70%, rgba(10,20,40,.6) 100%)'}} />
     <Cash w={1080} h={1000} n={9} s={1.3} />
     <RayShovel x={430} y={1080} h={2300} W={1080} H={1920} />
-    <Tag text="5 DAYS LEFT" bg="#ff4b3e" color="#fff" size={70} rot={-4} style={{left: 50, top: 90}} />
-    <div style={{position: 'absolute', left: 40, right: 40, top: 230, fontFamily: FONT, fontWeight: 800, fontSize: 132, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
+    <Tag text="5 DAYS LEFT" bg="#ff4b3e" color="#fff" size={70} rot={-4} style={{left: 50, top: 185}} />
+    <div style={{position: 'absolute', left: 40, right: 40, top: 330, fontFamily: FONT, fontWeight: 800, fontSize: 132, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
       <span style={{color: YELLOW}}>$6,000</span><br />WITH A<br />SHOVEL?
     </div>
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
       <Tag text="OTHER LIFE · EP 3 · PART 1" bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
     </AbsoluteFill>
   </AbsoluteFill>
@@ -76,11 +76,11 @@ export const ThumbEp3bV: React.FC = () => (
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 38%, rgba(0,0,0,0) 25%, rgba(0,0,0,.7) 75%)'}} />
     <Rig {...at('lily_pj', 860, 1430, 1100)} emotion="worried" eyes="wide" face="shock" seed={5} idle={0} tilt={-6} la={-25} ra={25} front hold={hBunny(180, 420, 0.26)} />
     <Rig {...at('ray', 260, 1500, 2300)} emotion="worried" eyes="wide" face="shock" seed={2} idle={0} tilt={8} />
-    <Tag text="2:47 AM" bg="#2fd3c0" size={70} rot={-4} style={{left: 50, top: 90}} />
-    <div style={{position: 'absolute', left: 40, right: 40, top: 230, fontFamily: FONT, fontWeight: 800, fontSize: 124, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
+    <Tag text="2:47 AM" bg="#2fd3c0" size={70} rot={-4} style={{left: 50, top: 185}} />
+    <div style={{position: 'absolute', left: 40, right: 40, top: 330, fontFamily: FONT, fontWeight: 800, fontSize: 124, lineHeight: 0.98, color: '#fff', ...st(22), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>
       WHO'S AT<br />THE <span style={{color: '#ff4b3e'}}>WINDOW?</span> 😨
     </div>
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
       <Tag text="OTHER LIFE · EP 3 · PART 2" bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
     </AbsoluteFill>
   </AbsoluteFill>

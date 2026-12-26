@@ -194,10 +194,10 @@ export const ThumbPreviewV: React.FC = () => (
     <Split w={1080} h={1920} />
     <Rig {...atR('grant', 280, 1080, 2500)} emotion="happy" eyes="wide" face="smile" seed={2} idle={0} tilt={-5} />
     <Rig {...atR('ray', 800, 1080, 2500)} emotion="sad" eyes="half" face="frown" seed={3} idle={0} tilt={5} />
-    <TTag text="BILLIONAIRE" bg="#fff" size={60} rot={-5} style={{left: 70, top: 1640}} />
-    <TTag text="BROKE DAD" bg="#ff4b3e" color="#fff" size={60} rot={5} style={{left: 620, top: 1640}} />
-    <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 150, lineHeight: 0.98, color: '#fff', ...st(24), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>HE DIED<br />RICH…<br /><span style={{color: '#ff4b3e'}}>WOKE UP<br />BROKE</span></div>
-    <TTag text="▶ OTHER LIFE" bg={YELLOW} size={70} rot={-3} style={{left: 290, top: 1790}} />
+    <TTag text="BILLIONAIRE" bg="#fff" size={60} rot={-5} style={{left: 70, top: 1530}} />
+    <TTag text="BROKE DAD" bg="#ff4b3e" color="#fff" size={60} rot={5} style={{left: 620, top: 1530}} />
+    <div style={{position: 'absolute', left: 30, right: 30, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 150, lineHeight: 0.98, color: '#fff', ...st(24), textShadow: '0 12px 0 rgba(0,0,0,.55)'}}>HE DIED<br />RICH…<br /><span style={{color: '#ff4b3e'}}>WOKE UP<br />BROKE</span></div>
+    <TTag text="▶ OTHER LIFE" bg={YELLOW} size={70} rot={-3} style={{left: 290, top: 1660}} />
   </AbsoluteFill>
 );
 export const ThumbPreviewH: React.FC = () => (

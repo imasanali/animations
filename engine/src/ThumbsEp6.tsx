@@ -24,7 +24,7 @@ const Head: React.FC<{size: number; top: number; left?: number; right?: number; 
   <div style={{position: 'absolute', left, right, top, fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 0.98, color: '#fff', ...st(size / 6), textShadow: `0 ${size / 11}px 0 rgba(0,0,0,.55)`}}>{children}</div>
 );
 const Series: React.FC<{text: string}> = ({text}) => (
-  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 60}}>
+  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 190}}>
     <Tag text={text} bg="#fff" size={58} rot={2} style={{position: 'relative'}} />
   </AbsoluteFill>
 );
@@ -47,8 +47,8 @@ export const ThumbEp6aV: React.FC = () => (
     <Glow x={540} y={1200} />
     <RayDetective cx={330} cy={1150} h={2300} />
     <S><Wanted x={790} y={1430} s={1.05} rot={7} /></S>
-    <Tag text="2 DAYS LEFT" bg="#ff4b3e" color="#fff" size={72} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={124} top={230}>THEY FRAMED<br />THE <span style={{color: YELLOW}}>WRONG DAD</span></Head>
+    <Tag text="2 DAYS LEFT" bg="#ff4b3e" color="#fff" size={72} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={124} top={330}>THEY FRAMED<br />THE <span style={{color: YELLOW}}>WRONG DAD</span></Head>
     <Series text="OTHER LIFE · EP 6 · PART 1" />
   </AbsoluteFill>
 );
@@ -79,8 +79,8 @@ export const ThumbEp6bV: React.FC = () => (
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 60%, rgba(0,0,0,0) 30%, rgba(0,0,0,.65) 85%)'}} />
     <CarlShock cx={360} cy={1180} h={2300} />
     <Tablet x={600} y={1130} w={420} />
-    <Tag text="CAUGHT ON CAM 2" bg="#ff4b3e" color="#fff" size={62} rot={-4} style={{left: 50, top: 90}} />
-    <Head size={132} top={230}>THE BOSS<br />GOT <span style={{color: YELLOW}}>BUSTED</span></Head>
+    <Tag text="CAUGHT ON CAM 2" bg="#ff4b3e" color="#fff" size={62} rot={-4} style={{left: 50, top: 185}} />
+    <Head size={132} top={330}>THE BOSS<br />GOT <span style={{color: YELLOW}}>BUSTED</span></Head>
     <Series text="OTHER LIFE · EP 6 · PART 2" />
   </AbsoluteFill>
 );
