@@ -13,6 +13,9 @@ API-ключ хранится в настройках облачного окр�
 | Earl (ломбард) | Spuds Oxley - Grandpa | `NOpBlnGInO9m6vDvFkFC` |
 | Vince | Wyatt - Wise Rustic Cowboy | `YXpFCvM1S3JbWEJhoskW` |
 | Tasha (кассир) | Sarah - Approachable and Informative | `Nhs7eitvQWFTQBsf0yiT` |
+| Rosie (закусочная, Ep 8) | Sorrel - Warm, Natural, Conversational (us midwest, raspy) | `U8IgIt6wJwcg8P18O4tl` |
+| Посетитель закусочной (Ep 8) | Jacob L. - Merry Santa & Christmas | `0Dh7kNo8yRiNwU8UuOH0` |
+| Trent Maddox (Ep 8, ТВ) | Alan - Deep & Smooth Commercial Narrator | `MnXpgT0t34GbXS2z7PH2` |
 | Ведущий Hale (превью) | Hale - Expressive, Deep and Emotive | `wWWn96OtTHu1sn8SRGEr` |
 
 Пример запроса:
