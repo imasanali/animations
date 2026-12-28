@@ -167,11 +167,15 @@ export const Rig: React.FC<RigProps> = ({name, x, y, h, flip, talk, face = 'rest
   const legTf = (a: number, lift: number, cx: number) =>
     `translate(0 ${-lift}) rotate(${a} ${cx} ${hip}) translate(${cx} ${hip}) scale(1 ${1 - lift / 400}) translate(${-cx} ${-hip})`;
   const LA = armTf(laV, slx, sly), RA = armTf(raV, srx, sry);
+  // рука, повёрнутая внутрь (к корпусу) или укороченная (тянется к камере), всегда рисуется ПОВЕРХ тела —
+  // иначе она «уходит за спину». over задаёт это вручную; здесь — автоматически для всех персонажей.
+  const arm = (v: typeof la): [number, number] => (Array.isArray(v) ? [v[0], v[1]] : [v ?? 0, 1]);
+  const [laA, laK] = arm(laV); const [raA, raK] = arm(raV);
+  const inL = laA < -12 || laK < 0.9; const inR = raA > 12 || raK < 0.9;
+  const ovL = over === true || over === 'l' || inL; const ovR = over === true || over === 'r' || inR;
   let frontSvg = '';
-  if (over) {
-    if (over !== 'r') frontSvg += armGroup(base, '__LA__').replace('__LA__', LA);
-    if (over !== 'l') frontSvg += armGroup(base, '__RA__').replace('__RA__', RA);
-  }
+  if (ovL) frontSvg += armGroup(base, '__LA__').replace('__LA__', LA);
+  if (ovR) frontSvg += armGroup(base, '__RA__').replace('__RA__', RA);
   frontSvg += hold ?? '';
   if (front) {
     if (front !== 'r') frontSvg += `<g transform="${LA}">${r.lh}</g>`;
