@@ -637,3 +637,48 @@ other life, other life episode 7, heywey series, animated story, animated drama,
 ```
 Lily heard everything. What will she do in Episode 8? 👀 Theories 👇
 ```
+
+## 7о. Восьмая серия (одно видео)
+
+Файл: `ep08_final.mp4` (2:52). Обложки: `series/01-broke-dad/thumbs/ep08-thumb-v.png` и `ep08-thumb-h.png`.
+Концовка без обращения к зрителю, только заставка «EPISODE 9 — TOMORROW».
+
+**Title:**
+```
+He Owed the Bookie $5,000… So He Brought Him a Business Plan 😳 | Other Life Ep. 8 #shorts
+```
+Запасной вариант:
+```
+"Break My Legs — You Get Nothing." 🎲 | Other Life Ep. 8 #shorts
+```
+
+**Description:**
+```
+Monday. Day zero. $4,872 due today — and Ray doesn't have it.
+
+Lily asks if the man in the black car is coming to their house. "Nobody's coming here. Today I go to him."
+
+First stop: Rosie's Diner. One taste of Dana's pie — 30 pies a week, $540, signed on a napkin.
+Then Lucky's back room. Vince, two goons, a wall of TVs.
+"Break my legs — you get nothing. Give me till Christmas Eve — you get everything."
+
+New deadline: December 24, noon. $5,372.
+That night Lily breaks her piggy bank… and finds a matchbox from Lucky's.
+
+And Dana finally asks: "Who are you?"
+
+Missed Episode 7? Watch it first: [ссылка на Ep. 7]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 8, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, bookie, loan shark, business plan, negotiation, diner, pie business, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+Lily has the matchbox. Christmas Eve, noon. What is she planning? 👀 Theories 👇
+```
