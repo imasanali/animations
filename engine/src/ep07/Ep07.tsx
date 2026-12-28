@@ -41,7 +41,7 @@ export const EP07B_FRAMES = Math.round(dataB.duration * FPS);
 export const EP07_FRAMES = Math.round(dataC.duration * FPS);
 const PartCtx = createContext<'a' | 'b' | 'c'>('a');
 
-type L = {name: string; from: number; to: number; text: string; words: number[]; visemes: [number, string][]; thought: boolean; missing: boolean};
+export type L = {name: string; from: number; to: number; text: string; words: number[]; visemes: [number, string][]; thought: boolean; missing: boolean};
 const useLines = (n: number | string): L[] => {
   const {data} = PARTS[useContext(PartCtx)];
   const s = data.shots.find((x) => String(x.shot) === String(n))!;
@@ -50,28 +50,28 @@ const useLines = (n: number | string): L[] => {
     words: l.words, visemes: l.visemes, thought: l.line.endsWith('_thought'), missing: l.missing,
   }));
 };
-const talk = (l?: L): Talk => (l && !l.thought && !l.missing ? {from: l.from, visemes: l.visemes} : null);
-const wf = (l: L | undefined, k: number) => (l ? Math.round(l.from + (l.words[Math.min(k, l.words.length - 1)] ?? 0) * FPS) : 0);
-const wordIdx = (l: L | undefined, re: RegExp, last = false) => {
+export const talk = (l?: L): Talk => (l && !l.thought && !l.missing ? {from: l.from, visemes: l.visemes} : null);
+export const wf = (l: L | undefined, k: number) => (l ? Math.round(l.from + (l.words[Math.min(k, l.words.length - 1)] ?? 0) * FPS) : 0);
+export const wordIdx = (l: L | undefined, re: RegExp, last = false) => {
   if (!l) return 0; const t = l.text.split(/\s+/).filter((x) => x !== '—');
   const ix = t.map((x, i) => (re.test(x) ? i : -1)).filter((i) => i >= 0);
   return ix.length ? (last ? ix[ix.length - 1] : ix[0]) : 0;
 };
-const ww = (l: L | undefined, re: RegExp) => wf(l, wordIdx(l, re));
+export const ww = (l: L | undefined, re: RegExp) => wf(l, wordIdx(l, re));
 
 /* ===================================== ХЕЛПЕРЫ ===================================== */
 const FACE_Y: Record<string, number> = {lily: 287};
 type P = {x: number; y: number; h: number};
-const at = (name: string, cx: number, cy: number, h: number): P => ({x: cx, y: cy + (h * (490 - (FACE_Y[name.split('_')[0]] ?? 110))) / 520, h});
-const lin = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-const easeOut = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-const walkAt = (f: number, f0: number, f1: number, x0: number, x1: number, h: number, stride = 0.42) => {
+export const at = (name: string, cx: number, cy: number, h: number): P => ({x: cx, y: cy + (h * (490 - (FACE_Y[name.split('_')[0]] ?? 110))) / 520, h});
+export const lin = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+export const easeOut = (f: number, f0: number, f1: number, a: number, b: number) => interpolate(f, [f0, f1], [a, b], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+export const walkAt = (f: number, f0: number, f1: number, x0: number, x1: number, h: number, stride = 0.42) => {
   const x = lin(f, f0, f1, x0, x1);
   return {x, walk: f > f0 && f < f1 ? Math.abs(x - x0) / (stride * h) : undefined};
 };
-const O = '#262421';
-const R: React.FC<RigProps> = (p) => <Rig {...p} />;
-const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
+export const O = '#262421';
+export const R: React.FC<RigProps> = (p) => <Rig {...p} />;
+export const LILY_HANDS = {la: -25, ra: 25, front: true as const, over: true as const};
 const LILY_BUNNY = hBunny(180, 420, 0.26);
 const RAISE: {la: [number, number, boolean]; ra: [number, number, boolean]} = {la: [158, 1, true], ra: [-162, 1, true]};
 const VEST = svgStr(<VestOn />);
@@ -91,7 +91,7 @@ const carlFree = (a: number | [number, number] = 0, item = ''): Partial<RigProps
   return {hide: ['left-arm', 'acc-clipboard', 'left-hand'], hold: `<g transform="${tf}"><g transform="translate(360 0) scale(-1 1)">${r.rarm}</g></g>` + item + `<g transform="${tf}"><g transform="translate(360 0) scale(-1 1)">${r.rh}</g></g>`};
 };
 
-const Words: React.FC<{ls: (L | undefined)[]; bubble?: {x?: number; y?: number; tail?: [number, number]}; subsY?: number}> = ({ls, bubble, subsY}) => (
+export const Words: React.FC<{ls: (L | undefined)[]; bubble?: {x?: number; y?: number; tail?: [number, number]}; subsY?: number}> = ({ls, bubble, subsY}) => (
   <>{ls.filter((l): l is L => !!l && !l.missing).map((l) => l.thought
     ? <ChainThought key={l.name} l={l} {...bubble} />
     : <Subs key={l.name} text={l.text} from={l.from} to={l.to} words={l.words} y={subsY} />)}</>
@@ -131,11 +131,11 @@ const Tears: React.FC<{x: number; y: number; f: number; gap?: number}> = ({x, y,
 );
 const DEBT = (n: string, days: number, extra?: string) => <>{n} · <span style={{color: '#c23b3b'}}>{days} DAYS LEFT</span>{extra ? <> · <span style={{color: '#c23b3b'}}>{extra}</span></> : null}</>;
 /** стол на переднем плане (кухня) */
-const TableFront: React.FC<{y?: number; x0?: number; x1?: number}> = ({y = 1500, x0 = -40, x1 = 1120}) => (
+export const TableFront: React.FC<{y?: number; x0?: number; x1?: number}> = ({y = 1500, x0 = -40, x1 = 1120}) => (
   <S><rect x={x0} y={y} width={x1 - x0} height="60" fill="#a7825a" stroke={O} strokeWidth="8" /><rect x={x0} y={y + 60} width={x1 - x0} height="400" fill="#6f5a45" /></S>
 );
-const KitchenNight: React.FC<{blur?: number; dark?: number}> = ({blur = 3, dark = 0.55}) => (<><BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={dark} /></>);
-const Lamp: React.FC<{x: number; y: number; a?: number}> = ({x, y, a = 0.35}) => (
+export const KitchenNight: React.FC<{blur?: number; dark?: number}> = ({blur = 3, dark = 0.55}) => (<><BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={dark} /></>);
+export const Lamp: React.FC<{x: number; y: number; a?: number}> = ({x, y, a = 0.35}) => (
   <AbsoluteFill style={{background: `radial-gradient(circle at ${x}px ${y}px, rgba(255,214,140,${a}) 0%, rgba(255,214,140,0) 45%)`, mixBlendMode: 'screen'}} />
 );
 
@@ -190,7 +190,7 @@ const CCTVFace: React.FC<{zoom?: number; ring?: boolean}> = ({zoom = 0, ring}) =
     </div>
   </AbsoluteFill>);
 };
-const Caption: React.FC<{text: string; sub?: string; from?: number; top?: number}> = ({text, sub, from = 4, top = 360}) => {
+export const Caption: React.FC<{text: string; sub?: string; from?: number; top?: number}> = ({text, sub, from = 4, top = 360}) => {
   const f = useCurrentFrame(); const k = easeOut(f, from, from + 10, 0, 1);
   return (<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: k, transform: `translateY(${(1 - k) * -30}px)`}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: 'rgba(0,0,0,.6)', padding: '10px 34px', borderRadius: 18, letterSpacing: 3}}>{text}</div>
@@ -218,34 +218,34 @@ const SfxBig: React.FC<{text: string; at: number}> = ({text, at: t0}) => {
   const f = useCurrentFrame(); const s = easeOut(f, t0, t0 + 6, 2, 1);
   return <div style={{position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 170, color: '#ff5a3c', WebkitTextStroke: '20px #000', paintOrder: 'stroke fill', transform: `rotate(-8deg) scale(${s})`}}>{text}</div>;
 };
-const NextTag: React.FC<{text: string}> = ({text}) => {
+export const NextTag: React.FC<{text: string}> = ({text}) => {
   const f = useCurrentFrame(); const k = tween(f, 22, 32, 0, 1); const b = Math.sin(f / 4) * 6;
   return <div style={{marginTop: 70, transform: `scale(${k}) translateY(${b}px)`, background: YELLOW, color: '#111', fontSize: 56, padding: '12px 34px', borderRadius: 20, border: '7px solid #000', boxShadow: '0 8px 0 rgba(0,0,0,.45)'}}>{text}</div>;
 };
 /* ===================================== EP 6: НОВЫЕ ПРОПСЫ ===================================== */
 /** большой хук-текст на весь экран */
-const HookText: React.FC<{lines: React.ReactNode[]; top?: number; size?: number}> = ({lines, top = 1300, size = 150}) => {
+export const HookText: React.FC<{lines: React.ReactNode[]; top?: number; size?: number}> = ({lines, top = 1300, size = 150}) => {
   const f = useCurrentFrame(); const k = spring({frame: f + 4, fps: FPS, config: {damping: 9, stiffness: 260}});
   return (<div style={{position: 'absolute', left: 20, right: 20, top, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 0.98, color: '#fff', WebkitTextStroke: `${size / 6}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${size / 10}px 0 rgba(0,0,0,.55)`, transform: `scale(${1.7 - 0.7 * k})`}}>
     {lines.map((l, i) => <div key={i}>{l}</div>)}
   </div>);
 };
 /** красный штамп */
-const Stamp: React.FC<{text: string; at?: number; top?: number; size?: number; color?: string}> = ({text, at: t0 = 0, top = 560, size = 170, color = '#e23b3b'}) => {
+export const Stamp: React.FC<{text: string; at?: number; top?: number; size?: number; color?: string}> = ({text, at: t0 = 0, top = 560, size = 170, color = '#e23b3b'}) => {
   const f = useCurrentFrame(); if (f < t0) return null;
   return (<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center'}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: size, color, border: `${size / 12}px solid ${color}`, borderRadius: 26, padding: '0 40px', transform: `rotate(-12deg) scale(${easeOut(f, t0, t0 + 6, 2.2, 1)})`, background: 'rgba(255,255,255,.88)', letterSpacing: 8}}>{text}</div>
   </div>);
 };
 /** малая плашка «OTHER LIFE · EP 6 · PART 1» поверх действия */
-const SeriesTag: React.FC<{text: string; from?: number}> = ({text, from = 6}) => {
+export const SeriesTag: React.FC<{text: string; from?: number}> = ({text, from = 6}) => {
   const f = useCurrentFrame(); const k = easeOut(f, from, from + 8, 0, 1);
   return (<div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', opacity: k, transform: `scale(${0.7 + 0.3 * k})`}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 50, color: '#111', background: YELLOW, border: '6px solid #000', borderRadius: 16, padding: '6px 26px', boxShadow: '0 6px 0 rgba(0,0,0,.45)'}}>{text}</div>
   </div>);
 };
 /** кухня днём / утром с окном и инеем-цифрой слева */
-const KitchenMorning: React.FC<{digit?: string; blur?: number}> = ({digit = '2', blur = 1}) => (<>
+export const KitchenMorning: React.FC<{digit?: string; blur?: number}> = ({digit = '2', blur = 1}) => (<>
   <BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG>
   <S>
     <rect x="40" y="560" width="380" height="460" fill="#5e4a3a" stroke={O} strokeWidth="10" />
@@ -429,7 +429,7 @@ const EvidenceIcons: React.FC<{ats: number[]}> = ({ats}) => {
 };
 /** счётчик долга, пересчёт с ударом */
 /* ===================================== EP 7: НОВЫЕ ПРОПСЫ ===================================== */
-const W = '#fbfaf5';
+export const W = '#fbfaf5';
 /** пирог с решёткой; cut — вырезан кусок */
 export const Pie: React.FC<{x: number; y: number; s?: number; cut?: boolean; steam?: boolean}> = ({x, y, s = 1, cut, steam}) => {
   const f = useCurrentFrame();
@@ -445,7 +445,7 @@ export const Pie: React.FC<{x: number; y: number; s?: number; cut?: boolean; ste
   </g>);
 };
 /** вставка на столе: крупный лист бумаги */
-const Desk: React.FC<{children: React.ReactNode; c?: string}> = ({children, c = '#a7825a'}) => (
+export const Desk: React.FC<{children: React.ReactNode; c?: string}> = ({children, c = '#a7825a'}) => (
   <AbsoluteFill style={{background: c}}><S>{Array.from({length: 7}).map((_, i) => <line key={i} x1="0" y1={260 + i * 260} x2="1080" y2={240 + i * 260} stroke="#000" strokeOpacity=".08" strokeWidth="6" />)}{children}</S></AbsoluteFill>
 );
 const Envelope2: React.FC<{strike: number}> = ({strike}) => (
@@ -471,7 +471,7 @@ const FlyerSchool: React.FC<{x?: number; y?: number; s?: number; rot?: number}> 
   </g>
 );
 /** вывеска Лили */
-const ChampSign: React.FC<{x: number; y: number; s?: number; rot?: number; draw?: number}> = ({x, y, s = 1, rot = 0, draw = 1}) => {
+export const ChampSign: React.FC<{x: number; y: number; s?: number; rot?: number; draw?: number}> = ({x, y, s = 1, rot = 0, draw = 1}) => {
   const p = (k: number) => Math.max(0, Math.min(1, (draw - k) * 4));
   return (<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} strokeLinecap="round" strokeLinejoin="round">
     <rect x="-300" y="-220" width="600" height="440" rx="14" fill="#d9b47c" stroke={O} strokeWidth="9" />
@@ -515,10 +515,10 @@ export const Gym: React.FC = () => (<>
   {/* трибуны */}
   {[0, 1, 2].map((i) => <rect key={i} x="-20" y={980 + i * 90} width="1120" height="24" fill="#b07b4a" stroke={O} strokeWidth="5" />)}
 </>);
-const SNOW = '#f4f7fa';
+export const SNOW = '#f4f7fa';
 /* ===== EP7 FIX: helpers ===== */
 /** угол и укорочение руки (la/ra), чтобы кисть попала в точку экрана (X, Y) */
-const armTo = (name: string, x: number, y: number, h: number, side: 'l' | 'r', X: number, Y: number): [number, number] => {
+export const armTo = (name: string, x: number, y: number, h: number, side: 'l' | 'r', X: number, Y: number): [number, number] => {
   const kid = name.startsWith('lily');
   const [sx0, sy, hx0, hy] = kid ? [152, 346, 138, 428] : [134, 184, 119, 308];
   const sc = h / 520; const rx = 180 + (X - x) / sc; const ry = 490 - (y - Y) / sc;
@@ -527,17 +527,17 @@ const armTo = (name: string, x: number, y: number, h: number, side: 'l' | 'r', X
   const k = Math.max(0.35, Math.min(1, Math.sqrt(Math.max(0, L * L - bx * bx)) / by));
   return [((Math.atan2(dy, dx) - Math.atan2(by * k, bx)) * 180) / Math.PI, k];
 };
-const mixArm = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const PIEBOX = (cx: number, cy: number, s = 1) => svgStr(<g transform={`translate(${cx},${cy}) scale(${s})`} stroke={O} strokeWidth="2.2" strokeLinejoin="round">
+export const mixArm = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+export const PIEBOX = (cx: number, cy: number, s = 1) => svgStr(<g transform={`translate(${cx},${cy}) scale(${s})`} stroke={O} strokeWidth="2.2" strokeLinejoin="round">
   <path d="M-34 -10 L-28 -22 H28 L34 -10 Z" fill="#efe6d6" /><rect x="-34" y="-10" width="68" height="30" rx="3" fill="#fbfaf5" />
   <ellipse cx="0" cy="-16" rx="18" ry="4" fill="#d99a4a" strokeWidth="1.4" /><path d="M-34 4 H34" stroke="#c23b3b" strokeWidth="3" />
 </g>);
-const CASH = (cx: number, cy: number, rot = 0) => svgStr(<g transform={`translate(${cx},${cy}) rotate(${rot})`} stroke={O} strokeWidth="1.8"><rect x="-22" y="-11" width="44" height="22" rx="2" fill="#8fc38f" /><rect x="-18" y="-7" width="44" height="22" rx="2" fill="#a8d8a0" /><circle cx="4" cy="4" r="4.5" fill="none" strokeWidth="1.4" /></g>);
+export const CASH = (cx: number, cy: number, rot = 0) => svgStr(<g transform={`translate(${cx},${cy}) rotate(${rot})`} stroke={O} strokeWidth="1.8"><rect x="-22" y="-11" width="44" height="22" rx="2" fill="#8fc38f" /><rect x="-18" y="-7" width="44" height="22" rx="2" fill="#a8d8a0" /><circle cx="4" cy="4" r="4.5" fill="none" strokeWidth="1.4" /></g>);
 const CUBE = (cx: number, cy: number, s = 1) => svgStr(<g transform={`translate(${cx},${cy}) scale(${s})`}><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#e0a85a" stroke={O} strokeWidth="1.8" /><rect x="-7" y="-7" width="14" height="5" fill="#b8642e" /><line x1="0" y1="-7" x2="2" y2="-22" stroke="#c9a46a" strokeWidth="2" /></g>);
 const TRAY = (cx: number, cy: number, n: number) => svgStr(<g transform={`translate(${cx},${cy})`} stroke={O} strokeWidth="2"><ellipse cx="0" cy="0" rx="40" ry="10" fill="#e8ebee" />{Array.from({length: n}).map((_, i) => <rect key={i} x={-30 + (i % 5) * 13} y={-12 - Math.floor(i / 5) * 7} width="10" height="9" rx="1.5" fill="#e0a85a" strokeWidth="1.4" />)}</g>);
 const KNIFE = (cx: number, cy: number, rot: number) => svgStr(<g transform={`translate(${cx},${cy}) rotate(${rot})`} stroke={O} strokeWidth="1.8"><rect x="-4" y="-4" width="8" height="18" rx="2" fill="#3a2a20" /><path d="M-4 14 L4 14 L3 46 Q0 50 -4 44 Z" fill="#dfe4ea" /></g>);
 /** ускоренная перемотка */
-const FastFwd: React.FC = () => {
+export const FastFwd: React.FC = () => {
   const f = useCurrentFrame();
   return <div style={{position: 'absolute', right: 60, top: 240, fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', background: 'rgba(0,0,0,.55)', borderRadius: 16, padding: '6px 22px', opacity: Math.floor(f / 8) % 2 ? 1 : 0.75}}>▶▶ ×4</div>;
 };
@@ -612,7 +612,7 @@ const Sales: React.FC<{who: string[]; n0: number; per?: number; sales: number; t
 };
 
 /** внедорожник Винса: правильный масштаб (рост человека ≈ высота машины), водитель виден силуэтом */
-const SUV2: React.FC<{x: number; y: number; s?: number; open?: number; driver?: boolean}> = ({x, y, s = 1, open = 0, driver = true}) => (
+export const SUV2: React.FC<{x: number; y: number; s?: number; open?: number; driver?: boolean}> = ({x, y, s = 1, open = 0, driver = true}) => (
   <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="6" strokeLinejoin="round">
     <path d="M-300 0 V-150 Q-300 -170 -280 -175 L-200 -190 L-150 -300 Q-140 -320 -110 -320 H200 Q230 -320 240 -300 L280 -200 Q300 -190 300 -170 V0 Z" fill="#14161b" />
     <path d="M-130 -300 H40 V-200 H-175 Z" fill="#0a0c10" />
@@ -693,7 +693,7 @@ export const VinceWindow: React.FC<{open: number; talkK?: number}> = ({open, tal
 };
 
 /** лист предзаказов */
-const PreOrders: React.FC<{n: number; cash: number}> = ({n, cash}) => (
+export const PreOrders: React.FC<{n: number; cash: number}> = ({n, cash}) => (
   <Desk c="#f3f3f0">
     <g transform="translate(470,960) rotate(-3)">
       <rect x="-360" y="-560" width="720" height="1120" fill={W} stroke={O} strokeWidth="10" />
@@ -1284,7 +1284,7 @@ const SHOT_B: Record<string, React.FC<SP>> = {
   },
   end: ({d}) => <TitleCard d={d} label="EPISODE 7 · PART 2"><NextTag text="EPISODE 8 — TOMORROW ▶" /></TitleCard>,
 };
-const DebtJump: React.FC<{at: number; from?: string; to?: string; days: number; good?: boolean}> = ({at: t0, from = '$5,112', to = '$6,112', days, good}) => {
+export const DebtJump: React.FC<{at: number; from?: string; to?: string; days: number; good?: boolean}> = ({at: t0, from = '$5,112', to = '$6,112', days, good}) => {
   const f = useCurrentFrame(); const k = f >= t0; const s = k ? easeOut(f, t0, t0 + 8, 1.5, 1) : 1;
   return (<div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center'}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: '#111', background: '#fff', border: '6px solid #000', borderRadius: 18, padding: '8px 28px', transform: `scale(${s})`, boxShadow: '0 8px 0 rgba(0,0,0,.4)'}}>

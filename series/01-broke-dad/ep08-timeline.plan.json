@@ -1,0 +1,397 @@
+{
+ "episode": "ep08",
+ "audio_dir": "audio/ep08",
+ "line_gap": 0.25,
+ "shots": [
+  {
+   "shot": 1,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "01_ray_thought",
+    {
+     "pause": 0.5
+    }
+   ],
+   "min": 6.6
+  },
+  {
+   "shot": 2,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 3,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "03_lily",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "items": [
+    {
+     "pause": 1.8
+    }
+   ],
+   "min": 1.8
+  },
+  {
+   "shot": 5,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "05_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "items": [
+    {
+     "pause": 0.1
+    },
+    "06_dana",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "07_ray",
+    {
+     "pause": 0.5
+    },
+    "07_dana",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "08_ray_thought",
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "09_dana",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "10_ray",
+    {
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "items": [
+    {
+     "pause": 2.2
+    },
+    "11_rosie",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "12_customer",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "items": [
+    {
+     "pause": 3.6
+    }
+   ],
+   "min": 3.6
+  },
+  {
+   "shot": 14,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "14_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "15_rosie",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "16_dana",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 18,
+   "items": [
+    {
+     "pause": 1.0
+    },
+    "18_ray_thought",
+    {
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "items": [
+    {
+     "pause": 3.2
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "shot": 20,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "20_vince",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "items": [
+    {
+     "pause": 1.0
+    },
+    "21_ray",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "items": [
+    {
+     "pause": 1.6
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "shot": 23,
+   "items": [
+    {
+     "pause": 0.2
+    },
+    "23_ray",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "items": [
+    {
+     "pause": 1.4
+    },
+    "24_vince",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 25,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "25_vince",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "items": [
+    {
+     "pause": 3.0
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "shot": 27,
+   "items": [
+    {
+     "pause": 3.6
+    }
+   ],
+   "min": 3.6
+  },
+  {
+   "shot": 28,
+   "items": [
+    {
+     "pause": 0.8
+    },
+    "28_mitch",
+    {
+     "pause": 1.8
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "items": [
+    {
+     "pause": 6.6
+    },
+    "29_lily_thought",
+    {
+     "pause": 1.6
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "30_dana",
+    {
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "items": [
+    {
+     "pause": 0.3
+    },
+    "31_dana",
+    {
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "items": [
+    {
+     "pause": 0.6
+    },
+    "32_trent",
+    {
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "shot": 33,
+   "items": [
+    {
+     "pause": 0.4
+    },
+    "33_ray",
+    {
+     "pause": 0.5
+    },
+    "33_dana",
+    {
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "items": [
+    {
+     "pause": 4.0
+    }
+   ],
+   "min": 4.0
+  }
+ ]
+}

@@ -40,6 +40,8 @@ const HAIR: Record<string, (c: string, c2: string) => {front: string; back?: str
   pony: (c, c2) => ({back: `<path d="M214 70 Q250 72 252 116 Q254 150 238 170 Q234 136 228 116 Q224 100 214 92 Z" fill="${c}"/><rect x="214" y="68" width="14" height="16" rx="5" fill="${c2}" stroke="${O}" stroke-width="2"/>`, front: `<path d="M140 90 Q139 48 180 46 Q221 48 220 90 Q210 64 180 62 Q150 64 140 90 Z" fill="${c}"/><path d="M150 70 Q180 56 212 68" fill="none" stroke="${c2}" stroke-width="2" opacity=".6"/>`}),
   long: (c, c2) => ({back: `<path d="M134 196 L132 98 Q134 44 180 42 Q226 44 228 98 L226 196 Q204 204 180 198 Q156 204 134 196 Z" fill="${c}"/>`, front: `<path d="M139 96 Q140 48 180 46 Q220 48 221 96 Q214 68 184 58 Q178 72 152 80 Q143 86 139 96 Z" fill="${c}"/><path d="M184 58 L182 50" stroke="${c2}" stroke-width="2"/>`}),
   short: (c, c2) => ({front: `<path d="M139 90 Q138 50 180 48 Q222 50 221 90 Q216 70 200 66 Q180 62 160 66 Q144 70 139 90 Z" fill="${c}"/><path d="M150 64 Q164 58 176 60 M186 60 Q200 58 212 64" fill="none" stroke="${c2}" stroke-width="1.6"/>`}),
+  bun: (c, c2) => ({back: `<circle cx="180" cy="40" r="24" fill="${c}"/><path d="M160 30 L204 52" stroke="#e0a83a" stroke-width="5"/><path d="M204 52 L210 55" stroke="#f0d0a0" stroke-width="5"/>`, front: `<path d="M139 92 Q137 52 180 50 Q223 52 221 92 Q214 66 180 64 Q146 66 139 92 Z" fill="${c}"/><path d="M152 70 Q170 60 190 62 M170 58 Q196 56 212 72" fill="none" stroke="${c2}" stroke-width="2"/>`}),
+  shaved: (c) => ({front: `<path d="M141 86 Q142 56 180 54 Q218 56 219 86" fill="none" stroke="${c}" stroke-width="5" opacity=".35"/><path d="M160 64 Q172 58 184 60" stroke="#fff" stroke-width="4" opacity=".45" fill="none"/>`}),
   /* головные уборы */
   cap: (c, c2) => ({front: `<path d="M139 88 L138 80 Q136 40 180 38 Q224 40 222 80 L221 88 Z" fill="${c}"/><path d="M128 86 Q180 70 232 86 Q234 98 180 94 Q126 98 128 86 Z" fill="${c}"/><path d="M134 90 Q180 82 226 90" fill="none" stroke="${c2}" stroke-width="2"/><circle cx="180" cy="40" r="5" fill="${c2}" stroke="${O}" stroke-width="2"/><circle cx="180" cy="64" r="11" fill="#fff" stroke="${O}" stroke-width="2"/><text x="180" y="69" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="13" fill="${c}">L</text>`}),
   beanie: (c, c2) => ({front: `<path d="M137 92 Q134 34 180 32 Q226 34 223 92 Z" fill="${c}"/><rect x="133" y="76" width="94" height="20" rx="8" fill="${c2}" stroke="${O}" stroke-width="2.2"/><path d="M150 40 L150 76 M165 34 L165 76 M180 32 L180 76 M195 34 L195 76 M210 40 L210 76" stroke="${c2}" stroke-width="2" opacity=".7"/>`}),
@@ -55,6 +57,8 @@ const STACHE: Record<string, (c: string) => string> = {
   thin: (c) => `<path d="M164 127 Q180 121 196 127 Q180 126 164 127 Z" fill="${c}" stroke="${O}" stroke-width="1.6"/>`,
 };
 const GLASSES: Record<string, (c: string) => string> = {
+  shades: (c) => `<g stroke="${c}" stroke-width="3"><path d="M145 96 H176 Q176 116 160 116 Q146 116 145 96 Z" fill="#0d0d10"/><path d="M184 96 H215 Q214 116 200 116 Q184 116 184 96 Z" fill="#0d0d10"/><path d="M176 99 H184 M145 97 L137 94 M215 97 L223 94"/></g><path d="M151 101 L160 99" stroke="#fff" stroke-width="2.4" opacity=".6"/>`,
+  cateye: (c) => `<g fill="rgba(255,255,255,.18)" stroke="${c}" stroke-width="3.4" stroke-linejoin="round"><path d="M142 92 Q160 90 176 96 Q176 114 160 115 Q146 114 144 102 Z"/><path d="M218 92 Q200 90 184 96 Q184 114 200 115 Q214 114 216 102 Z"/><path d="M176 100 H184"/></g>`,
   round: (c) => `<g fill="rgba(255,255,255,.18)" stroke="${c}" stroke-width="3"><circle cx="162" cy="104" r="15"/><circle cx="198" cy="104" r="15"/></g><path d="M177 102 Q180 99 183 102 M147 102 L140 98 M213 102 L220 98" fill="none" stroke="${c}" stroke-width="3"/>`,
   square: (c) => `<g fill="rgba(255,255,255,.18)" stroke="${c}" stroke-width="3.4"><rect x="146" y="93" width="31" height="22" rx="5"/><rect x="183" y="93" width="31" height="22" rx="5"/></g><path d="M177 101 L183 101 M146 99 L140 96 M214 99 L220 96" stroke="${c}" stroke-width="3"/>`,
 };
@@ -65,17 +69,22 @@ const TOP: Record<string, (c: string, c2: string) => string> = {
   cardigan: (c, c2) => `<path d="M160 164 L180 230 L200 164 Q206 166 210 168 L188 312 H172 L150 168 Q154 166 160 164 Z" fill="${c2}" stroke="${O}" stroke-width="2.2"/>${[240, 266, 292].map((y) => `<circle cx="180" cy="${y}" r="3.4" fill="#f2e6c8" stroke="${O}" stroke-width="1.5"/>`).join('')}`,
   parka: (c, c2) => `<path d="M150 158 Q156 146 166 152 Q172 144 180 150 Q188 144 194 152 Q204 146 210 158 Q214 172 204 178 Q180 190 156 178 Q146 172 150 158 Z" fill="#efe6d6" stroke="${O}" stroke-width="2.2"/><path d="M180 180 V312" stroke="${c2}" stroke-width="3"/><rect x="140" y="250" width="28" height="22" rx="4" fill="${c2}" stroke="${O}" stroke-width="1.8"/><rect x="192" y="250" width="28" height="22" rx="4" fill="${c2}" stroke="${O}" stroke-width="1.8"/>`,
   coat: (c, c2) => `<path d="M160 162 L180 196 L200 162 L208 166 L190 206 L196 312 H164 L170 206 L152 166 Z" fill="${c2}" stroke="${O}" stroke-width="2.2"/>${[220, 252, 284].map((y) => `<circle cx="160" cy="${y}" r="4" fill="${c2}" stroke="${O}" stroke-width="1.6"/><circle cx="200" cy="${y}" r="4" fill="${c2}" stroke="${O}" stroke-width="1.6"/>`).join('')}`,
+  suit: (c, c2) => `<path d="M162 162 L180 210 L198 162 Q190 160 180 162 Q170 160 162 162 Z" fill="#f6f6f2" stroke="${O}" stroke-width="2"/><path d="M152 164 L180 236 L164 312 H140 L136 180 Z M208 164 L180 236 L196 312 H220 L224 180 Z" fill="${c2}" stroke="${O}" stroke-width="2.2"/><path d="M152 164 L166 196 L158 200 L170 214 M208 164 L194 196 L202 200 L190 214" fill="none" stroke="${O}" stroke-width="2"/><rect x="196" y="236" width="20" height="5" fill="#f6f6f2" stroke="none"/>`,
+  overcoat: (c, c2) => `<path d="M158 160 L180 200 L202 160 L214 168 L192 226 L198 312 H162 L168 226 L146 168 Z" fill="#2a2a30" stroke="${O}" stroke-width="2"/><path d="M146 166 L170 230 L160 240 L176 250 L180 312 M214 166 L190 230 L200 240 L184 250 L180 312" fill="${c2}" stroke="${O}" stroke-width="2.2"/><path d="M160 186 Q180 214 200 186" fill="none" stroke="#e6b83a" stroke-width="5" stroke-dasharray="6 3"/><path d="M160 186 Q180 214 200 186" fill="none" stroke="#a37a00" stroke-width="1.4"/><circle cx="180" cy="206" r="6" fill="#e6b83a" stroke="#a37a00" stroke-width="1.6"/>`,
+  leather: (c, c2) => `<path d="M160 160 L180 186 L200 160 L206 176 L186 196 V312 H174 V196 L154 176 Z" fill="#3a3a40" stroke="${O}" stroke-width="2"/><path d="M180 196 V312" stroke="#bbb" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M146 168 L162 200 L152 204 L166 226 M214 168 L198 200 L208 204 L194 226" fill="none" stroke="${c2}" stroke-width="2.6"/>`,
+  track: (c, c2) => `<path d="M162 160 Q180 172 198 160 L200 176 Q180 186 160 176 Z" fill="${c2}" stroke="${O}" stroke-width="2"/><path d="M180 176 V312" stroke="${O}" stroke-width="2.2"/><path d="M137 190 L142 312 M223 190 L218 312" stroke="#f6f6f2" stroke-width="6"/><path d="M188 206 H196" stroke="#e6b83a" stroke-width="5"/>`,
+  uniform: (c, c2) => `<path d="M156 160 Q168 178 180 168 Q192 178 204 160 L212 172 Q196 192 180 182 Q164 192 148 172 Z" fill="#fbfaf5" stroke="${O}" stroke-width="2.2"/>${[206, 236, 266].map((y) => `<circle cx="180" cy="${y}" r="3.6" fill="#fbfaf5" stroke="${O}" stroke-width="1.5"/>`).join('')}<rect x="190" y="212" width="30" height="16" rx="3" fill="#fbfaf5" stroke="${O}" stroke-width="1.8"/><text x="205" y="224" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="8" fill="#c23b3b" stroke="none">ROSIE</text><path d="M146 262 H214 L220 312 H140 Z" fill="#fbfaf5" stroke="${O}" stroke-width="2" opacity=".95"/><path d="M196 218 L198 236" stroke="#e0a83a" stroke-width="3"/>`,
   plaid: (c, c2) => `<g stroke="${c2}" stroke-width="5" opacity=".55">${[150, 170, 190, 210].map((x) => `<line x1="${x}" y1="168" x2="${x}" y2="312"/>`).join('')}${[200, 230, 260, 290].map((y) => `<line x1="134" y1="${y}" x2="226" y2="${y}"/>`).join('')}</g><path d="M164 160 L180 182 L196 160" fill="none" stroke="${O}" stroke-width="2.4"/>`,
 };
 const SCARF = (c: string, c2: string) => `<path d="M150 152 Q180 170 210 152 Q216 164 210 174 Q180 190 150 174 Q144 164 150 152 Z" fill="${c}" stroke="${O}" stroke-width="2.2"/><path d="M194 176 L200 236 L214 232 L206 172 Z" fill="${c}" stroke="${O}" stroke-width="2.2"/><path d="M198 224 L212 222" stroke="${c2}" stroke-width="3"/>`;
 
-type Person = {
+export type Person = {
   skin: keyof typeof SKIN; face: keyof typeof FACE; nose: keyof typeof NOSE;
   hair: keyof typeof HAIR; hc: string; hc2?: string; brow?: string;
   beard?: keyof typeof BEARD; stache?: keyof typeof STACHE; bc?: string;
   glasses?: keyof typeof GLASSES; gc?: string;
   top: keyof typeof TOP; c: string; c2: string; pants: string; shoes: string;
-  scarf?: [string, string]; lashes?: boolean; lip?: string; earrings?: string; iris?: string;
+  scarf?: [string, string]; extra?: string; lashes?: boolean; lip?: string; earrings?: string; iris?: string;
 };
 const gradSet = (svg: string, id: string, cols: string[]) => svg.replace(new RegExp(`(<linearGradient id="${id}"[^>]*>)([\\s\\S]*?)(</linearGradient>)`), (_m, a, body: string, z) => {
   let i = 0; return a + body.replace(/stop-color="#[0-9a-fA-F]{6}"/g, () => `stop-color="${cols[Math.min(i++, cols.length - 1)]}"`) + z;
@@ -89,7 +98,7 @@ const groupRange = (svg: string, id: string): [number, number] | null => {
 };
 const replaceGroup = (svg: string, id: string, inner: string) => { const r = groupRange(svg, id); if (!r) return svg; const open = svg.slice(r[0], svg.indexOf('>', r[0]) + 1); return svg.slice(0, r[0]) + open + inner + '</g>' + svg.slice(r[1]); };
 
-const build = (name: string, p: Person) => {
+export const build = (name: string, p: Person) => {
   const base = RIGS.grant; if (!base || RIGS[name]) return;
   const [s1, s2, s3] = SKIN[p.skin];
   let svg: string = base.svg;
@@ -113,6 +122,7 @@ const build = (name: string, p: Person) => {
   if (p.beard) pre += BEARD[p.beard](bc);
   if (p.stache) post += STACHE[p.stache](bc);
   if (p.glasses) post += GLASSES[p.glasses](p.gc ?? '#222');
+  if (p.extra) post += p.extra;
   if (p.earrings) post += `<circle cx="133" cy="128" r="5" fill="${p.earrings}" stroke="${O}" stroke-width="1.6"/><circle cx="227" cy="128" r="5" fill="${p.earrings}" stroke="${O}" stroke-width="1.6"/>`;
   svg = svg.replace('<g id="mouth">__MOUTH__</g>', `${pre}<g id="mouth">__MOUTH__</g>${post}`);
   svg = svg.replace('<g transform="__HEAD__">', `<g stroke="${O}" stroke-linejoin="round">${TOP[p.top](p.c, p.c2)}${p.scarf ? SCARF(p.scarf[0], p.scarf[1]) : ''}</g><g transform="__HEAD__">`);
