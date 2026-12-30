@@ -682,3 +682,48 @@ other life, other life episode 8, heywey series, animated story, animated drama,
 ```
 Lily has the matchbox. Christmas Eve, noon. What is she planning? 👀 Theories 👇
 ```
+
+## 7п. Девятая серия (одно видео)
+
+Файл: `ep09_final.mp4` (2:36). Обложки: `series/01-broke-dad/thumbs/ep09-thumb-v.png` и `ep09-thumb-h.png`.
+В середине (1:18) пауза: Рэй зовёт посмотреть эпизоды 1–8. В конце кнопка SUBSCRIBE и плашка «EPISODE 10 — THE FINALE».
+
+**Title:**
+```
+$407 Short at 3 A.M.… One Bet Could Save His Family 🎲 | Other Life Ep. 9 #shorts
+```
+Запасной вариант:
+```
+"Let It Ride, Ray." He Said No. 😳 | Other Life Ep. 9 #shorts
+```
+
+**Description:**
+```
+Two days. $5,372. And Dana still wants to know: "Who are you?"
+
+One night in Rosie's kitchen. 72 pies. Mrs. Patterson works the phones.
+3 A.M. — the oven burns 12 pies. $407 short.
+Then his phone lights up: LIONS −3.5. BET $407 → WIN $814.
+The old Ray would've bet it.
+
+Christmas Eve, noon. Every cent on Vince's table.
+"Let it ride, Ray." — "I'm already all in."
+
+He walks out debt-free… and Dana calls: Lily is gone.
+
+Missed the first 8 episodes? Watch them on the channel: [ссылка на Ep. 8]
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+Episode 10 — THE FINALE — tomorrow. Subscribe: new series are coming.
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #shorts
+```
+
+**Tags:**
+```
+other life, other life episode 9, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, gambling, betting app, temptation, bookie, debt free, christmas eve, family drama, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+Where did Lily go with Daddy's envelope? 😨 Finale tomorrow — your theories 👇
+```
