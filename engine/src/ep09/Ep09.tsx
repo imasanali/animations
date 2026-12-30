@@ -17,7 +17,7 @@ import {
   L, at, lin, easeOut, walkAt, O, R, talk, Words, HookText, SeriesTag, NextTag, KitchenMorning, Lamp, TableFront, Desk,
   PIEBOX, armTo, mixArm, Pie, FastFwd,
 } from '../ep07/Ep07';
-import {DinerIn, Counter, LuckysOut, BackRoom, HangLamp, CardTable, LilyRoom, HallHook, Piggy, LilyEnvelope, MATCHBOX, PIN, BOXSTACK} from '../ep08/sets8';
+import {DinerIn, Counter, LuckysOut, BackRoom, HangLamp, CardTable, LilyRoom, HallHook, Piggy, LilyEnvelope, MatchboxBig, MATCHBOX, PIN, BOXSTACK} from '../ep08/sets8';
 import {behind, pt, KitchenLate, Big, Steam, Hat} from '../ep08/Ep08';
 import {
   Oven, DinerKitchen, SteelTable, DayStop, BusDoor, LuckysAlley, MathPad, PhoneBet, CashCounter, IOU,
@@ -92,21 +92,32 @@ const SHOT: Record<string, React.FC<SP>> = {
   /* Рэй выключает телевизор пультом, оборачивается */
   2: ({d}) => {
     const [l] = useLines(2); const f = useCurrentFrame();
-    const ray = behind(760, 1500, 1650); const dana = behind(300, 1500, 1650);
-    const aim = easeOut(f, 0, 12, 0, 1) - easeOut(f, 30, 44, 0, 1);
-    const ra = mixArm([20, 0.7], armTo('ray', ray.x, ray.y, ray.h, 'r', 1060, 900), Math.max(0, aim));
+    const ray = behind(540, 1500, 1650); const dana = behind(220, 1500, 1650);
+    const TV: [number, number] = [900, 980];
+    const aim = easeOut(f, 0, 12, 0, 1) - easeOut(f, 34, 46, 0, 1);
+    const ra = mixArm([20, 0.7], armTo('ray', ray.x, ray.y, ray.h, 'r', TV[0] - 140, TV[1] + 60), Math.max(0, aim));
     const rh = handPt('ray', 'r', ra[0], ra[1]);
-    const off = f >= 20; const tv = off ? 0 : 0.2 + 0.08 * Math.sin(f / 3);
-    const putDown = f >= 44;
-    return (<><Camera dur={d} zoom={[1, 1.06]}>
+    const off = f >= 20; const putDown = f >= 46;
+    const shrink = off ? easeOut(f, 20, 28, 1, 0) : 1;
+    return (<><Camera dur={d} zoom={[1, 1.04]}>
       <KitchenLate blur={3} /><Lamp x={540} y={1050} a={0.45} />
+      <S><g transform={`translate(${TV[0]},${TV[1]})`} stroke={O} strokeLinejoin="round">
+        <rect x="-170" y="-130" width="340" height="230" rx="16" fill="#2a2d33" strokeWidth="9" />
+        <rect x="-150" y="-112" width="300" height="194" rx="8" fill="#0b0d12" strokeWidth="5" />
+        {!off ? <rect x="-150" y="-112" width="300" height="194" rx="8" fill="#5aa8ff" opacity={0.7 + 0.15 * Math.sin(f / 3)} strokeWidth="0" /> : null}
+        {off && shrink > 0.02 ? <rect x={-150} y={-15 - 2 * shrink} width={300 * shrink + 4} height={4 + 30 * shrink} fill="#fff" strokeWidth="0" transform={`translate(${-150 * shrink + 150 - 2},0)`} /> : null}
+        <path d="M-40 100 L-60 170 M40 100 L60 170" strokeWidth="10" /><rect x="-120" y="168" width="240" height="18" rx="6" fill="#6a4a33" strokeWidth="6" />
+      </g>
+      {aim > 0.5 && f < 22 ? <path d={`M${ray.x + 210} ${TV[1] + 40} L${TV[0] - 175} ${TV[1]}`} stroke="#ff5a5a" strokeWidth="5" strokeDasharray="14 12" opacity=".8" /> : null}</S>
       <R name="dana" {...dana} emotion="worried" eyes="open" face="rest" seed={2} tilt={-4} la={[-30, 0.7]} ra={[30, 0.7]} />
-      <R name="ray_clean" {...ray} talk={talk(l)} emotion={f > 40 ? 'sad' : 'neutral'} eyes="open" face="rest" seed={3} tilt={f > 40 ? -4 : 2} flip={f < 30} ra={putDown ? [20, 0.7] : ra} la={[-20, 0.7]}
-        hold={!putDown ? REMOTE(rh[0], rh[1], ra[0] > 0 ? -60 : 60) : undefined} front={!putDown ? 'r' : undefined} />
+      <R name="ray_clean" {...ray} talk={talk(l)} emotion={f > 46 ? 'sad' : 'neutral'} eyes="open" face="rest" seed={3} tilt={f > 46 ? -4 : 2} flip={f >= 46} ra={putDown ? [20, 0.7] : ra} la={[-20, 0.7]}
+        hold={!putDown ? REMOTE(rh[0], rh[1], 90) : undefined} front={!putDown ? 'r' : undefined} over={!putDown ? 'r' : undefined} />
       <TableFront y={1500} />
-      <S>{putDown ? <g transform="translate(860,1510) rotate(80) scale(3.2)" dangerouslySetInnerHTML={{__html: REMOTE(0, 0)}} /> : null}</S>
-      <TVGlow a={tv} />
-    </Camera><Words ls={[l]} subsY={1640} /></>);
+      <S>{putDown ? <g transform="translate(640,1510) rotate(80) scale(3.2)" dangerouslySetInnerHTML={{__html: REMOTE(0, 0)}} /> : null}</S>
+      <TVGlow a={off ? 0 : 0.16 + 0.06 * Math.sin(f / 3)} />
+    </Camera>
+    {f >= 20 && f < 70 ? <div style={{position: 'absolute', left: 740, top: 700, fontFamily: 'Rubik', fontWeight: 900, fontSize: 70, color: '#fff', background: '#c23b3b', border: '6px solid #000', borderRadius: 16, padding: '2px 22px', transform: `rotate(6deg) scale(${easeOut(f, 20, 28, 1.6, 1)})`}}>OFF</div> : null}
+    <Words ls={[l]} subsY={1640} /></>);
   },
   /* Дана: «That's not an answer.» */
   3: ({d}) => {
@@ -346,35 +357,58 @@ const SHOT: Record<string, React.FC<SP>> = {
   },
   /* $5,372 / $5,372 — кулачки */
   19: ({d}) => {
-    const f = useCurrentFrame();
-    const ray = {x: 330, y: 1960, h: 1600}; const mitch = {x: 760, y: 1960, h: 1600};
-    const M: [number, number] = [545, 1180]; const k = easeOut(f, 8, 22, 0, 1);
-    const rr = mixArm([10, 1], armTo('ray', ray.x, ray.y, ray.h, 'r', M[0] - 30, M[1]), k);
-    const ml = mixArm([-10, 1], armTo('mitch', mitch.x, mitch.y, mitch.h, 'l', M[0] + 30, M[1]), k);
-    return (<><Camera dur={d} zoom={[1, 1.05]}>
-      <DinerKitchen clock="3:06" />
-      <R name="ray_clean" {...ray} emotion="happy" eyes="open" face="smile" seed={22} tilt={-3} ra={rr} over="r" la={[-8, 1]} />
-      <R name="mitch" {...mitch} emotion="happy" eyes="closed" face="smile" seed={23} tilt={3} flip la={ml} over="l" ra={[8, 1]} />
-    </Camera><Money v={5372} top={420} sub="✓ EVERY CENT" /></>);
+    const f = useCurrentFrame(); const k = easeOut(f, 6, 18, 0, 1); const hit = f >= 18;
+    const back = hit ? easeOut(f, 18, 26, 0, 1) * 40 : 0;
+    const Fist: React.FC<{x: number; skin: string; sleeve: string; mirror?: boolean}> = ({x, skin, sleeve, mirror}) => (
+      <g transform={`translate(${x},1000) scale(${mirror ? -1 : 1},1)`} stroke={O} strokeWidth="9" strokeLinejoin="round">
+        <path d="M-700 -90 L-150 -110 L-150 110 L-700 130 Z" fill={sleeve} />
+        <rect x="-170" y="-130" width="200" height="250" rx="70" fill={skin} />
+        {[-80, -20, 40].map((y) => <path key={y} d={`M20 ${y} q30 25 0 50`} fill="none" strokeWidth="6" />)}
+        <path d="M-120 -130 q60 -20 100 30" fill="none" strokeWidth="6" />
+      </g>
+    );
+    return (<><Camera dur={d} zoom={[1, 1.06]} shake={f >= 18 && f < 24 ? 8 : 0}>
+      <DinerKitchen clock="3:06" blur={8} />
+      <S>
+        <Fist x={540 - 30 - (1 - k) * 420 - back} skin="#e9b48a" sleeve="#f3f0e6" />
+        <Fist x={540 + 30 + (1 - k) * 420 + back} skin="#e0a27a" sleeve="#b8322e" mirror />
+        {hit && f < 40 ? <g transform="translate(540,1000)">{Array.from({length: 10}).map((_, i) => { const a = (i / 10) * Math.PI * 2; const r1 = 150 + (f - 18) * 6; return <path key={i} d={`M${Math.cos(a) * r1} ${Math.sin(a) * r1} L${Math.cos(a) * (r1 + 70)} ${Math.sin(a) * (r1 + 70)}`} stroke={YELLOW} strokeWidth="14" strokeLinecap="round" />; })}</g> : null}
+      </S>
+    </Camera>
+    <Big text={<>RAY + MITCH</>} from={2} top={1400} size={60} bg="#fff" />
+    <Money v={5372} top={420} sub="✓ EVERY CENT" /></>);
   },
   /* утро 24 декабря: конверт в куртку, поцелуй спящей Дане */
   20: ({d}) => {
-    const f = useCurrentFrame();
-    const dana = behind(300, 1500, 1600); const ray = {x: 700, y: 1990, h: 1680};
-    const tuck = easeOut(f, 6, 26, 0, 1);
-    const CH = pt(ray, 160, 230);
-    const la = mixArm([-50, 0.6], armTo('ray', ray.x, ray.y, ray.h, 'l', CH[0], CH[1]), tuck);
-    const lh = handPt('ray', 'l', la[0], la[1]);
-    const lean = easeOut(f, 40, 64, 0, 1) - easeOut(f, 84, 100, 0, 1);
-    const rx = ray.x - lean * 250;
-    return (<Camera dur={d} zoom={[1, 1.05]}>
-      <KitchenMorning digit="24" blur={2} />
-      <R name="dana" {...dana} emotion="neutral" eyes="closed" face="rest" seed={24} tilt={14} la={[-30, 0.7]} ra={[30, 0.7]} />
-      <R name="ray_clean_coat" x={rx} y={ray.y + lean * 60} h={ray.h} emotion="happy" eyes={lean > 0.6 ? 'closed' : 'open'} face="smile" seed={25} tilt={-lean * 14} flip la={f < 30 ? la : [-8, 1]} ra={[8, 1]} over={f < 30 ? 'l' : undefined}
-        hold={f < 26 ? FAT_ENV(lh[0], lh[1], 0) : undefined} front={f < 26 ? 'l' : undefined} />
-      <TableFront y={1500} />
+    const f = useCurrentFrame(); const c = 52;
+    const slide = easeOut(f, 10, 36, 0, 1);
+    const dana = behind(330, 1500, 1500); const ray = {x: 840, y: 1990, h: 1700};
+    const lean = easeOut(f, c + 10, c + 30, 0, 1);
+    const kiss = f > c + 32;
+    const zz = (f % 40) / 40;
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}><Desk c="#6e5236">
+        <rect x="200" y="300" width="680" height="1300" rx="40" fill="#5e4632" stroke={O} strokeWidth="10" />
+        <rect x="300" y="760" width="480" height="520" rx="20" fill="#3e2e22" stroke={O} strokeWidth="8" />
+        <g transform={`translate(540,${520 + slide * 520})`}><g dangerouslySetInnerHTML={{__html: FAT_ENV(0, 0, 0, 9)}} /></g>
+        <rect x="290" y="1010" width="500" height="290" rx="16" fill="#5e4632" stroke={O} strokeWidth="8" />
+        <text x="540" y="1180" textAnchor="middle" fontFamily="PatrickHand" fontSize="60" fill="#d9c7a0">inside pocket</text>
+      </Desk></Camera>
+      <Big text={<>$5,372</>} from={4} top={300} size={90} bg="#fff" color="#1f8f4a" />
+      </Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.06]}>
+        <KitchenMorning digit="24" blur={2} />
+        <R name="dana" {...dana} emotion="neutral" eyes="closed" face="rest" seed={24} tilt={16} la={[-30, 0.7]} ra={[30, 0.7]} />
+        <R name="ray_clean_coat" x={ray.x - lean * 70} y={ray.y + lean * 90} h={ray.h} emotion="happy" eyes={lean > 0.6 ? 'closed' : 'open'} face="smile" seed={25} tilt={lean * 16} flip la={[-8, 1]} ra={[8, 1]} />
+        <TableFront y={1500} />
+        <S>
+          <g opacity={1 - zz} transform={`translate(${300 - zz * 40},${780 - zz * 120})`}><text fontFamily="Rubik" fontWeight="900" fontSize={50 + zz * 30} fill="#fff" stroke={O} strokeWidth="4">z</text></g>
+          {kiss ? <g transform={`translate(520,${700 - (f - c - 32) * 3}) scale(${easeOut(f, c + 32, c + 40, 0.3, 1.2)})`}><path d="M0 30 C-60 -20 -30 -60 0 -30 C30 -60 60 -20 0 30 Z" fill="#e2405a" stroke={O} strokeWidth="5" /></g> : null}
+        </S>
+      </Camera>
       <Big text={<>DEC 24 · 11:20</>} from={4} top={300} size={64} bg="#fff" color="#c23b3b" />
-    </Camera>);
+      </Seg>
+    </>);
   },
   /* Лили у окна смотрит, как уезжает пикап */
   21: ({d}) => {
@@ -390,20 +424,31 @@ const SHOT: Record<string, React.FC<SP>> = {
   },
   /* Лили в куртке: конверт и коробок в карман, уходит */
   22: ({d}) => {
-    const f = useCurrentFrame();
+    const f = useCurrentFrame(); const c = 54;
     const p0 = {x: 500, y: 1900, h: 1050};
-    const k1 = easeOut(f, 6, 20, 0, 1) - easeOut(f, 26, 36, 0, 1); const k2 = easeOut(f, 36, 50, 0, 1) - easeOut(f, 56, 66, 0, 1);
-    const CH = pt(p0, 200, 330);
-    const ra = mixArm([20, 0.8], armTo('lily', p0.x, p0.y, p0.h, 'r', CH[0], CH[1]), Math.max(k1, k2));
+    const POCKET = pt(p0, 235, 405);
+    const k = easeOut(f, c + 4, c + 16, 0, 1) - easeOut(f, c + 22, c + 32, 0, 1);
+    const ra = mixArm([20, 0.8], armTo('lily', p0.x, p0.y, p0.h, 'r', POCKET[0], POCKET[1]), Math.max(0, k));
     const rh = handPt('lily', 'r', ra[0], ra[1]);
-    const w = walkAt(f, 72, d - 10, 500, 1250, 1050);
-    const p = f < 72 ? p0 : {x: w.x, y: 1900, h: 1050};
-    return (<Camera dur={d} zoom={[1, 1.04]}>
-      <BG blur={2}><HallHook coat={false} /></BG>
-      <S><rect x="860" y="560" width="220" height="860" fill="#6a4a33" stroke={O} strokeWidth="9" /><circle cx="890" cy="1000" r="14" fill="#c9a04a" stroke={O} strokeWidth="4" /></S>
-      <R name="lily" {...p} walk={f >= 72 ? w.walk : undefined} emotion="angry" eyes="open" face="grit" seed={27} tilt={-3} ra={f < 72 ? ra : [20, 0.8]} over={f < 72 ? 'r' : undefined} la={[-20, 0.8]}
-        hold={f < 26 ? `<g transform="translate(${rh[0]},${rh[1]}) rotate(-8)"><rect x="-14" y="-9" width="28" height="18" fill="#f6eedd" stroke="#262421" stroke-width="1.4"/></g>` : f > 30 && f < 56 ? MATCHBOX(rh[0], rh[1], 0, 1) : undefined} front={f < 72 ? 'r' : undefined} />
-    </Camera>);
+    const w = walkAt(f, c + 34, d - 6, 500, 1250, 1050);
+    const walking = f >= c + 34;
+    const p = walking ? {x: w.x, y: 1900, h: 1050} : p0;
+    const lab = (txt: string, x: number, y: number, from: number) => f >= from ? <div style={{position: 'absolute', left: x, top: y, fontFamily: 'Rubik', fontWeight: 900, fontSize: 46, color: '#111', background: '#fff', border: '5px solid #000', borderRadius: 14, padding: '4px 16px', transform: `rotate(-3deg) scale(${easeOut(f, from, from + 8, 1.4, 1)})`}}>{txt}</div> : null;
+    return (<>
+      <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.05]}><Desk c="#8a7462">
+        <LilyEnvelope x={330} y={820} s={1.0} rot={-6} />
+        <MatchboxBig x={760} y={1180} s={0.8} rot={8} />
+      </Desk>
+      {lab('$11.40 FROM HER PIGGY BANK', 120, 470, 4)}
+      {lab("LUCKY'S ADDRESS → DADDY", 330, 1480, 16)}
+      </Camera></Seg>
+      <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.04]}>
+        <BG blur={2}><HallHook coat={false} /></BG>
+        <S><rect x="860" y="560" width="220" height="860" fill="#6a4a33" stroke={O} strokeWidth="9" /><circle cx="890" cy="1000" r="14" fill="#c9a04a" stroke={O} strokeWidth="4" /></S>
+        <R name="lily" {...p} walk={walking ? w.walk : undefined} emotion="angry" eyes="open" face="grit" seed={27} tilt={-3} ra={walking ? [20, 0.8] : ra} la={[-20, 0.8]}
+          hold={!walking && f < c + 22 ? `<g transform="translate(${rh[0]},${rh[1]}) rotate(-8)"><rect x="-14" y="-9" width="28" height="18" fill="#f6eedd" stroke="#262421" stroke-width="1.4"/></g>` + MATCHBOX(rh[0] + 6, rh[1] - 10, 10, 0.9) : undefined} front={!walking ? 'r' : undefined} />
+      </Camera></Seg>
+    </>);
   },
   /* остановка: Лили показывает водителю коробок, двери закрываются */
   23: ({d}) => {
@@ -551,13 +596,13 @@ const SHOT: Record<string, React.FC<SP>> = {
 /* ===================================== ЗВУК ===================================== */
 type Cue = [number, string, number?];
 const SFX: Record<string, Cue[]> = {
-  1: [[0, 'hit', 0.9], [0, 'hum', 0.3]], 2: [[0, 'hum', 0.25], [20, 'click', 0.7], [52, 'clink', 0.3]], 3: [[0, 'tick', 0.25]], 4: [[0, 'creak', 0.35], [30, 'paper', 0.4]],
+  1: [[0, 'hit', 0.9], [0, 'hum', 0.3]], 2: [[0, 'hum', 0.25], [20, 'click', 0.8], [21, 'buzz', 0.3], [52, 'clink', 0.3]], 3: [[0, 'tick', 0.25]], 4: [[0, 'creak', 0.35], [30, 'paper', 0.4]],
   5: [[0, 'paper', 0.5], [120, 'paper', 0.4]], 6: [[0, 'tick', 0.25]], 7: [[10, 'keys', 0.6], [34, 'keys', 0.5]], 8: [[0, 'hum', 0.25], [30, 'pop', 0.4]],
   9: [[0, 'ring', 0.35]], 10: [[0, 'whoosh', 0.4], [40, 'beep', 0.4], [90, 'beep', 0.4], [140, 'beep', 0.5]], 11: [[0, 'hum', 0.2], [30, 'jackpot', 0.35]],
   12: [[0, 'buzzer', 0.4], [20, 'buzzer', 0.4], [56, 'creak', 0.5], [66, 'hit', 0.6], [90, 'crash', 0.3]], 13: [[0, 'tick', 0.35], [0, 'hum', 0.2]],
   14: [[0, 'buzz', 0.5], [8, 'heart', 0.5], [60, 'heart', 0.5]], 15: [[0, 'heart', 0.45]], 16: [[0, 'creak', 0.3]], 17: [[44, 'whoosh', 0.6]],
-  18: [[56, 'paper', 0.5]], 19: [[18, 'hit', 0.4], [20, 'jackpot', 0.45]], 20: [[0, 'tick', 0.4], [26, 'paper', 0.3]], 21: [[20, 'engine', 0.35]],
-  22: [[16, 'paper', 0.3], [44, 'click', 0.3], [110, 'slam', 0.4]], 23: [[0, 'engine', 0.4], [26, 'water', 0.25], [104, 'shutter', 0.4]],
+  18: [[56, 'paper', 0.5]], 19: [[18, 'hit', 0.8], [20, 'jackpot', 0.45]], 20: [[10, 'paper', 0.5], [52, 'tick', 0.4], [84, 'pop', 0.3]], 21: [[20, 'engine', 0.35]],
+  22: [[4, 'paper', 0.4], [16, 'pop', 0.3], [66, 'paper', 0.3], [110, 'slam', 0.4]], 23: [[0, 'engine', 0.4], [26, 'water', 0.25], [104, 'shutter', 0.4]],
   24: [[16, 'paper', 0.5], [40, 'forklift', 0.12], [40, 'buzz', 0.2]], 25: [[14, 'beep', 0.6]], 26: [[0, 'hum', 0.25], [0, 'roar', 0.12]],
   27: [[36, 'paper', 0.5]], 28: [[34, 'paper', 0.8], [40, 'paper', 0.6]], 29: [[0, 'wind', 0.3], [20, 'jackpot', 0.4]], 30: [[0, 'ring', 0.5]],
   31: [[0, 'hit', 0.5], [40, 'wind', 0.35], [110, 'hit', 0.8]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
