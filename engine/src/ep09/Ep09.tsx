@@ -117,7 +117,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <TVGlow a={off ? 0 : 0.16 + 0.06 * Math.sin(f / 3)} />
     </Camera>
     {f >= 20 && f < 70 ? <div style={{position: 'absolute', left: 740, top: 700, fontFamily: 'Rubik', fontWeight: 900, fontSize: 70, color: '#fff', background: '#c23b3b', border: '6px solid #000', borderRadius: 16, padding: '2px 22px', transform: `rotate(6deg) scale(${easeOut(f, 20, 28, 1.6, 1)})`}}>OFF</div> : null}
-    <Words ls={[l]} subsY={1640} /></>);
+    <Words ls={[l]} subsY={1500} /></>);
   },
   /* Дана: «That's not an answer.» */
   3: ({d}) => {
@@ -144,7 +144,7 @@ const SHOT: Record<string, React.FC<SP>> = {
         hold={!onTable ? `<g transform="translate(${lh[0]},${lh[1]}) rotate(-10)"><rect x="-18" y="-12" width="36" height="24" fill="#fbfaf5" stroke="#262421" stroke-width="1.6"/></g>` : undefined} front={!onTable ? 'l' : undefined} />
       <TableFront y={1500} />
       <S>{onTable ? <PadOnTable x={SPOT[0]} y={SPOT[1]} /> : null}</S>
-    </Camera><Words ls={[l]} subsY={1640} /><SeriesTag text="OTHER LIFE · EPISODE 9" from={4} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /><SeriesTag text="OTHER LIFE · EPISODE 9" from={4} /></>);
   },
   /* вставка: блокнот, математика */
   5: ({d}) => {
@@ -163,7 +163,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <KitchenLate blur={7} /><Lamp x={540} y={900} a={0.35} />
       <R name="dana" {...p} talk={talk(l)} emotion="raised" eyes="half" face="rest" seed={7} tilt={-6} flip la={[-30, 0.7]} ra={ra} />
       <TableFront y={1500} />
-    </Camera><Words ls={[l]} subsY={1640} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* Рози отдаёт Дане ключи от кухни */
   7: ({d}) => {
@@ -184,7 +184,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <S><Counter y={1330} x0={420} /></S>
       <R name="dana_coat" {...dana} emotion="worried" eyes="open" face="smile" seed={9} tilt={3} ra={la} over="r" la={[-6, 1]}
         hold={give ? KEYS(lh[0], lh[1]) : undefined} front={give ? 'r' : undefined} />
-    </Camera><Words ls={[l]} subsY={1660} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* кухня Рози: две духовки, Митч закатывает рукава */
   8: ({d}) => {
@@ -494,7 +494,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <BG blur={6}><BackRoom /></BG>
       <R name="vince" {...p} talk={talk(l)} emotion={f > 16 ? 'raised' : 'neutral'} eyes="half" face="smile" seed={31} tilt={-4} la={[-30, 0.6]} ra={[30, 0.6]} over />
       <S><CardTable y={1500} cash /><CashCounter x={540} y={1580} s={1.4} n={n} run={f < 14} /></S>
-    </Camera><Words ls={[l]} subsY={1700} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* «Let it ride» — Винс кивает на экран LIONS −3.5 */
   26: ({d}) => {
@@ -506,7 +506,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <S><LionsTV k={easeOut(f, 0, 10, 0, 1)} /></S>
       <R name="vince" {...p} talk={talk(l)} emotion="neutral" eyes="half" face="smile" seed={32} tilt={-6} ra={ra} over="r" la={[-30, 0.6]} />
       <S><CardTable y={1500} cash /></S>
-    </Camera><Words ls={[l]} subsY={1680} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* Рэй кладёт рисунок MY FAMILY поверх денег: «I'm already all in.» */
   27: ({d}) => {
@@ -523,7 +523,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <R name="ray_clean_coat" {...p} talk={talk(l)} emotion="happy" eyes="open" face="smile" seed={33} tilt={-2} ra={ra} over={put > 0.1 ? 'r' : undefined} la={[-8, 1]}
         hold={!onTable ? DRAWING(rh[0], rh[1], 0) : undefined} front={!onTable ? 'r' : undefined} />
       <S><CardTable y={1390} cash />{onTable ? <g transform={`translate(${SPOT[0]},${SPOT[1]}) rotate(-6) scale(4)`} dangerouslySetInnerHTML={{__html: DRAWING(0, 0)}} /> : null}</S>
-    </Camera><Words ls={[l]} subsY={1640} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* Винс рвёт расписку */
   28: ({d}) => {
@@ -537,7 +537,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <R name="vince" {...p} talk={talk(l)} emotion="neutral" eyes="half" face="smile" seed={34} tilt={rip * 4} la={la} ra={ra} over />
       <S><IOU x={I[0]} y={I[1]} s={1.1} rip={rip} /></S>
       <S><CardTable y={1500} cash /></S>
-    </Camera><Words ls={[l]} subsY={1700} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* Рэй выходит из Lucky's свободным */
   29: ({d}) => {
@@ -569,13 +569,13 @@ const SHOT: Record<string, React.FC<SP>> = {
         <S><Piggy x={250} y={1840} s={0.8} broken={1} /></S>
       </Clip>
       <S><rect x="0" y="952" width="1080" height="16" fill="#111" /></S>
-    </Camera><Words ls={[l]} subsY={1800} /></>);
+    </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* переулок: следы и конверт FOR DADDY'S DEBT — «Lily?!» */
   31: ({d}) => {
     const [l] = useLines(31); const f = useCurrentFrame(); const c = 40;
     const turn = easeOut(f, 6, 20, 0, 1);
-    const w = walkAt(f, c + 20, c + 50, 1250, 700, 1500, 0.7);
+    const w = walkAt(f, c + 20, c + 50, 1250, 800, 1500, 0.7);
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1.1, 1.25]} origin="50% 38%">
         <BG blur={8}><LuckysOut /></BG>

@@ -85,7 +85,7 @@ export const LuckysAlley: React.FC<{env?: boolean; steps?: number}> = ({env = tr
   <path d="M-20 1300 L1100 1300 V1920 H-20 Z" fill="#e8eef4" />
   <path d="M480 1300 L380 1920 H900 L760 1300 Z" fill="#dde5ee" />
   {Array.from({length: 8}).map((_, i) => i / 8 < steps ? <ellipse key={i} cx={560 + (i % 2) * 40 + i * 12} cy={1420 + i * 60} rx={14 + i * 2} ry={7 + i} fill="#9aa8b8" /> : null)}
-  {env ? <g transform="translate(470,1760) rotate(-10)"><rect x="-120" y="-70" width="240" height="140" fill="#f6eedd" stroke={O} strokeWidth="6" /><path d="M-120 -70 L0 10 L120 -70" fill="none" stroke={O} strokeWidth="5" /><text x="0" y="50" textAnchor="middle" fontFamily="PatrickHand" fontSize="30" fill="#c23b3b">FOR DADDY'S DEBT</text></g> : null}
+  {env ? <g transform="translate(400,1560) rotate(-10)"><rect x="-120" y="-70" width="240" height="140" fill="#f6eedd" stroke={O} strokeWidth="6" /><path d="M-120 -70 L0 10 L120 -70" fill="none" stroke={O} strokeWidth="5" /><text x="0" y="50" textAnchor="middle" fontFamily="PatrickHand" fontSize="30" fill="#c23b3b">FOR DADDY'S DEBT</text></g> : null}
 </>);
 
 /* ===================================== ВСТАВКИ ===================================== */
