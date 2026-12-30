@@ -214,6 +214,18 @@
    "min": 2.6
   },
   {
+   "shot": "19p",
+   "items": [
+    {
+     "pause": 1.4
+    },
+    "19p_ray",
+    {
+     "pause": 1.0
+    }
+   ]
+  },
+  {
    "shot": 20,
    "items": [
     {
@@ -346,10 +358,14 @@
    "shot": "end",
    "items": [
     {
-     "pause": 4.0
+     "pause": 1.0
+    },
+    "end_ray",
+    {
+     "pause": 1.2
     }
    ],
-   "min": 4.0
+   "min": 7.0
   }
  ]
 }

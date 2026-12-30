@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Img, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import data9 from '../data/ep09.json';
 import '../ep03/coat';
 import '../ep04/rigfix';
@@ -378,6 +378,40 @@ const SHOT: Record<string, React.FC<SP>> = {
     <Big text={<>RAY + MITCH</>} from={2} top={1400} size={60} bg="#fff" />
     <Money v={5372} top={420} sub="✓ EVERY CENT" /></>);
   },
+  /* ПАУЗА: Рэй выходит к зрителю — «посмотрите эпизоды 1–8» */
+  '19p': ({d}) => {
+    const [l] = useLines('19p'); const f = useCurrentFrame();
+    const Bump = SHOT['19'];
+    const w = walkAt(f, 14, 40, 1250, 560, 1500);
+    const ray = {x: f < 40 ? w.x : 560, y: 2350, h: 1500};
+    const lw = l ? l.to - l.from : 200; const L0 = l ? l.from : 42;
+    const gridAt = L0 + Math.round(lw * 0.18); const chanAt = L0 + Math.round(lw * 0.52); const waitAt = L0 + Math.round(lw * 0.82);
+    const point = f >= chanAt && f < waitAt ? easeOut(f, chanAt, chanAt + 10, 0, 1) : 0;
+    const cross = f >= waitAt ? easeOut(f, waitAt, waitAt + 10, 0, 1) : 0;
+    const la = cross > 0 ? mixArm([-8, 1], [-70, 0.45], cross) : mixArm([-8, 1], [40, 0.95], point);
+    const ra = cross > 0 ? mixArm([8, 1], [70, 0.45], cross) : ([8, 1] as [number, number]);
+    const play = f >= d - 22;
+    const EPS = ['01', '02', '03a', '04a', '05a', '06a', '07', '08'];
+    return (<>
+      <AbsoluteFill style={{filter: `grayscale(${f < 6 ? f / 6 : 1}) blur(${f < 14 ? 0 : 6}px) brightness(.7)`}}>
+        <Freeze frame={40}><Bump d={78} /></Freeze>
+      </AbsoluteFill>
+      {f < 40 ? <div style={{position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', fontFamily: 'Rubik', fontWeight: 900, fontSize: 150, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', transform: `scale(${easeOut(f, 0, 8, 1.6, 1)})`}}>⏸ PAUSED</div> : null}
+      {f >= 14 ? <R name="ray_clean" {...ray} walk={f < 40 ? w.walk : undefined} flip={f < 40} talk={talk(l)} emotion={cross > 0 ? 'raised' : 'happy'} eyes="open" face="smile" seed={60} tilt={cross > 0 ? -4 : Math.sin(f / 18) * 2} la={la} ra={ra} over={cross > 0} /> : null}
+      {EPS.map((e, i) => {
+        const at0 = gridAt + i * 4; if (f < at0) return null;
+        const s = easeOut(f, at0, at0 + 8, 0.2, 1); const x = 110 + (i % 4) * 220; const y = 250 + Math.floor(i / 4) * 390;
+        return (<div key={e} style={{position: 'absolute', left: x, top: y, width: 200, height: 356, transform: `scale(${s}) rotate(${(i % 2 ? 2 : -2)}deg)`, border: '6px solid #000', borderRadius: 14, overflow: 'hidden', boxShadow: '0 8px 0 rgba(0,0,0,.45)', background: '#000'}}>
+          <Img src={staticFile(`olthumbs/ep${e}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, background: YELLOW, color: '#111', fontFamily: 'Rubik', fontWeight: 900, fontSize: 34, textAlign: 'center', borderTop: '5px solid #000'}}>EP {i + 1}</div>
+        </div>);
+      })}
+      {f >= chanAt ? <div style={{position: 'absolute', left: 0, right: 0, top: 1040, display: 'flex', justifyContent: 'center'}}><div style={{fontFamily: 'Rubik', fontWeight: 900, fontSize: 54, color: '#fff', background: '#c23b3b', border: '6px solid #000', borderRadius: 18, padding: '6px 26px', transform: `rotate(-2deg) scale(${easeOut(f, chanAt, chanAt + 8, 1.5, 1)})`}}>ALL 8 EPISODES ON THE CHANNEL ⬇</div></div> : null}
+      {play ? <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><div style={{fontFamily: 'Rubik', fontWeight: 900, fontSize: 160, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', transform: `scale(${easeOut(f, d - 22, d - 14, 1.8, 1)})`}}>▶ PLAY</div></AbsoluteFill> : null}
+      {play ? <AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [d - 6, d], [0, 0.8], {extrapolateLeft: 'clamp'})}} /> : null}
+      <Words ls={[l]} subsY={1500} />
+    </>);
+  },
   /* утро 24 декабря: конверт в куртку, поцелуй спящей Дане */
   20: ({d}) => {
     const f = useCurrentFrame(); const c = 52;
@@ -590,7 +624,19 @@ const SHOT: Record<string, React.FC<SP>> = {
       <Big text={<>CONCERT · 6 PM</>} from={c + 70} top={300} size={80} bg="#c23b3b" color="#fff" />
     </>);
   },
-  end: ({d}) => <TitleCard d={d} label="EPISODE 9"><NextTag text="EPISODE 10 — THE FINALE ▶" /></TitleCard>,
+  end: ({d}) => {
+    const f = useCurrentFrame(); const click = 96;
+    const sub = f >= click; const s = easeOut(f, 30, 40, 0, 1);
+    const cur = interpolate(f, [60, click - 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    return (<TitleCard d={d} label="EPISODE 9">
+      <NextTag text="EPISODE 10 — THE FINALE ▶" />
+      <div style={{position: 'relative', marginTop: 50, transform: `scale(${s * (f >= click && f < click + 6 ? 0.92 : 1)})`}}>
+        <div style={{fontFamily: 'Rubik', fontWeight: 900, fontSize: 70, color: '#fff', background: sub ? '#555' : '#e8262b', border: '7px solid #000', borderRadius: 60, padding: '14px 50px', boxShadow: '0 8px 0 rgba(0,0,0,.5)'}}>{sub ? 'SUBSCRIBED ✓ 🔔' : 'SUBSCRIBE'}</div>
+        {f > 56 && f < click + 24 ? <svg width="90" height="110" style={{position: 'absolute', left: 300 + (1 - cur) * 300, top: 60 + (1 - cur) * 260}}><path d="M10 6 L10 84 L30 66 L44 100 L58 94 L44 60 L72 60 Z" fill="#fff" stroke="#000" strokeWidth="6" strokeLinejoin="round" /></svg> : null}
+      </div>
+      {f >= 60 ? <div style={{marginTop: 40, fontFamily: 'Rubik', fontWeight: 900, fontSize: 52, color: '#111', background: '#fff', border: '6px solid #000', borderRadius: 16, padding: '6px 26px', transform: `rotate(-2deg) scale(${easeOut(f, 60, 68, 1.5, 1)})`}}>NEW SERIES COMING ✨</div> : null}
+    </TitleCard>);
+  },
 };
 
 /* ===================================== ЗВУК ===================================== */
@@ -605,10 +651,11 @@ const SFX: Record<string, Cue[]> = {
   22: [[4, 'paper', 0.4], [16, 'pop', 0.3], [66, 'paper', 0.3], [110, 'slam', 0.4]], 23: [[0, 'engine', 0.4], [26, 'water', 0.25], [104, 'shutter', 0.4]],
   24: [[16, 'paper', 0.5], [40, 'forklift', 0.12], [40, 'buzz', 0.2]], 25: [[14, 'beep', 0.6]], 26: [[0, 'hum', 0.25], [0, 'roar', 0.12]],
   27: [[36, 'paper', 0.5]], 28: [[34, 'paper', 0.8], [40, 'paper', 0.6]], 29: [[0, 'wind', 0.3], [20, 'jackpot', 0.4]], 30: [[0, 'ring', 0.5]],
-  31: [[0, 'hit', 0.5], [40, 'wind', 0.35], [110, 'hit', 0.8]], end: [[0, 'hit', 0.9], [22, 'pop', 0.6]],
+  31: [[0, 'hit', 0.5], [40, 'wind', 0.35], [110, 'hit', 0.8]], '19p': [[0, 'hit', 0.6], [0, 'whoosh', 0.4], [250, 'pop', 0.6], [266, 'whoosh', 0.4]],
+  end: [[0, 'hit', 0.9], [22, 'pop', 0.6], [96, 'click', 0.8], [100, 'ring', 0.3]],
 };
 
-const NIGHT = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19'];
+const NIGHT = ['19p', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19'];
 export const Ep09: React.FC = () => {
   const data = DATA;
   const speaking = (fr: number) => data.lines.some((l) => !l.missing && fr >= l.start * FPS - 6 && fr <= l.end * FPS + 6);

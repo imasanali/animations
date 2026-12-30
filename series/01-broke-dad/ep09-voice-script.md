@@ -15,6 +15,8 @@
 | `17_ray.wav` | Nothing. Not anymore. | Спокойно, с облегчением |
 | `27_ray.wav` | I'm already all in. | С тёплой улыбкой, уверенно |
 | `31_ray.wav` | Lily?! | Резкий испуганный крик |
+| `19p_ray.wav` | Hey. Pause. ...Missed episodes one through eight? They're all on the channel. Go catch up. I'll wait. | Пауза посреди серии: выходит к зрителю, дружелюбно, с усмешкой |
+| `end_ray.wav` | Tomorrow — the finale. Subscribe... because after this story, new ones are coming. | За кадром на заставке, тепло |
 
 ## DANA
 
