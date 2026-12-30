@@ -34,7 +34,7 @@ type Data = {duration: number; shots: ShotD[]; lines: Line[]};
 const FPS = 30;
 const DATA = data8 as unknown as Data;
 export const EP08_FRAMES = Math.round(DATA.duration * FPS);
-const useLines = (n: number | string): L[] => {
+export const useLines = (n: number | string): L[] => {
   const s = DATA.shots.find((x) => String(x.shot) === String(n))!;
   return DATA.lines.filter((l) => String(l.shot) === String(n)).map((l) => ({
     name: l.line, from: Math.round(l.start * FPS) - s.from, to: Math.round(l.end * FPS) - s.from, text: l.text,
@@ -42,25 +42,25 @@ const useLines = (n: number | string): L[] => {
   }));
 };
 /** сдвиг реплики внутрь сегмента */
-const sh = (l: L | undefined, c: number): L | undefined => (l ? {...l, from: l.from - c, to: l.to - c} : undefined);
+export const sh = (l: L | undefined, c: number): L | undefined => (l ? {...l, from: l.from - c, to: l.to - c} : undefined);
 
 /* ===================================== ХЕЛПЕРЫ ===================================== */
 /** за столом/стойкой: пояс рига (y≈300 в координатах рига) на уровне waistY */
-const behind = (x: number, waistY: number, h: number, waist = 300) => ({x, y: waistY + (h * (490 - waist)) / 520, h});
+export const behind = (x: number, waistY: number, h: number, waist = 300) => ({x, y: waistY + (h * (490 - waist)) / 520, h});
 /** точка на теле рига (в координатах рига 360×520) → экран */
-const pt = (p: {x: number; y: number; h: number}, rx: number, ry: number): [number, number] => [p.x + (rx - 180) * (p.h / 520), p.y - (490 - ry) * (p.h / 520)];
+export const pt = (p: {x: number; y: number; h: number}, rx: number, ry: number): [number, number] => [p.x + (rx - 180) * (p.h / 520), p.y - (490 - ry) * (p.h / 520)];
 type SP = {d: number};
 /** куртка Рэя в руке (держится за воротник) */
-const JACKET = (cx: number, cy: number) => svgStr(<g transform={`translate(${cx},${cy})`} stroke={O} strokeWidth="2.4" strokeLinejoin="round">
+export const JACKET = (cx: number, cy: number) => svgStr(<g transform={`translate(${cx},${cy})`} stroke={O} strokeWidth="2.4" strokeLinejoin="round">
   <path d="M-30 0 Q0 -8 30 0 L46 160 Q0 172 -46 160 Z" fill="#6e5236" /><path d="M-30 0 Q0 18 30 0 L26 14 Q0 30 -26 14 Z" fill="#c9b48a" /><path d="M0 12 V164" strokeWidth="1.6" /><rect x="14" y="80" width="22" height="24" rx="3" fill="#5e452c" /></g>);
-const KitchenDay: React.FC<{blur?: number}> = ({blur = 2}) => <KitchenMorning digit="0" blur={blur} />;
-const KitchenLate: React.FC<{blur?: number}> = ({blur = 3}) => (<><BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={0.5} /></>);
+export const KitchenDay: React.FC<{blur?: number}> = ({blur = 2}) => <KitchenMorning digit="0" blur={blur} />;
+export const KitchenLate: React.FC<{blur?: number}> = ({blur = 3}) => (<><BG blur={blur}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={0.5} /></>);
 /** миска с хлопьями на столе */
 const Bowl: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="6"><path d="M-90 -20 Q-86 50 0 56 Q86 50 90 -20 Z" fill="#2f6db5" /><ellipse cx="0" cy="-20" rx="90" ry="22" fill="#f4ecd4" />
     {[-50, -20, 10, 40, -30, 20].map((k, i) => <circle key={i} cx={k} cy={-24 + (i % 2) * 6} r="9" fill="#e0a83a" strokeWidth="3" />)}</g>
 );
-const MugOnTable: React.FC<{x: number; y: number; s?: number; spill?: number}> = ({x, y, s = 1, spill = 0}) => (
+export const MugOnTable: React.FC<{x: number; y: number; s?: number; spill?: number}> = ({x, y, s = 1, spill = 0}) => (
   <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="6">
     {spill > 0 ? <ellipse cx={20} cy="48" rx={60 + spill * 200} ry={12 + spill * 30} fill="#5a3a22" /> : null}
     <rect x="-50" y="-60" width="100" height="110" rx="10" fill="#fbfaf5" /><path d="M50 -40 q40 0 40 30 q0 30 -40 30" fill="none" strokeWidth="9" />
@@ -68,14 +68,14 @@ const MugOnTable: React.FC<{x: number; y: number; s?: number; spill?: number}> =
     {spill > 0 ? <path d={`M-48 -56 q-6 ${40 + spill * 60} 4 ${100 + spill * 10} M40 -56 q10 50 0 104`} stroke="#5a3a22" strokeWidth="14" fill="none" /> : null}
   </g>
 );
-const Hat: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Hat: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="6"><ellipse cx="0" cy="0" rx="120" ry="26" fill="#111" /><path d="M-70 -4 Q-70 -90 0 -96 Q70 -90 70 -4 Z" fill="#111" /><rect x="-70" y="-30" width="140" height="16" fill="#3a2a20" /></g>
 );
-const Steam: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
+export const Steam: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
   <S><g opacity={Math.max(0, 1 - t)}><ellipse cx={x + t * 80} cy={y - t * 60} rx={30 + t * 70} ry={20 + t * 40} fill="#fff" opacity=".6" /></g></S>
 );
 /** спичечный коробок на столе */
-const BoxOnTable: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const BoxOnTable: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x},${y}) scale(${s})`} stroke={O} strokeWidth="4"><rect x="-40" y="-14" width="80" height="28" rx="4" fill="#1f6a3e" /><text x="0" y="8" textAnchor="middle" fontFamily="Rubik" fontWeight="900" fontSize="18" fill="#ffd23f" stroke="none">LUCKY'S</text></g>
 );
 const PaperOnTable: React.FC<{x: number; y: number; kind: 'env' | 'list' | 'napkin'}> = ({x, y, kind}) => (
@@ -86,7 +86,7 @@ const PaperOnTable: React.FC<{x: number; y: number; kind: 'env' | 'list' | 'napk
   </g>
 );
 /** табличка с текстом посередине */
-const Big: React.FC<{text: React.ReactNode; from?: number; top?: number; size?: number; bg?: string; color?: string}> = ({text, from = 0, top = 300, size = 80, bg = YELLOW, color = '#111'}) => {
+export const Big: React.FC<{text: React.ReactNode; from?: number; top?: number; size?: number; bg?: string; color?: string}> = ({text, from = 0, top = 300, size = 80, bg = YELLOW, color = '#111'}) => {
   const f = useCurrentFrame(); if (f < from) return null; const s = easeOut(f, from, from + 8, 1.6, 1);
   return (<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center'}}>
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: size, color, background: bg, border: '7px solid #000', borderRadius: 20, padding: '8px 30px', transform: `scale(${s}) rotate(-3deg)`, boxShadow: '0 8px 0 rgba(0,0,0,.45)'}}>{text}</div>

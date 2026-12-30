@@ -1,0 +1,374 @@
+{
+ "fps": 30,
+ "duration": 142.84,
+ "frames": 4285,
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "end": 2.6,
+   "from": 0,
+   "frames": 78
+  },
+  {
+   "shot": 2,
+   "start": 2.6,
+   "end": 8.16,
+   "from": 78,
+   "frames": 167
+  },
+  {
+   "shot": 3,
+   "start": 8.16,
+   "end": 10.52,
+   "from": 245,
+   "frames": 71
+  },
+  {
+   "shot": 4,
+   "start": 10.52,
+   "end": 14.26,
+   "from": 316,
+   "frames": 112
+  },
+  {
+   "shot": 5,
+   "start": 14.26,
+   "end": 21.71,
+   "from": 428,
+   "frames": 223
+  },
+  {
+   "shot": 6,
+   "start": 21.71,
+   "end": 24.71,
+   "from": 651,
+   "frames": 90
+  },
+  {
+   "shot": 7,
+   "start": 24.71,
+   "end": 30.07,
+   "from": 741,
+   "frames": 161
+  },
+  {
+   "shot": 8,
+   "start": 30.07,
+   "end": 33.59,
+   "from": 902,
+   "frames": 106
+  },
+  {
+   "shot": 9,
+   "start": 33.59,
+   "end": 37.59,
+   "from": 1008,
+   "frames": 120
+  },
+  {
+   "shot": 10,
+   "start": 37.59,
+   "end": 42.59,
+   "from": 1128,
+   "frames": 150
+  },
+  {
+   "shot": 11,
+   "start": 42.59,
+   "end": 45.99,
+   "from": 1278,
+   "frames": 102
+  },
+  {
+   "shot": 12,
+   "start": 45.99,
+   "end": 50.59,
+   "from": 1380,
+   "frames": 138
+  },
+  {
+   "shot": 13,
+   "start": 50.59,
+   "end": 55.32,
+   "from": 1518,
+   "frames": 142
+  },
+  {
+   "shot": 14,
+   "start": 55.32,
+   "end": 59.32,
+   "from": 1660,
+   "frames": 120
+  },
+  {
+   "shot": 15,
+   "start": 59.32,
+   "end": 62.29,
+   "from": 1780,
+   "frames": 89
+  },
+  {
+   "shot": 16,
+   "start": 62.29,
+   "end": 66.01,
+   "from": 1869,
+   "frames": 111
+  },
+  {
+   "shot": 17,
+   "start": 66.01,
+   "end": 70.29,
+   "from": 1980,
+   "frames": 129
+  },
+  {
+   "shot": 18,
+   "start": 70.29,
+   "end": 75.25,
+   "from": 2109,
+   "frames": 149
+  },
+  {
+   "shot": 19,
+   "start": 75.25,
+   "end": 77.85,
+   "from": 2258,
+   "frames": 78
+  },
+  {
+   "shot": 20,
+   "start": 77.85,
+   "end": 81.85,
+   "from": 2336,
+   "frames": 120
+  },
+  {
+   "shot": 21,
+   "start": 81.85,
+   "end": 87.36,
+   "from": 2456,
+   "frames": 165
+  },
+  {
+   "shot": 22,
+   "start": 87.36,
+   "end": 91.36,
+   "from": 2621,
+   "frames": 120
+  },
+  {
+   "shot": 23,
+   "start": 91.36,
+   "end": 95.76,
+   "from": 2741,
+   "frames": 132
+  },
+  {
+   "shot": 24,
+   "start": 95.76,
+   "end": 99.76,
+   "from": 2873,
+   "frames": 120
+  },
+  {
+   "shot": 25,
+   "start": 99.76,
+   "end": 105.64,
+   "from": 2993,
+   "frames": 176
+  },
+  {
+   "shot": 26,
+   "start": 105.64,
+   "end": 112.88,
+   "from": 3169,
+   "frames": 217
+  },
+  {
+   "shot": 27,
+   "start": 112.88,
+   "end": 117.64,
+   "from": 3386,
+   "frames": 143
+  },
+  {
+   "shot": 28,
+   "start": 117.64,
+   "end": 123.84,
+   "from": 3529,
+   "frames": 186
+  },
+  {
+   "shot": 29,
+   "start": 123.84,
+   "end": 127.44,
+   "from": 3715,
+   "frames": 108
+  },
+  {
+   "shot": 30,
+   "start": 127.44,
+   "end": 133.2,
+   "from": 3823,
+   "frames": 173
+  },
+  {
+   "shot": 31,
+   "start": 133.2,
+   "end": 138.84,
+   "from": 3996,
+   "frames": 169
+  },
+  {
+   "shot": "end",
+   "start": 138.84,
+   "end": 142.84,
+   "from": 4165,
+   "frames": 120
+  }
+ ],
+ "lines": [
+  {
+   "line": "02_ray",
+   "shot": 2,
+   "start": 3.6,
+   "end": 7.76,
+   "missing": false
+  },
+  {
+   "line": "03_dana",
+   "shot": 3,
+   "start": 8.36,
+   "end": 10.12,
+   "missing": false
+  },
+  {
+   "line": "04_ray",
+   "shot": 4,
+   "start": 11.02,
+   "end": 13.66,
+   "missing": false
+  },
+  {
+   "line": "05_ray_thought",
+   "shot": 5,
+   "start": 14.56,
+   "end": 21.21,
+   "missing": false
+  },
+  {
+   "line": "06_dana",
+   "shot": 6,
+   "start": 21.91,
+   "end": 24.31,
+   "missing": false
+  },
+  {
+   "line": "07_rosie",
+   "shot": 7,
+   "start": 26.31,
+   "end": 29.67,
+   "missing": false
+  },
+  {
+   "line": "08_mitch",
+   "shot": 8,
+   "start": 31.07,
+   "end": 32.99,
+   "missing": false
+  },
+  {
+   "line": "09_patterson",
+   "shot": 9,
+   "start": 34.19,
+   "end": 36.99,
+   "missing": false
+  },
+  {
+   "line": "13_ray_thought",
+   "shot": 13,
+   "start": 51.39,
+   "end": 54.92,
+   "missing": false
+  },
+  {
+   "line": "15_ray_thought",
+   "shot": 15,
+   "start": 59.62,
+   "end": 61.79,
+   "missing": false
+  },
+  {
+   "line": "16_dana",
+   "shot": 16,
+   "start": 62.49,
+   "end": 65.61,
+   "missing": false
+  },
+  {
+   "line": "17_ray",
+   "shot": 17,
+   "start": 66.81,
+   "end": 69.29,
+   "missing": false
+  },
+  {
+   "line": "18_mitch",
+   "shot": 18,
+   "start": 71.49,
+   "end": 74.85,
+   "missing": false
+  },
+  {
+   "line": "21_lily_thought",
+   "shot": 21,
+   "start": 82.45,
+   "end": 86.86,
+   "missing": false
+  },
+  {
+   "line": "25_vince",
+   "shot": 25,
+   "start": 100.36,
+   "end": 105.24,
+   "missing": false
+  },
+  {
+   "line": "26_vince",
+   "shot": 26,
+   "start": 106.24,
+   "end": 112.48,
+   "missing": false
+  },
+  {
+   "line": "27_ray",
+   "shot": 27,
+   "start": 114.68,
+   "end": 116.84,
+   "missing": false
+  },
+  {
+   "line": "28_vince",
+   "shot": 28,
+   "start": 120.04,
+   "end": 123.24,
+   "missing": false
+  },
+  {
+   "line": "30_dana",
+   "shot": 30,
+   "start": 128.24,
+   "end": 132.8,
+   "missing": false
+  },
+  {
+   "line": "31_ray",
+   "shot": 31,
+   "start": 135.6,
+   "end": 136.64,
+   "missing": false
+  }
+ ],
+ "missing": []
+}
