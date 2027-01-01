@@ -2,14 +2,14 @@
 
 Голоса как в Ep 1–9 (см. `channel/voices.md`). Один файл — одна реплика, имена файлов как в таблице.
 Паттерсон в кадре 3 говорит по телефону.
-Учительница — новый голос: тёплый женский средних лет, подобрать в библиотеке ElevenLabs и добавить в `channel/voices.md`.
+Учительница — голос Courtney (ElevenLabs, `xd8j2LFPw16XKmJ5qeBK`).
 
 ## RAY
 
 | Файл | Реплика | Как играть |
 |---|---|---|
 | `02_ray_thought.wav` | She couldn't open it. ...So where did she go? | Шёпотом, с тревогой |
-| `04_ray.wav` | ...Thank you. | Выдох облегчения, почти плача |
+| `04_ray.wav` | Thank you, Mrs. Patterson. | Тихо, с облегчением |
 | `08_ray.wav` | It's paid, bug. All of it. ...You don't ever pay for me. I pay for you. | Нежно, на коленях перед дочкой |
 | `10_ray.wav` | Not anymore. | Тихо, обнимая |
 | `24_ray.wav` | The man who chose to stay. | С улыбкой, просто и честно |
