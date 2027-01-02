@@ -436,8 +436,8 @@ const SHOT: Record<string, React.FC<SP>> = {
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
         <Clip c="inset(0px 0px 310px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-8 + Math.sin(f / 12) * 2} hide={['lilyShadow']} la={[-10, 1]} ra={[10, 1]} /></Clip>
-        <S><g transform={`translate(${KL[0]},${KL[1]}) scale(-1,1) translate(${-KL[0]},${-KL[1]})`}><BentLeg x={KL[0]} y={KL[1]} sc={2.7} swing={-sw} /></g></S>
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={armTo('ray', ray.x, ray.y, ray.h, 'l', KL[0] + 10, KL[1] - 10)} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', KR[0] - 50, KR[1] + 5)} front="l" />
+        
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={[-6, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', KR[0] - 50, KR[1] + 5)} />
         <S><BentLeg x={KR[0]} y={KR[1]} sc={2.7} swing={sw} /></S>
         <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} tilt={-8} la={[-10, 1]} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 560, 1470)} over="r" hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
