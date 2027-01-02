@@ -449,8 +449,8 @@ const SHOT: Record<string, React.FC<SP>> = {
         <SchoolPorch blur={6} />
         <Clip c="inset(0px 0px 310px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-8 + Math.sin(f / 12) * 2} hide={['lilyShadow']} la={[-10, 1]} ra={[10, 1]} /></Clip>
         
-        <S><StraightLeg x={770} y={1590} sc={2.7} rot={-32 + sw * 0.6} /></S>
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={[-6, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', 790, 1640)} over="r" front="r" />
+        <S><StraightLeg x={760} y={1590} sc={2.7} rot={sw * 0.3} /></S>
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={[-6, 1]} ra={[8, 1]} />
         <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} tilt={-8} la={[-10, 1]} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 560, 1470)} over="r" hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
       </Camera></Seg>
