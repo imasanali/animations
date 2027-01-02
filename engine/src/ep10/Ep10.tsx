@@ -62,7 +62,7 @@ const Palm: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: str
 );
 /** только руки персонажа (тело скрыто) — рисуется ПОВЕРХ другого персонажа, чтобы руки обнимали его спереди */
 for (const n of ['ray_coat', 'ray_clean_coat']) if (RIGS[n] && !RIGS[n].svg.includes('id="jacket"')) RIGS[n] = {...RIGS[n], svg: RIGS[n].svg.replace('<g stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170', '<g id="jacket" stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170')};
-const ARMS_ONLY: Record<string, string[]> = {ray: ['legs', 'torso-and-arms', 'head', 'jacket'], lily: ['legs', 'shoes', 'torso-and-arms', 'head', 'pigtails', 'beanie']};
+const ARMS_ONLY: Record<string, string[]> = {ray: ['legs', 'torso-and-arms', 'head', 'jacket'], lily: ['legs', 'shoes', 'torso-and-arms', 'head', 'pigtails', 'beanie', 'lilyShadow']};
 /** объятие: папа присел сзади, щека к щеке; его руки обхватывают Лили спереди */
 const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof talk>; happy?: boolean}> = ({lt, rt, happy}) => {
   const f = useCurrentFrame();
@@ -400,7 +400,8 @@ const SHOT: Record<string, React.FC<SP>> = {
     const off = f > 50;
     const shake = f < 40 ? Math.sin(f * 2) * 6 : 0;
     const ray = {x: 470, y: 2380, h: 1750};
-    const lily = {x: 740, y: 1740, h: 1500};
+    const lily = {x: 700, y: 1760, h: 1500};
+    const LEG: [number, number] = [pt(lily, 250, 470)[0] - 10, pt(lily, 250, 470)[1] - 60];
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}><Desk c="#1a2238">
         <g transform={`translate(${540 + shake},960)`}>
@@ -416,9 +417,9 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Desk></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
-        <Clip c="inset(0px 0px 560px 0px)"><R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} /></Clip>
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={armTo('ray', ray.x, ray.y, ray.h, 'l', pt(ray, 70, 400)[0], pt(ray, 70, 400)[1])} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', pt(ray, 290, 400)[0], pt(ray, 290, 400)[1])} />
-        <Clip c="inset(0px 0px 380px 0px)"><R name="lily" {...lily} seed={53} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} over hide={ARMS_ONLY.lily} /></Clip>
+        <R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} ll={25} rl={-55} hide={["lilyShadow"]} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} />
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={[-8, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', LEG[0], LEG[1])} over="r" />
+        <R name="lily" {...lily} seed={53} ll={25} rl={-55} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} over hide={ARMS_ONLY.lily} />
         <Flurry a={0.5} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 330}} />
