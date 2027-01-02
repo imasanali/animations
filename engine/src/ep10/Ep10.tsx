@@ -62,6 +62,9 @@ const Palm: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: str
 );
 /** только руки персонажа (тело скрыто) — рисуется ПОВЕРХ другого персонажа, чтобы руки обнимали его спереди */
 for (const n of ['ray_coat', 'ray_clean_coat']) if (RIGS[n] && !RIGS[n].svg.includes('id="jacket"')) RIGS[n] = {...RIGS[n], svg: RIGS[n].svg.replace('<g stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170', '<g id="jacket" stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170')};
+/** Рэй в куртке без руки справа на экране (его левая рука заведена назад, за Лили) */
+if (RIGS.ray_clean_coat && !RIGS.ray_clean_coat_backarm) RIGS.ray_clean_coat_backarm = {...RIGS.ray_clean_coat, svg: RIGS.ray_clean_coat.svg.replace('<g transform="__RA__">', '<g transform="__RA__" style="display:none">')};
+if (RIGS.lily && !RIGS.lily_backarm) RIGS.lily_backarm = {...RIGS.lily, svg: RIGS.lily.svg.replace('<g transform="__RA__">', '<g transform="__RA__" style="display:none">')};
 const ARMS_ONLY: Record<string, string[]> = {ray: ['legs', 'torso-and-arms', 'head', 'jacket'], lily: ['legs', 'shoes', 'torso-and-arms', 'head', 'pigtails', 'beanie', 'lilyShadow']};
 /** объятие: папа присел сзади, щека к щеке; его руки обхватывают Лили спереди */
 const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof talk>; happy?: boolean}> = ({lt, rt, happy}) => {
@@ -76,6 +79,21 @@ const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof ta
     <R name="ray_clean_coat" {...ray} seed={11} la={rla} ra={[10, 1]} over="l" hide={ARMS_ONLY.ray} />
   </>);
 };
+/** согнутая в колене нога Лили (бедро уходит влево-назад, голень свисает) — в единицах рига, колено в (0,0) */
+const BentLeg: React.FC<{x: number; y: number; sc: number; swing?: number}> = ({x, y, sc, swing = 0}) => (
+  <g transform={`translate(${x},${y}) scale(${sc})`} stroke={O} strokeWidth="2.6" strokeLinejoin="round">
+    <path d="M-50 -14 L0 -12 Q12 -10 12 2 L10 10 L-50 12 Z" fill="#5674a2" />
+    <g transform={`rotate(${swing})`}>
+      <path d="M-10 0 L12 0 L11 46 L-8 46 Z" fill="#5674a2" />
+      <path d="M-9 40 L11 40 L11 46 L-8 46 Z" fill="#465f8a" strokeWidth="1.6" />
+      <g transform="translate(-197,-428)">
+        <path d="M182 476 Q196 472 209 476 Q215 479 215 486 Q215 490 210 490 L186 490 Q181 490 180 487 Q179 482 182 476 Z" fill="#f294a8" />
+        <path d="M181 484 Q198 485 214 484" fill="none" stroke="#fbeef1" strokeWidth="3" /><path d="M181 484 Q198 485 214 484" fill="none" stroke={O} strokeWidth="1.3" />
+        <path d="M188 477 Q196 480 204 477" fill="none" stroke="#fbeef1" strokeWidth="2.4" />
+      </g>
+    </g>
+  </g>
+);
 const DarkHall: React.FC = () => (<BG><rect width="1080" height="1920" fill="#241d2e" /><rect y="0" width="1080" height="700" fill="#2e2540" />{Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 151) % 1080} cy={120 + (i * 67) % 400} r="5" fill="#ffd23f" opacity=".35" />)}</BG>);
 
 /* ===================================== КАДРЫ ===================================== */
@@ -401,7 +419,7 @@ const SHOT: Record<string, React.FC<SP>> = {
     const shake = f < 40 ? Math.sin(f * 2) * 6 : 0;
     const ray = {x: 470, y: 2380, h: 1750};
     const lily = {x: 700, y: 1760, h: 1500};
-    const LEG: [number, number] = [pt(lily, 250, 470)[0] - 10, pt(lily, 250, 470)[1] - 60];
+    const LEG: [number, number] = [880, 1630];
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}><Desk c="#1a2238">
         <g transform={`translate(${540 + shake},960)`}>
@@ -417,9 +435,10 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Desk></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
-        <R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} ll={25} rl={-55} hide={["lilyShadow"]} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} />
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={[-8, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', LEG[0], LEG[1])} over="r" />
-        <R name="lily" {...lily} seed={53} ll={25} rl={-55} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} over hide={ARMS_ONLY.lily} />
+        <Clip c="inset(0px 0px 320px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} hide={['lilyShadow', 'legs', 'shoes']} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 660, 1430)} /></Clip>
+        <S><BentLeg x={890} y={1590} sc={2.9} swing={Math.sin(f / 9) * 6} /></S>
+        <R name="ray_clean_coat_backarm" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={[-8, 1]} ra={[20, 1]} />
+        <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={[10, 1]} over="l" hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 330}} />
