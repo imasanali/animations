@@ -51,6 +51,29 @@ const Hand: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: str
     <rect x="-64" y="-34" width="128" height="40" rx="12" fill={skin} stroke="none" />
   </g>
 );
+/** кисть поверх чужого плеча/спины (когда сама рука персонажа скрыта за другим) */
+const Palm: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: string}> = ({x, y, rot = 0, s = 1, skin = '#e9be9b'}) => (
+  <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} stroke={O} strokeWidth="6" strokeLinejoin="round">
+    {[-27, -9, 9, 27].map((k, i) => <rect key={k} x={k - 10} y={-6} width="20" height={i === 0 || i === 3 ? 56 : 66} rx="10" fill={skin} />)}
+    <path d="M-38 10 Q-40 -34 0 -38 Q40 -34 38 10 Z" fill={skin} />
+    <path d="M-36 -6 Q-60 -10 -62 14 Q-58 26 -40 16" fill={skin} />
+  </g>
+);
+/** боковое объятие: Лили прижимается к папе, его рука у неё за спиной (кисть на дальнем плече), её руки обвивают его пояс */
+const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof talk>; happy?: boolean}> = ({lt, rt, happy}) => {
+  const f = useCurrentFrame();
+  const lily = {x: 400, y: 2300, h: 2300}; const ray = {x: 640, y: 2450, h: 2000};
+  const SH: [number, number] = [pt(lily, 118, 360)[0], pt(lily, 118, 360)[1]];
+  const rla = armTo('ray', ray.x, ray.y, ray.h, 'l', SH[0] + 40, SH[1] - 10);
+  const hipFar = pt(ray, 250, 330); const belly = pt(ray, 175, 335);
+  const la = armTo('lily', lily.x, lily.y, lily.h, 'l', belly[0] - 30, belly[1] + 10); const ra = armTo('lily', lily.x, lily.y, lily.h, 'r', hipFar[0], hipFar[1]);
+  const pat = Math.sin(f / 6) * 4;
+  return (<>
+    <R name="ray_clean_coat" {...ray} talk={rt} emotion={happy ? 'happy' : 'sad'} eyes="closed" face="smile" seed={11} tilt={-8} la={rla} ra={[12, 1]} />
+    <R name="lily" {...lily} talk={lt} emotion={happy ? 'happy' : 'worried'} eyes="closed" face={happy ? 'smile' : 'rest'} seed={12} tilt={12} la={la} ra={ra} over />
+    <S><Palm x={SH[0]} y={SH[1] + pat} rot={-100} s={1.25} /></S>
+  </>);
+};
 const DarkHall: React.FC = () => (<BG><rect width="1080" height="1920" fill="#241d2e" /><rect y="0" width="1080" height="700" fill="#2e2540" />{Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 151) % 1080} cy={120 + (i * 67) % 400} r="5" fill="#ffd23f" opacity=".35" />)}</BG>);
 
 /* ===================================== КАДРЫ ===================================== */
@@ -162,27 +185,17 @@ const SHOT: Record<string, React.FC<SP>> = {
   /* объятие: «Are we still in trouble?» */
   9: ({d}) => {
     const [l] = useLines(9);
-    const lily = {x: 430, y: 2300, h: 2300}; const ray = {x: 700, y: 2320, h: 2000};
-    const N = pt(ray, 180, 340);
-    const la = armTo('lily', lily.x, lily.y, lily.h, 'l', N[0] - 60, N[1]); const ra = armTo('lily', lily.x, lily.y, lily.h, 'r', N[0] + 80, N[1] + 20);
-    const B = pt(lily, 180, 330);
-    const rla = armTo('ray', ray.x, ray.y, ray.h, 'l', B[0] - 40, B[1]); const rra = armTo('ray', ray.x, ray.y, ray.h, 'r', B[0] + 60, B[1] + 30);
     return (<><Camera dur={d} zoom={[1.02, 1.08]}>
       <BG blur={6}><DinerIn /></BG>
-      <R name="ray_clean_coat" {...ray} emotion="sad" eyes="closed" face="smile" seed={11} tilt={-10} flip la={rla} ra={rra} />
-      <R name="lily" {...lily} talk={talk(l)} emotion="worried" eyes="closed" face="rest" seed={12} tilt={10} la={la} ra={ra} />
-      <S><g transform="translate(0,0)">{null}</g></S>
+      <HugPair lt={talk(l)} />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* «Not anymore.» */
   10: ({d}) => {
     const [l] = useLines(10);
-    const lily = {x: 430, y: 2300, h: 2300}; const ray = {x: 700, y: 2320, h: 2000};
-    const N = pt(ray, 180, 340); const B = pt(lily, 180, 330);
-    return (<><Camera dur={d} zoom={[1.1, 1.18]} origin="55% 35%">
+    return (<><Camera dur={d} zoom={[1.08, 1.14]} origin="50% 45%">
       <BG blur={8}><DinerIn /></BG>
-      <R name="ray_clean_coat" {...ray} talk={talk(l)} emotion="happy" eyes="closed" face="smile" seed={13} tilt={-10} flip la={armTo('ray', ray.x, ray.y, ray.h, 'l', B[0] - 40, B[1])} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', B[0] + 60, B[1] + 30)} />
-      <R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={14} tilt={10} la={armTo('lily', lily.x, lily.y, lily.h, 'l', N[0] - 60, N[1])} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', N[0] + 80, N[1] + 20)} />
+      <HugPair rt={talk(l)} happy />
     </Camera><Words ls={[l]} subsY={1500} /></>);
   },
   /* часы 4:40 — «The concert!» */
@@ -250,8 +263,8 @@ const SHOT: Record<string, React.FC<SP>> = {
     const KIDS = ['kid_sam', 'lily', 'kid_ava', 'kid_leo'];
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <SchoolHall />
-      {KIDS.map((k, i) => { const p = {x: 190 + i * 160, y: 1410, h: 780}; const C = pt(p, 180, 350); const la = armTo(k, p.x, p.y, p.h, 'l', C[0] - 10, C[1]); const ra = armTo(k, p.x, p.y, p.h, 'r', C[0] + 24, C[1]); const h = handPt(k, 'l', la[0], la[1]);
-        return <R key={k} name={k} {...p} emotion="happy" eyes="open" face="smile" seed={20 + i} tilt={(i % 2 ? 3 : -3)} la={la} ra={ra} over hold={PAPER_BACK(h[0] + 14, h[1] - 6, 0, 1.2)} front />; })}
+      {KIDS.map((k, i) => { const p = {x: 190 + i * 160, y: 1410, h: 780}; const Lh = pt(p, 122, 432); const Rh = pt(p, 238, 432); const la = armTo('lily', p.x, p.y, p.h, 'l', Lh[0], Lh[1]); const ra = armTo('lily', p.x, p.y, p.h, 'r', Rh[0], Rh[1]);
+        return <R key={k} name={k} {...p} emotion="happy" eyes="open" face="smile" seed={20 + i} tilt={(i % 2 ? 3 : -3)} la={la} ra={ra} over hold={PAPER_BACK(180, 424, 0, 2.3)} front />; })}
       <S><MicStand x={880} y={1400} h={420} /></S>
       <R name="tf_kate" x={940} y={1400} h={900} talk={talk(l)} emotion="happy" eyes="open" face="smile" seed={24} tilt={-3} flip la={[-60, 0.7]} over="l" ra={[10, 1]} />
       <S><AudienceRow y={1800} n={6} s={1.1} /></S>
@@ -281,7 +294,7 @@ const SHOT: Record<string, React.FC<SP>> = {
       <DarkHall />
       <S><AudienceRow y={1100} n={7} s={0.8} seed={2} /></S>
       {pos.map((p, i) => { const b = behind(p.x, 1500, 1300);
-        const ra: [number, number] | undefined = p.n === 'mitch' ? armTo('mitch', b.x, b.y, b.h, 'r', b.x + 10, b.y - b.h * 0.72) : p.n === 'patterson' ? [-150, 0.7] : undefined;
+        const ra: [number, number] | undefined = p.n === 'patterson' ? [-150, 0.7] : undefined;
         return <R key={p.n} name={p.n} {...b} emotion="happy" eyes={p.n === 'patterson' ? 'closed' : 'open'} face="smile" seed={30 + i} tilt={Math.sin(f / 10 + i) * 3} ra={ra} over={ra ? 'r' : undefined}
           hold={p.n === 'patterson' ? hPhone(...handPt('patterson', 'r', -150, 0.7), 0, 1.2) : undefined} front={p.n === 'patterson' ? 'r' : undefined} />; })}
       <S><rect x="-20" y="1500" width="1120" height="420" fill="#3a3550" stroke={O} strokeWidth="8" />{Array.from({length: 6}).map((_, i) => <rect key={i} x={20 + i * 180} y="1500" width="150" height="40" rx="10" fill="#4a4566" stroke={O} strokeWidth="5" />)}</S>
@@ -384,8 +397,8 @@ const SHOT: Record<string, React.FC<SP>> = {
     const [l] = useLines(26); const f = useCurrentFrame(); const c = 76;
     const off = f > 50;
     const shake = f < 40 ? Math.sin(f * 2) * 6 : 0;
-    const ray = {x: 480, y: 2350, h: 1750};
-    const lily = {x: 630, y: 1520, h: 1500};
+    const ray = {x: 470, y: 2380, h: 1750};
+    const lily = {x: 740, y: 1740, h: 1500};
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}><Desk c="#1a2238">
         <g transform={`translate(${540 + shake},960)`}>
@@ -401,8 +414,17 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Desk></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
-        <R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={Math.sin(f / 12) * 4} la={[150, 0.9]} ra={[-150, 0.9]} />
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-2} la={[-10, 1]} ra={[10, 1]} />
+        <Clip c="inset(0px 0px 560px 0px)"><R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} la={[-10, 1]} ra={[10, 1]} /></Clip>
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={armTo('ray', ray.x, ray.y, ray.h, 'l', pt(ray, 70, 400)[0], pt(ray, 70, 400)[1])} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', pt(ray, 290, 400)[0], pt(ray, 290, 400)[1])} />
+        <S>{/* ноги Лили обхватывают папу, её руки у него на груди */}
+          {[[pt(ray, 62, 395), -1], [pt(ray, 298, 395), 1]].map(([q, sd], i) => { const [qx, qy] = q as [number, number]; return (<g key={i} stroke={O} strokeWidth="7" strokeLinejoin="round">
+            <path d={`M${qx - (sd as number) * 40} ${qy - 40} Q${qx + (sd as number) * 50} ${qy - 20} ${qx + (sd as number) * 70} ${qy + 70}`} stroke="#3c6fb0" strokeWidth="58" fill="none" strokeLinecap="round" />
+            <path d={`M${qx - (sd as number) * 40} ${qy - 40} Q${qx + (sd as number) * 50} ${qy - 20} ${qx + (sd as number) * 70} ${qy + 70}`} stroke="#3c6fb0" strokeWidth="44" fill="none" strokeLinecap="round" />
+            <ellipse cx={qx + (sd as number) * 76} cy={qy + 96} rx="40" ry="26" fill="#e98aa8" /></g>); })}
+          <path d={`M${pt(ray, 262, 180)[0]} ${pt(ray, 262, 180)[1]} Q${pt(ray, 215, 190)[0]} ${pt(ray, 215, 190)[1]} ${pt(ray, 165, 215)[0]} ${pt(ray, 165, 215)[1]}`} stroke={O} strokeWidth="62" fill="none" strokeLinecap="round" />
+          <path d={`M${pt(ray, 262, 180)[0]} ${pt(ray, 262, 180)[1]} Q${pt(ray, 215, 190)[0]} ${pt(ray, 215, 190)[1]} ${pt(ray, 165, 215)[0]} ${pt(ray, 165, 215)[1]}`} stroke="#2fa39a" strokeWidth="48" fill="none" strokeLinecap="round" />
+          <Palm x={pt(ray, 158, 220)[0]} y={pt(ray, 158, 220)[1]} rot={70} s={0.8} skin="#f9dcc6" />
+        </S>
         <Flurry a={0.5} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 330}} />
@@ -433,8 +455,9 @@ const SHOT: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1, 1.05]}>
       <BG blur={1}><Kitchen table={false} fridgeArt="crossed" /></BG><Night a={0.35} /><Lamp x={600} y={900} a={0.4} />
       <S>{on ? <g transform="translate(800,1240) rotate(4)"><HeroDrawing x={0} y={0} s={0.42} /><circle cx="0" cy="-72" r="12" fill="#e2405a" stroke={O} strokeWidth="4" /></g> : null}</S>
-      <R name="dana_coat" x={170} y={1960} h={1650} emotion="happy" eyes="open" face="smile" seed={56} tilt={6} la={[-8, 1]} ra={[-40, 0.8]} over="r" />
-      <R name="ray_clean" x={430} y={1960} h={1700} emotion="happy" eyes="open" face="smile" seed={57} tilt={-4} la={[40, 0.8]} over="l" ra={[8, 1]} />
+      <R name="ray_clean" x={500} y={1960} h={1700} emotion="happy" eyes="open" face="smile" seed={57} tilt={-4} la={armTo('ray', 500, 1960, 1700, 'l', 120, 1010)} ra={[8, 1]} />
+      <R name="dana_coat" x={250} y={1960} h={1650} emotion="happy" eyes="open" face="smile" seed={56} tilt={8} la={[-8, 1]} ra={armTo('dana', 250, 1960, 1650, 'r', 470, 1170)} over="r" />
+      <S><Palm x={118} y={1010} rot={-95} s={1.1} /></S>
       <R name="lily" {...lily} emotion="happy" eyes="open" face="smile" seed={58} ra={ra} over="r" la={[-20, 0.8]} hold={!on ? HERO_SMALL(rh[0], rh[1], 0, 1) : undefined} front={!on ? 'r' : undefined} />
     </Camera><Plate text={<>DEBT: $0 · FAMILY: 3</>} top={300} from={40} size={64} color="#1f8f4a" /></>);
   },
@@ -493,8 +516,8 @@ const SFX: Record<string, Cue[]> = {
   1: [[0, 'hit', 0.9], [0, 'wind', 0.4], [10, 'heart', 0.5]], 2: [[20, 'creak', 0.5], [40, 'creak', 0.4], [0, 'wind', 0.3]], 3: [[0, 'ring', 0.5]], 4: [[0, 'wind', 0.25]],
   5: [[0, 'wind', 0.3]], 6: [[0, 'keys', 0.3], [0, 'hum', 0.15]], 7: [[20, 'clink', 0.4]], 8: [[0, 'hum', 0.12]], 11: [[0, 'tick', 0.6], [24, 'hit', 0.5]],
   12: [[0, 'engine', 0.35], [0, 'honk', 0.4]], 13: [[0, 'engine', 0.45], [0, 'whoosh', 0.4]], 14: [[0, 'creak', 0.4]],
-  15: [[0, 'hum', 0.12]], 16: [[10, 'pop', 0.5], [14, 'jackpot', 0.2], [60, 'pop', 0.5], [110, 'pop', 0.5]], 17: [[12, 'buzz', 0.2]],
-  19: [[0, 'heart', 0.6]], 20: [[26, 'paper', 0.6], [34, 'jackpot', 0.4]], 21: [[10, 'paper', 0.6], [70, 'roar', 0.3]], 22: [[0, 'wind', 0.2]],
+  15: [[0, 'hum', 0.12]], 16: [[10, 'pop', 0.5], [14, 'jackpot', 0.2], [60, 'pop', 0.5], [110, 'pop', 0.5]], 17: [[12, 'whistle', 0.8]],
+  19: [[0, 'heart', 0.6]], 20: [[26, 'paper', 0.6], [34, 'jackpot', 0.4]], 21: [[10, 'paper', 0.6]], 22: [[0, 'wind', 0.2]],
   25: [[0, 'wind', 0.15]], 26: [[0, 'buzz', 0.6], [50, 'click', 0.8]], 27: [[30, 'clink', 0.6], [36, 'clink', 0.5], [42, 'clink', 0.4]], 28: [[34, 'click', 0.6]],
   29: [[0, 'wind', 0.2]], fin: [[0, 'hit', 0.9], [22, 'pop', 0.6]], 30: [[0, 'click', 0.7], [44, 'engine', 0.4], [84, 'hit', 0.6]], 31: [[0, 'pop', 0.6], [110, 'click', 0.8], [114, 'ring', 0.3]],
 };
@@ -534,6 +557,7 @@ export const Ep10: React.FC = () => {
       {drone(a18, a22, 0.2)}
       {theme(a22 - 60, fin + 10, 0.22)}
       <Sequence from={fin} durationInFrames={a30 - fin}><Audio src={staticFile('music/theme.wav')} volume={(f) => 0.3 * interpolate(f, [0, 10, a30 - fin - 10, a30 - fin], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
+      <Sequence from={fromOf('21') + 66} durationInFrames={210}><Audio src={staticFile('sfx/applause.wav')} volume={(f) => 0.9 * interpolate(f, [0, 8, 150, 210], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>
       {drone(a30, a31, 0.25)}
       {theme(a31, T, 0.18)}
     </AbsoluteFill>
