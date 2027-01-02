@@ -64,7 +64,7 @@ const Palm: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: str
 for (const n of ['ray_coat', 'ray_clean_coat']) if (RIGS[n] && !RIGS[n].svg.includes('id="jacket"')) RIGS[n] = {...RIGS[n], svg: RIGS[n].svg.replace('<g stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170', '<g id="jacket" stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170')};
 /** Рэй в куртке без руки справа на экране (его левая рука заведена назад, за Лили) */
 if (RIGS.ray_clean_coat && !RIGS.ray_clean_coat_backarm) RIGS.ray_clean_coat_backarm = {...RIGS.ray_clean_coat, svg: RIGS.ray_clean_coat.svg.replace('<g transform="__RA__">', '<g transform="__RA__" style="display:none">')};
-if (RIGS.lily && !RIGS.lily_backarm) RIGS.lily_backarm = {...RIGS.lily, svg: RIGS.lily.svg.replace('<g transform="__RA__">', '<g transform="__RA__" style="display:none">')};
+if (RIGS.lily && !RIGS.lily_backarm) RIGS.lily_backarm = {...RIGS.lily, svg: RIGS.lily.svg.replace('<g transform="__LA__">', '<g transform="__LA__" style="display:none">')}; // правая рука Лили (слева на экране) — за спиной Рэя
 const ARMS_ONLY: Record<string, string[]> = {ray: ['legs', 'torso-and-arms', 'head', 'jacket'], lily: ['legs', 'shoes', 'torso-and-arms', 'head', 'pigtails', 'beanie', 'lilyShadow']};
 /** объятие: папа присел сзади, щека к щеке; его руки обхватывают Лили спереди */
 const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof talk>; happy?: boolean}> = ({lt, rt, happy}) => {
@@ -417,9 +417,9 @@ const SHOT: Record<string, React.FC<SP>> = {
     const [l] = useLines(26); const f = useCurrentFrame(); const c = 76;
     const off = f > 50;
     const shake = f < 40 ? Math.sin(f * 2) * 6 : 0;
-    const ray = {x: 470, y: 2380, h: 1750};
-    const lily = {x: 700, y: 1760, h: 1500};
-    const LEG: [number, number] = [880, 1630];
+    const ray = {x: 450, y: 2480, h: 1900};
+    const lily = {x: 700, y: 1760, h: 1400};
+    const KL: [number, number] = [172, 1635]; const KR: [number, number] = [850, 1625]; const sw = Math.sin(f / 9) * 5;
     return (<>
       <Seg a={0} b={c}><Camera dur={c} zoom={[1, 1.06]}><Desk c="#1a2238">
         <g transform={`translate(${540 + shake},960)`}>
@@ -435,10 +435,11 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Desk></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
-        <Clip c="inset(0px 0px 320px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} hide={['lilyShadow', 'legs', 'shoes']} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 660, 1430)} /></Clip>
-        <S><BentLeg x={890} y={1590} sc={2.9} swing={Math.sin(f / 9) * 6} /></S>
-        <R name="ray_clean_coat_backarm" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={[-8, 1]} ra={[20, 1]} />
-        <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={[10, 1]} over="l" hide={ARMS_ONLY.lily} /></Clip>
+        <Clip c="inset(0px 0px 310px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-8 + Math.sin(f / 12) * 2} hide={['lilyShadow']} la={[-10, 1]} ra={[10, 1]} /></Clip>
+        <S><g transform={`translate(${KL[0]},${KL[1]}) scale(-1,1) translate(${-KL[0]},${-KL[1]})`}><BentLeg x={KL[0]} y={KL[1]} sc={2.7} swing={-sw} /></g></S>
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={armTo('ray', ray.x, ray.y, ray.h, 'l', KL[0] + 10, KL[1] - 10)} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', KR[0] - 50, KR[1] + 5)} front="l" />
+        <S><BentLeg x={KR[0]} y={KR[1]} sc={2.7} swing={sw} /></S>
+        <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} tilt={-8} la={[-10, 1]} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 560, 1470)} over="r" hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 330}} />
