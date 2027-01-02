@@ -97,7 +97,7 @@ const Stick: React.FC<{x: number; y: number; c: string; s?: number; arms?: 'up' 
 export const HeroDrawing: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, y, s = 1, rot = 0}) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
     <rect x="-230" y="-170" width="460" height="340" fill={W} stroke={O} strokeWidth="8" />
-    <text x="0" y="-115" textAnchor="middle" fontFamily="PatrickHand" fontSize="46" fill="#c23b3b">MY HERO — MY DAD</text>
+    <text x="-14" y="-115" textAnchor="middle" fontFamily="PatrickHand" fontSize="38" fill="#c23b3b">MY HERO — MY DAD</text>
     <circle cx="170" cy="-120" r="26" fill="#ffd23f" stroke="#e0a83a" strokeWidth="4" />
     <Stick x={-120} y={70} c="#2f6db5" s={1.05} />
     <Stick x={0} y={90} c="#e0a83a" s={0.72} skirt />

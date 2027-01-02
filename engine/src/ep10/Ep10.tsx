@@ -354,8 +354,8 @@ const SHOT: Record<string, React.FC<SP>> = {
   20: ({d}) => {
     const [l] = useLines(20); const f = useCurrentFrame();
     const p = {x: 540, y: 2350, h: 2600}; const show = easeOut(f, 26, 40, 0, 1);
-    const Y = pt(p, 180, 380)[1] - show * (pt(p, 180, 380)[1] - 770);
-    const la = armTo('lily', p.x, p.y, p.h, 'l', 540 - 250, Y + 190); const ra = armTo('lily', p.x, p.y, p.h, 'r', 540 + 250, Y + 190);
+    const Y = pt(p, 180, 380)[1] - show * (pt(p, 180, 380)[1] - 1010);
+    const la = armTo('lily', p.x, p.y, p.h, 'l', 540 - 170, Y + 215); const ra = armTo('lily', p.x, p.y, p.h, 'r', 540 + 170, Y + 215);
     return (<><Camera dur={d} zoom={[1, 1.06]} origin="50% 40%">
       <SchoolHall blur={6} />
       <R name="lily" {...p} talk={talk(l)} emotion="happy" eyes="open" face="smile" seed={42} tilt={Math.sin(f / 16) * 2} la={la} ra={ra} over />
@@ -373,9 +373,9 @@ const SHOT: Record<string, React.FC<SP>> = {
       <Plate text={flip < 0.5 ? <>EPISODE 1</> : <>TODAY</>} top={1360} size={54} /></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]}>
         <DarkHall />
-        {[{n: 'dana_coat', x: 380}, {n: 'ray_clean_coat', x: 720}].map((p, i) => { const b = {x: p.x, y: 1960, h: 1700}; const H = pt(b, 180, 150);
+        {[{n: 'dana_coat', x: 380}, {n: 'ray_clean_coat', x: 720}].map((p, i) => { const b = {x: p.x, y: 1960, h: 1700}; const H = pt(b, 180, 150); const CL = pt(b, 180, 250); const clap = 14 + Math.abs(Math.sin(f / 3)) * 40;
           return <R key={p.n} name={p.n} {...b} emotion="happy" eyes={i ? 'closed' : 'wide'} face="smile" seed={43 + i} tilt={i ? 4 : -4}
-            la={i ? [140, 0.85] : armTo('dana', b.x, b.y, b.h, 'l', H[0], H[1])} ra={i ? [-140, 0.85] : [10, 1]} over={i ? undefined : 'l'} />; })}
+            la={i ? armTo('ray', b.x, b.y, b.h, 'l', CL[0] - clap, CL[1]) : armTo('dana', b.x, b.y, b.h, 'l', H[0], H[1])} ra={i ? armTo('ray', b.x, b.y, b.h, 'r', CL[0] + clap, CL[1]) : [10, 1]} over={i ? undefined : 'l'} />; })}
         <S><AudienceRow y={1750} n={5} s={1.2} seed={3} /></S>
       </Camera>
       <Plate text={<>👏 STANDING OVATION</>} top={330} from={4} size={54} /></Seg>
