@@ -27,7 +27,7 @@ const NOSE: Record<string, string> = {
   hook: '<path d="M179 100 Q186 108 186 116 Q184 121 178 120" stroke="#262421" stroke-width="2.3"/>',
   button: '<circle cx="180" cy="117" r="5" fill="none" stroke="#262421" stroke-width="2"/>',
 };
-const curls = (pts: [number, number, number][], c: string, s = O) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="2.2"/>`).join('');
+export const curls = (pts: [number, number, number][], c: string, s = O) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="2.2"/>`).join('');
 /* причёски: front — поверх лица, back — за головой */
 const HAIR: Record<string, (c: string, c2: string) => {front: string; back?: string}> = {
   bald: (c) => ({front: `<path d="M139 104 Q136 86 142 76 L147 80 Q142 90 143 104 Z M221 104 Q224 86 218 76 L213 80 Q218 90 217 104 Z" fill="${c}"/><path d="M160 64 Q172 58 186 60" fill="none" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>`}),
@@ -86,7 +86,7 @@ export type Person = {
   top: keyof typeof TOP; c: string; c2: string; pants: string; shoes: string;
   scarf?: [string, string]; extra?: string; lashes?: boolean; lip?: string; earrings?: string; iris?: string;
 };
-const gradSet = (svg: string, id: string, cols: string[]) => svg.replace(new RegExp(`(<linearGradient id="${id}"[^>]*>)([\\s\\S]*?)(</linearGradient>)`), (_m, a, body: string, z) => {
+export const gradSet = (svg: string, id: string, cols: string[]) => svg.replace(new RegExp(`(<linearGradient id="${id}"[^>]*>)([\\s\\S]*?)(</linearGradient>)`), (_m, a, body: string, z) => {
   let i = 0; return a + body.replace(/stop-color="#[0-9a-fA-F]{6}"/g, () => `stop-color="${cols[Math.min(i++, cols.length - 1)]}"`) + z;
 });
 const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
