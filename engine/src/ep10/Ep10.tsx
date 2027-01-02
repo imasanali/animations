@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import data10 from '../data/ep10.json';
+import {RIGS} from '../characters/rigs';
 import '../ep03/coat';
 import '../ep04/rigfix';
 import '../ep05/rig5';
@@ -59,19 +60,20 @@ const Palm: React.FC<{x: number; y: number; rot?: number; s?: number; skin?: str
     <path d="M-36 -6 Q-60 -10 -62 14 Q-58 26 -40 16" fill={skin} />
   </g>
 );
-/** боковое объятие: Лили прижимается к папе, его рука у неё за спиной (кисть на дальнем плече), её руки обвивают его пояс */
+/** только руки персонажа (тело скрыто) — рисуется ПОВЕРХ другого персонажа, чтобы руки обнимали его спереди */
+for (const n of ['ray_coat', 'ray_clean_coat']) if (RIGS[n] && !RIGS[n].svg.includes('id="jacket"')) RIGS[n] = {...RIGS[n], svg: RIGS[n].svg.replace('<g stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170', '<g id="jacket" stroke="#262421" stroke-width="2.6" stroke-linejoin="round"><path d="M126 170')};
+const ARMS_ONLY: Record<string, string[]> = {ray: ['legs', 'torso-and-arms', 'head', 'jacket'], lily: ['legs', 'shoes', 'torso-and-arms', 'head', 'pigtails', 'beanie']};
+/** объятие: папа присел сзади, щека к щеке; его руки обхватывают Лили спереди */
 const HugPair: React.FC<{lt?: ReturnType<typeof talk>; rt?: ReturnType<typeof talk>; happy?: boolean}> = ({lt, rt, happy}) => {
   const f = useCurrentFrame();
-  const lily = {x: 400, y: 2300, h: 2300}; const ray = {x: 640, y: 2450, h: 2000};
-  const SH: [number, number] = [pt(lily, 118, 360)[0], pt(lily, 118, 360)[1]];
-  const rla = armTo('ray', ray.x, ray.y, ray.h, 'l', SH[0] + 40, SH[1] - 10);
-  const hipFar = pt(ray, 250, 330); const belly = pt(ray, 175, 335);
-  const la = armTo('lily', lily.x, lily.y, lily.h, 'l', belly[0] - 30, belly[1] + 10); const ra = armTo('lily', lily.x, lily.y, lily.h, 'r', hipFar[0], hipFar[1]);
-  const pat = Math.sin(f / 6) * 4;
+  const lily = {x: 610, y: 1830, h: 1700}; const ray = {x: 400, y: 2400, h: 1900};
+  const sway = Math.sin(f / 18) * 2;
+  const rla = armTo('ray', ray.x, ray.y, ray.h, 'l', 760, 1500); const rra = armTo('ray', ray.x, ray.y, ray.h, 'r', 640, 1560);
+  const la = armTo('lily', lily.x, lily.y, lily.h, 'l', 600, 1510); const ra = armTo('lily', lily.x, lily.y, lily.h, 'r', 690, 1500);
   return (<>
-    <R name="ray_clean_coat" {...ray} talk={rt} emotion={happy ? 'happy' : 'sad'} eyes="closed" face="smile" seed={11} tilt={-8} la={rla} ra={[12, 1]} />
-    <R name="lily" {...lily} talk={lt} emotion={happy ? 'happy' : 'worried'} eyes="closed" face={happy ? 'smile' : 'rest'} seed={12} tilt={12} la={la} ra={ra} over />
-    <S><Palm x={SH[0]} y={SH[1] + pat} rot={-100} s={1.25} /></S>
+    <R name="ray_clean_coat" {...ray} talk={rt} emotion={happy ? 'happy' : 'sad'} eyes="closed" face="smile" seed={11} tilt={8 + sway} la={rla} ra={rra} />
+    <R name="lily" {...lily} talk={lt} emotion={happy ? 'happy' : 'worried'} eyes="closed" face={happy ? 'smile' : 'rest'} seed={12} tilt={-10 - sway} la={la} ra={ra} over />
+    <R name="ray_clean_coat" {...ray} seed={11} la={rla} ra={[10, 1]} over="l" hide={ARMS_ONLY.ray} />
   </>);
 };
 const DarkHall: React.FC = () => (<BG><rect width="1080" height="1920" fill="#241d2e" /><rect y="0" width="1080" height="700" fill="#2e2540" />{Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 151) % 1080} cy={120 + (i * 67) % 400} r="5" fill="#ffd23f" opacity=".35" />)}</BG>);
@@ -188,7 +190,7 @@ const SHOT: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1.02, 1.08]}>
       <BG blur={6}><DinerIn /></BG>
       <HugPair lt={talk(l)} />
-    </Camera><Words ls={[l]} subsY={1500} /></>);
+    </Camera><Words ls={[l]} subsY={420} /></>);
   },
   /* «Not anymore.» */
   10: ({d}) => {
@@ -196,7 +198,7 @@ const SHOT: Record<string, React.FC<SP>> = {
     return (<><Camera dur={d} zoom={[1.08, 1.14]} origin="50% 45%">
       <BG blur={8}><DinerIn /></BG>
       <HugPair rt={talk(l)} happy />
-    </Camera><Words ls={[l]} subsY={1500} /></>);
+    </Camera><Words ls={[l]} subsY={420} /></>);
   },
   /* часы 4:40 — «The concert!» */
   11: ({d}) => {
@@ -414,17 +416,9 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Desk></Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]} origin="50% 40%">
         <SchoolPorch blur={6} />
-        <Clip c="inset(0px 0px 560px 0px)"><R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} la={[-10, 1]} ra={[10, 1]} /></Clip>
+        <Clip c="inset(0px 0px 560px 0px)"><R name="lily" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-10 + Math.sin(f / 12) * 3} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} /></Clip>
         <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={4} la={armTo('ray', ray.x, ray.y, ray.h, 'l', pt(ray, 70, 400)[0], pt(ray, 70, 400)[1])} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', pt(ray, 290, 400)[0], pt(ray, 290, 400)[1])} />
-        <S>{/* ноги Лили обхватывают папу, её руки у него на груди */}
-          {[[pt(ray, 62, 395), -1], [pt(ray, 298, 395), 1]].map(([q, sd], i) => { const [qx, qy] = q as [number, number]; return (<g key={i} stroke={O} strokeWidth="7" strokeLinejoin="round">
-            <path d={`M${qx - (sd as number) * 40} ${qy - 40} Q${qx + (sd as number) * 50} ${qy - 20} ${qx + (sd as number) * 70} ${qy + 70}`} stroke="#3c6fb0" strokeWidth="58" fill="none" strokeLinecap="round" />
-            <path d={`M${qx - (sd as number) * 40} ${qy - 40} Q${qx + (sd as number) * 50} ${qy - 20} ${qx + (sd as number) * 70} ${qy + 70}`} stroke="#3c6fb0" strokeWidth="44" fill="none" strokeLinecap="round" />
-            <ellipse cx={qx + (sd as number) * 76} cy={qy + 96} rx="40" ry="26" fill="#e98aa8" /></g>); })}
-          <path d={`M${pt(ray, 262, 180)[0]} ${pt(ray, 262, 180)[1]} Q${pt(ray, 215, 190)[0]} ${pt(ray, 215, 190)[1]} ${pt(ray, 165, 215)[0]} ${pt(ray, 165, 215)[1]}`} stroke={O} strokeWidth="62" fill="none" strokeLinecap="round" />
-          <path d={`M${pt(ray, 262, 180)[0]} ${pt(ray, 262, 180)[1]} Q${pt(ray, 215, 190)[0]} ${pt(ray, 215, 190)[1]} ${pt(ray, 165, 215)[0]} ${pt(ray, 165, 215)[1]}`} stroke="#2fa39a" strokeWidth="48" fill="none" strokeLinecap="round" />
-          <Palm x={pt(ray, 158, 220)[0]} y={pt(ray, 158, 220)[1]} rot={70} s={0.8} skin="#f9dcc6" />
-        </S>
+        <Clip c="inset(0px 0px 380px 0px)"><R name="lily" {...lily} seed={53} la={armTo('lily', lily.x, lily.y, lily.h, 'l', 500, 1480)} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 600, 1500)} over hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
       </Camera></Seg>
       <Words ls={[l]} bubble={{y: 330}} />
@@ -482,8 +476,10 @@ const SHOT: Record<string, React.FC<SP>> = {
       </Camera></Seg>
       <Seg a={c} b={d}><Camera dur={d - c} zoom={[1, 1.05]}>
         <BG><HouseNight /></BG><Night a={0.3} />
-        <S><MovingTruck x={interpolate(f, [c, c + 30], [1500, 640], {extrapolateRight: 'clamp'})} y={1640} s={0.9} />
-          {f > c + 34 ? [0, 1, 2].map((i) => <g key={i} transform={`translate(${200 + i * 90},${1620})`}><circle cx="0" cy={-i * 40 - 180 + (i === 2 ? 110 : 0)} r={i === 2 ? 22 : 34} fill="#0a0a12" /><rect x={i === 2 ? -20 : -34} y={-150 + (i === 2 ? 110 : 0) - i * 40} width={i === 2 ? 40 : 68} height={i === 2 ? 80 : 150 + i * 40} rx="16" fill="#0a0a12" /></g>) : null}</S>
+        <S><MovingTruck x={interpolate(f, [c, c + 30], [1700, 820], {extrapolateRight: 'clamp'})} y={1700} s={1.3} /></S>
+        {f > c + 34 ? [{n: 'tf_dre', x: 190, h: 640}, {n: 'tf_mei', x: 350, h: 600}, {n: 'kid_leo', x: 480, h: 560}].map((q, i) => (
+          <R key={q.n} name={q.n} x={q.x + lin(f, c + 34, c + 64, -40, 0)} y={1780} h={q.h} seed={60 + i} eyes="open" face="rest" emotion="neutral" la={[-8, 1]} ra={[8, 1]}
+            style={{filter: 'brightness(0.1) saturate(0)', opacity: lin(f, c + 34, c + 44, 0, 1)}} />)) : null}
         <Flurry a={0.4} />
       </Camera>
       <Plate text={<>NEW STORY · COMING SOON</>} top={330} from={c + 40} bg={YELLOW} size={60} /></Seg>
