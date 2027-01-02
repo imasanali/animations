@@ -94,6 +94,18 @@ const BentLeg: React.FC<{x: number; y: number; sc: number; swing?: number}> = ({
     </g>
   </g>
 );
+/** прямая нога Лили (от бедра до кроссовка), в единицах рига; бедро в (0,0), rot — отклонение наружу */
+const StraightLeg: React.FC<{x: number; y: number; sc: number; rot?: number}> = ({x, y, sc, rot = 0}) => (
+  <g transform={`translate(${x},${y}) scale(${sc}) rotate(${rot})`} stroke={O} strokeWidth="2.6" strokeLinejoin="round">
+    <path d="M-11 -4 L11 -4 L10 54 L-9 54 Z" fill="#5674a2" />
+    <path d="M-9 48 L10 48 L10 54 L-9 54 Z" fill="#465f8a" strokeWidth="1.6" />
+    <g transform="translate(-197,-420)">
+      <path d="M182 476 Q196 472 209 476 Q215 479 215 486 Q215 490 210 490 L186 490 Q181 490 180 487 Q179 482 182 476 Z" fill="#f294a8" />
+      <path d="M181 484 Q198 485 214 484" fill="none" stroke="#fbeef1" strokeWidth="3" /><path d="M181 484 Q198 485 214 484" fill="none" stroke={O} strokeWidth="1.3" />
+      <path d="M188 477 Q196 480 204 477" fill="none" stroke="#fbeef1" strokeWidth="2.4" />
+    </g>
+  </g>
+);
 const DarkHall: React.FC = () => (<BG><rect width="1080" height="1920" fill="#241d2e" /><rect y="0" width="1080" height="700" fill="#2e2540" />{Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 151) % 1080} cy={120 + (i * 67) % 400} r="5" fill="#ffd23f" opacity=".35" />)}</BG>);
 
 /* ===================================== КАДРЫ ===================================== */
@@ -437,8 +449,8 @@ const SHOT: Record<string, React.FC<SP>> = {
         <SchoolPorch blur={6} />
         <Clip c="inset(0px 0px 310px 0px)"><R name="lily_backarm" {...lily} emotion="happy" eyes="closed" face="smile" seed={53} tilt={-8 + Math.sin(f / 12) * 2} hide={['lilyShadow']} la={[-10, 1]} ra={[10, 1]} /></Clip>
         
-        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={[-6, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', KR[0] - 50, KR[1] + 5)} />
-        <S><BentLeg x={KR[0]} y={KR[1]} sc={2.7} swing={sw} /></S>
+        <R name="ray_clean_coat" {...ray} emotion="happy" eyes="open" face="smile" seed={54} tilt={-3} la={[-6, 1]} ra={armTo('ray', ray.x, ray.y, ray.h, 'r', 770, 1680)} />
+        <S><StraightLeg x={745} y={1590} sc={2.7} rot={-14 + sw * 0.6} /></S>
         <Clip c="inset(0px 0px 400px 0px)"><R name="lily" {...lily} seed={53} tilt={-8} la={[-10, 1]} ra={armTo('lily', lily.x, lily.y, lily.h, 'r', 560, 1470)} over="r" hide={ARMS_ONLY.lily} /></Clip>
         <Flurry a={0.5} />
       </Camera></Seg>
