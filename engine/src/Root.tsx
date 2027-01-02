@@ -20,6 +20,7 @@ import {ThumbEp8V, ThumbEp8H} from './ThumbsEp8';
 import {Ep08, EP08_FRAMES} from './ep08/Ep08';
 import {Ep09, EP09_FRAMES} from './ep09/Ep09';
 import {Ep10, EP10_FRAMES} from './ep10/Ep10';
+import {ThumbEp10V, ThumbEp10H} from './ThumbsEp10';
 import {ThumbEp9V, ThumbEp9H} from './ThumbsEp9';
 import {Cast8Lineup} from './ep08/Lineup8';
 import {TownsfolkLineup} from './ep07/Lineup';
@@ -61,6 +62,8 @@ export const Root: React.FC = () => (
     <Composition id="thumb-ep8-h" component={ThumbEp8H} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="thumb-ep9-v" component={ThumbEp9V} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="thumb-ep9-h" component={ThumbEp9H} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="thumb-ep10-v" component={ThumbEp10V} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="thumb-ep10-h" component={ThumbEp10H} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="thumb-ep7-v" component={ThumbEp7V} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="thumb-ep7-h" component={ThumbEp7H} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="thumb-ep6a-v" component={ThumbEp6aV} durationInFrames={1} fps={30} width={1080} height={1920} />

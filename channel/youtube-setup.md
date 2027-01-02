@@ -727,3 +727,49 @@ other life, other life episode 9, heywey series, animated story, animated drama,
 ```
 Where did Lily go with Daddy's envelope? 😨 Finale tomorrow — your theories 👇
 ```
+
+## 7р. Десятая серия — ФИНАЛ (одно видео)
+
+Файл: `ep10_final.mp4` (2:18). Обложки: `series/01-broke-dad/thumbs/ep10-thumb-v.png` и `ep10-thumb-h.png`.
+В конце заставка «THE END», тизер новой истории и кнопка SUBSCRIBE с плашкой «ALL 10 EPISODES — PLAYLIST».
+
+**Title:**
+```
+She Drew Her Hero… It Was Him 🥹 | Other Life Ep. 10 FINALE #shorts
+```
+Запасной вариант:
+```
+"Who Are You?" — "The Man Who Chose to Stay." | Other Life FINALE #shorts
+```
+
+**Description:**
+```
+Lily is gone — with Daddy's envelope.
+She went to pay his debt herself. $11.40 in coins.
+
+"It's paid, bug."
+
+6 P.M. The winter concert. Every kid drew their hero.
+Firefighter. Grandma. A dog named Biscuit.
+Then Lily turns her drawing around: MY HERO — MY DAD.
+
+On the porch, Dana finally asks: "Who are you?"
+"The man who chose to stay."
+
+The series finale of OTHER LIFE. Thank you for watching all 10 episodes. ❤️
+
+▶ Full story (playlist): https://youtube.com/playlist?list=PLe4txjvywHBY
+A new story is coming soon — subscribe so you don't miss it.
+
+#otherlife #heyweyseries #animation #animatedstory #bodyswap #familydrama #seriesfinale #shorts
+```
+
+**Tags:**
+```
+other life, other life finale, other life episode 10, heywey series, animated story, animated drama, body swap, billionaire wakes up poor, broke dad, my hero my dad, school concert, kids drawing, family drama, emotional story, series finale, cartoon story, animated shorts
+```
+
+**Pinned comment:**
+```
+That's the end of OTHER LIFE. Which moment got you? 🥹 And what should the next story be about? 👇
+```
